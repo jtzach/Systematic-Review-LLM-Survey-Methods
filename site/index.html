@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d46">
+  <meta name="description" content="Explore persona-conditioned language models for human behavior in transportation. Compare methods, inspect source-linked assessments, and navigate a transparent research collection.">
+  <title>Persona Atlas · Methods, papers & evidence</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to research collection</a>
+  <header class="site-header">
+    <a class="brand" href="#view=explore" aria-label="Persona Atlas home">
+      <svg class="brand-mark" viewBox="0 0 42 42" aria-hidden="true"><path d="M10 10 31 12 22 32Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="10" r="6"/><circle cx="31" cy="12" r="5"/><circle cx="22" cy="32" r="6"/></svg>
+      <span>Persona <strong>Atlas</strong><small>Methods, papers & evidence</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#view=explore" data-view="explore" aria-current="page">Explore papers</a>
+      <a href="#view=methods" data-view="methods">Methods</a>
+      <a href="#view=map" data-view="map">Evidence map</a>
+      <a href="#view=about" data-view="about">About the review</a>
+    </nav>
+    <a class="repository-link" href="https://github.com/jtzach/Systematic-Review-LLM-Survey-Methods" target="_blank" rel="noopener noreferrer" aria-label="Open the project repository on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6A4.7 4.7 0 0 0 18.4 6a4.3 4.3 0 0 0-.1-3.6s-1-.3-3.7 1.4a12.7 12.7 0 0 0-6.7 0C5.3 2 4.3 2.4 4.3 2.4A4.3 4.3 0 0 0 4.2 6a4.7 4.7 0 0 0-1.3 3.3c0 4.7 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Repository</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="collection-label">TRANSPORTATION COLLECTION</span><span class="edition">WORKING REVIEW</span></div>
+        <h1 id="hero-title">How do language models <br><em>represent people?</em></h1>
+        <p class="hero-description">Explore the methods behind persona-conditioned LLMs. Trace how profiles, preferences and histories shape simulated human behavior—and what the evidence can actually tell us.</p>
+        <div class="hero-actions"><a class="button primary" href="#view=explore">Explore the collection</a><a class="button text-button" href="#view=about">Read the review approach</a></div>
+        <div class="hero-stats" id="hero-stats" aria-label="Collection overview"><span class="loading-line">Loading the evidence collection…</span></div>
+      </div>
+      <div class="hero-art" aria-label="Conceptual path from person information to behavioral evidence">
+        <div class="art-kicker">A PERSON IS MORE THAN A PROMPT</div>
+        <svg class="concept-map" viewBox="0 0 500 320" role="img" aria-labelledby="concept-title concept-description">
+          <title id="concept-title">Represent, condition, evaluate</title><desc id="concept-description">A conceptual diagram. Human profiles, preferences and observed histories condition a language model. Its behavioral responses must then be compared with human evidence.</desc>
+          <defs><pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#d5e0e9"/></pattern></defs>
+          <rect x="0" y="0" width="500" height="320" fill="url(#dots)"/>
+          <g class="concept-connections" fill="none" stroke="#9bafbf" stroke-width="2"><path d="M149 72C205 72 179 158 235 158"/><path d="M158 158H236"/><path d="M148 245C201 245 185 158 236 158"/><path d="M315 158H368"/><path d="M407 192V246H280V209" stroke-dasharray="5 5"/></g>
+          <g transform="translate(18 40)"><rect width="138" height="64" rx="13" fill="#fff" stroke="#cbdbeb"/><circle cx="30" cy="27" r="8" fill="#a5bfe9"/><path d="M17 49c0-17 26-17 26 0" fill="#416dba"/><text x="52" y="38">Profiles</text></g>
+          <g transform="translate(8 126)"><rect width="150" height="64" rx="13" fill="#fff" stroke="#c5ddd6"/><path d="m21 25 6 6 12-14M20 43h20" fill="none" stroke="#258b79" stroke-width="3" stroke-linecap="round"/><text x="53" y="38">Preferences</text></g>
+          <g transform="translate(18 212)"><rect width="138" height="64" rx="13" fill="#fff" stroke="#dacde9"/><path d="m20 45 9-17 7 6 9-18" fill="none" stroke="#8964ae" stroke-width="3" stroke-linecap="round"/><text x="53" y="38">Histories</text></g>
+          <g transform="translate(226 112)"><rect width="94" height="94" rx="24" fill="#173a58"/><rect x="24" y="30" width="46" height="34" rx="8" fill="none" stroke="#fff" stroke-width="2"/><path d="M47 19v11m-30 9v14m60-14v14" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="38" cy="44" r="3" fill="#8accc3"/><circle cx="56" cy="44" r="3" fill="#8accc3"/><path d="M38 56h18" stroke="#fff" stroke-width="2" stroke-linecap="round"/><text x="47" y="83" fill="#fff" text-anchor="middle" style="font-size:14px;letter-spacing:.2px">CONDITION</text></g>
+          <g transform="translate(360 121)"><rect width="100" height="72" rx="14" fill="#e5f3ee" stroke="#aed5c9"/><path d="M22 40V25m16 15V16m16 24V30m16 10V21" stroke="#2b8975" stroke-width="5" stroke-linecap="round"/><text x="50" y="62" text-anchor="middle" style="font-size:15px">Responses</text></g>
+          <g transform="translate(320 250)"><rect width="137" height="29" rx="14" fill="#fff" stroke="#ccd9e3"/><text x="68.5" y="20" text-anchor="middle" style="font-size:14px">Human evidence</text></g>
+        </svg>
+        <div class="hero-mobile-flow" aria-label="Conceptual modeling workflow"><div class="mobile-person-input"><strong>Represent the person</strong><span>Profiles · Preferences · Histories</span></div><div class="mobile-model-step">Condition a language model</div><div class="mobile-evidence-step"><strong>Evaluate behavioral responses</strong><span>Compare against human evidence</span></div></div>
+        <p>Representation → conditioning → behavioral validation</p>
+      </div>
+    </section>
+
+    <div class="status-strip"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5m0-9v1"/></svg><p><strong>A transparent work in progress.</strong> Assessments are AI-assisted and await human verification. Search snapshot: <time datetime="2026-11-10">10 November 2026</time>.</p><a href="#view=about">View assessment status</a></div>
+
+    <section id="view-explore" class="view-section" aria-labelledby="explore-title">
+      <div class="section-heading"><div><div class="eyebrow">THE EVIDENCE LIBRARY</div><h2 id="explore-title">Find the paper. Inspect the evidence.</h2><p>Browse report families, including provisional recommendations and unresolved cases.</p></div><div class="download-group"><button class="button secondary small" id="export-csv" type="button">Download CSV</button><button class="icon-button" id="export-json" type="button" title="Download filtered JSON" aria-label="Download filtered JSON"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v14h3m8-14h3v14h-3M11 16l2-8"/></svg></button></div></div>
+      <form class="search-form" id="search-form" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5 5"/></svg><label class="sr-only" for="search">Search the evidence collection</label><input id="search" type="search" placeholder="Search papers, models, methods or findings…" autocomplete="off"><span class="keyboard-hint" aria-hidden="true">Ctrl K</span><button class="button primary small" type="submit">Search</button></form>
+      <div class="explorer-layout">
+        <aside class="filters" aria-label="Filter papers"><div class="filters-heading"><h3>Refine your view</h3><button class="text-link" type="button" id="reset-filters">Reset</button></div>
+          <label class="field-label" for="filter-domain">Behavior domain</label><select id="filter-domain"><option value="">All domains</option></select>
+          <fieldset id="method-filters"><legend>Conditioning method</legend><div class="facet-options" id="method-checkboxes"></div></fieldset>
+          <label class="field-label" for="filter-persona">Person information</label><select id="filter-persona"><option value="">All sources</option></select>
+          <label class="field-label" for="filter-status">Assessment status</label><select id="filter-status"><option value="">All assessments</option></select>
+          <label class="field-label" for="filter-scope">Scope category</label><select id="filter-scope"><option value="">All categories</option></select>
+          <p class="filter-note">Method and persona tags support browsing. They are provisional interpretations of the assessment notes.</p>
+        </aside>
+        <div class="results-area"><div class="results-toolbar"><p id="results-count" role="status" aria-live="polite">Loading records…</p><div class="sort-control"><label for="sort">Sort</label><select id="sort"><option value="relevance">Assessment order</option><option value="newest">Newest known year</option><option value="title">Title A–Z</option></select></div></div><div id="active-filters" class="active-filters"></div><div id="paper-results" class="paper-results" aria-busy="true"></div><div class="pagination" id="pagination"></div></div>
+      </div>
+    </section>
+
+    <section id="view-methods" class="view-section" aria-labelledby="methods-title" hidden><div class="section-heading"><div><div class="eyebrow">THE METHOD LANDSCAPE</div><h2 id="methods-title">Different ways to represent a person.</h2><p>Methods can coexist within the same system. Browse how person information enters the model.</p></div></div><div class="method-grid" id="methods-grid"></div><div class="editorial-note"><strong>A method label is not a validation result.</strong><p>A fluent persona, a plausible response and an accurate human-behavior prediction answer different questions. Open each paper’s assessment to inspect the grounding and evaluation.</p></div></section>
+
+    <section id="view-map" class="view-section" aria-labelledby="map-title" hidden><div class="section-heading"><div><div class="eyebrow">FOLLOW THE CONNECTIONS</div><h2 id="map-title">A navigable map of the collection.</h2><p>Select a method, then inspect the reports connected through provisional browsing tags.</p></div></div><div class="map-toolbar"><div><label class="field-label" for="map-method">Focus on a method</label><select id="map-method"><option value="">All methods</option></select></div><div class="map-legend"><span><i class="legend-method"></i>Method</span><span><i class="legend-report"></i>Report family</span></div><div class="map-zoom"><button class="icon-button" id="map-zoom-out" type="button" aria-label="Zoom out">−</button><button class="button secondary small" id="map-reset" type="button">Reset view</button><button class="icon-button" id="map-zoom-in" type="button" aria-label="Zoom in">+</button></div></div><div class="map-canvas" id="map-canvas"><svg id="evidence-map" viewBox="0 0 1100 650" role="img" aria-labelledby="graph-title graph-description"><title id="graph-title">Method and report connections</title><desc id="graph-description">Select a method or report node to explore the evidence. A text list of displayed reports follows the map.</desc></svg></div><div class="map-caption"><p id="map-summary"></p><p>This is a structured browsing graph, not an evaluated GraphRAG system. Missing connections may reflect incomplete coding.</p></div><details class="map-list"><summary>View displayed reports as a text list</summary><ul id="map-report-list"></ul></details></section>
+
+    <section id="view-about" class="view-section" aria-labelledby="about-title" hidden><div class="section-heading"><div><div class="eyebrow">OPEN METHODS, VISIBLE LIMITS</div><h2 id="about-title">A review you can inspect.</h2><p>Persona Atlas accompanies a systematic review being prepared for IEEE Access.</p></div><a class="button secondary" href="./downloads/manuscript.pdf">Read the author-review manuscript</a></div>
+      <div class="about-grid"><article class="about-card"><h3>What is in this collection?</h3><p>Generative language-model methods that use profiles, preferences, traits or person-linked histories to model human transportation responses. The comparison spans travel and activity decisions, road-user behavior, and explicitly labeled boundary applications.</p><p>Current coverage is transportation. The data structure supports future domain collections; no cross-domain completeness is claimed.</p></article><article class="about-card"><h3>What is still being reviewed?</h3><div id="review-progress"></div><p>Report families, title groups and experiments are different units. An eligible recommendation is provisional and is not a final study-inclusion decision.</p></article><article class="about-card"><h3>How to read an assessment</h3><ol><li>Check the version and public source.</li><li>Inspect the source locations and appraisal notes.</li><li>Distinguish observed human evidence from synthetic targets.</li><li>Check whether a comparison isolates person conditioning.</li></ol><p>Extraction and eligibility recommendations are AI-assisted. Human verification remains pending.</p></article><article class="about-card"><h3>How the evidence map works</h3><p>The map connects report records with provisional method tags derived from the review notes. Source links retain the public report provenance. This makes the collection inspectable without presenting automated tags as established findings.</p><p>A future GraphRAG evaluation would compare graph-assisted retrieval with structured tables and text retrieval, using human-checked reference answers.</p></article></div>
+      <div class="about-lower"><div><h3>Authors and project</h3><p>Ioannis Tzachristas · Constantinos Antoniou<br>Technical University of Munich</p><p><a href="mailto:ioannis.tzachristas@tum.de">ioannis.tzachristas@tum.de</a></p><p>Target journal: <strong>IEEE Access</strong>. Author-review draft; not submitted.</p></div><div><h3>Reproducible resources</h3><ul class="resource-list"><li><a href="./data/evidence.json" download>Structured evidence catalogue · JSON</a></li><li><a href="./data/graph.json" download>Browsing graph and provenance · JSON</a></li><li><a href="https://github.com/jtzach/Systematic-Review-LLM-Survey-Methods" target="_blank" rel="noopener noreferrer">Source code, data and review files on GitHub</a></li></ul><p class="muted">The repository contains author-created review records. Follow source links for the original publications.</p></div></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div><strong>Persona Atlas</strong><p>Inspect the method. Follow the evidence.</p></div><p>Transportation collection · Search snapshot 10 Nov 2026<br>Website edition 12 Dec 2026 · Human verification pending</p><a href="https://github.com/jtzach/Systematic-Review-LLM-Survey-Methods" target="_blank" rel="noopener noreferrer">Project repository</a></footer>
+  <div class="compare-tray" id="compare-tray" hidden><div><strong id="compare-count">0 reports selected</strong><span>Compare methods and assessment evidence</span></div><div class="compare-tray-actions"><button class="text-link" id="clear-compare" type="button">Clear</button><button class="button primary" id="open-compare" type="button">Compare reports</button></div></div>
+  <dialog id="paper-dialog" class="paper-dialog"><div class="dialog-header"><span class="eyebrow">REPORT ASSESSMENT</span><button class="icon-button close-dialog" type="button" aria-label="Close report details">×</button></div><div id="paper-detail"></div></dialog>
+  <dialog id="compare-dialog" class="compare-dialog"><div class="dialog-header"><div><span class="eyebrow">SIDE BY SIDE</span><h2>Compare the evidence.</h2></div><button class="icon-button close-dialog" type="button" aria-label="Close comparison">×</button></div><div id="compare-content"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">The interactive explorer requires JavaScript. You can still <a href="./data/evidence.json">download the evidence catalogue</a> or visit the project repository.</div></noscript>
+</body>
+</html>

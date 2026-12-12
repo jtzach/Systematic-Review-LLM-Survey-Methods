@@ -1,0 +1,45 @@
+{
+  "checked_date": "2026-12-12",
+  "status": "Formatting migration verified; scientific assessment and author verification still open",
+  "compiler": "Tectonic (XeTeX/xdvipdfmx), official IEEE Access class with separately documented local preview compatibility",
+  "native_pdflatex_or_overleaf_compilation_observed": false,
+  "manuscript_pages": 16,
+  "protocol_pages": 4,
+  "cited_references": 50,
+  "figures": 3,
+  "tables": 2,
+  "integrity_checks": [
+    "Original scientific narrative paragraphs unchanged; companion resource description added separately",
+    "Five captions unchanged",
+    "Abstract unchanged",
+    "Cited keys and compiled reference labels agree",
+    "Original bibliography, three figures and protocol byte-identical; data availability updated to the working repository",
+    "Official template assets byte-identical to downloaded archive",
+    "Corresponding email and draft/biography status present in PDF"
+  ],
+  "log_checks": "No overfull boxes, undefined citations or missing characters; nonfatal underfull layout warnings remain; BibTeX completed without warnings",
+  "visual_inspection": {
+    "reviewer_type": "AI assistant; not independent human scientific verification",
+    "manuscript": "All 16 pages inspected in rendered contact sheets; first-page layout, full-width table, companion-resource paragraph, data-availability URL and final references/biographies also checked at larger scale",
+    "protocol": "All four pages inspected",
+    "result": "No observed clipping, overlap or missing figures; text, captions, table cells and reference entries are readable at normal PDF zoom"
+  },
+  "render_notes": "Poppler emitted display-font configuration messages for Symbol and ArialUnicode; rendered text and figures were visually checked without observed missing glyphs.",
+  "outputs": [
+    {
+      "file": "main.pdf",
+      "sha256": "9fd5342b94560a13f577704b45a75dad3adb884b8b2c037e1cbc183ff32956b6",
+      "bytes": 2968584
+    },
+    {
+      "file": "output/pdf/review-protocol.pdf",
+      "sha256": "fd67d30d4054a48065a0ee886c6678048abbf25c8e0d27ddb9666ad39c193137"
+    }
+  ],
+  "journal_submitted": false,
+  "scope_broadened": false,
+  "companion_catalogue_graph_described": true,
+  "graphrag_answering_or_evaluation_implemented": false,
+  "human_verification_complete": false,
+  "remaining": "Eligibility resolution, source verification, author declarations/biographies/ORCID/approval, section-level AI citations and final live submission checks"
+}

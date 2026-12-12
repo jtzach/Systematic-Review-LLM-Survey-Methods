@@ -1,0 +1,12 @@
+_work/
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+review_protocol.pdf
+output/pdf/

@@ -1,0 +1,55 @@
+"""Build the portable static website using only the Python standard library."""
+from pathlib import Path
+import argparse
+import hashlib
+import json
+import shutil
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def build(output: Path, require_manuscript: bool = False) -> dict:
+    output = output.resolve()
+    if not output.is_relative_to(ROOT):
+        raise ValueError('Build output must be inside this repository')
+    if output == ROOT or output in (ROOT/'site', ROOT/'data', ROOT/'manuscript'):
+        raise ValueError('Build output cannot replace a source directory')
+    source = ROOT/'site'
+    required = [source/'index.html', source/'app.js', source/'engine.mjs', source/'styles.css', ROOT/'data/evidence.json', ROOT/'data/graph.json']
+    if require_manuscript:
+        required.append(ROOT/'manuscript/main.pdf')
+    for path in required:
+        if not path.is_file():
+            raise FileNotFoundError(path)
+    output.mkdir(parents=True, exist_ok=True)
+    files = {}
+    def copy(path: Path, relative: Path):
+        destination = output/relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, destination)
+        files[relative.as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
+    for path in sorted(source.rglob('*')):
+        if path.is_file() and not any(p.startswith('.') for p in path.relative_to(source).parts):
+            if path.name.endswith(('.test.js', '.test.mjs')) or 'tests' in path.relative_to(source).parts:
+                continue
+            copy(path, path.relative_to(source))
+    for name in ('evidence.json', 'graph.json'):
+        copy(ROOT/'data'/name, Path('data')/name)
+    manuscript = ROOT/'manuscript/main.pdf'
+    if manuscript.is_file():
+        copy(manuscript, Path('downloads/manuscript.pdf'))
+    manifest = {
+        'name': 'Persona Atlas',
+        'targetJournal': 'IEEE Access',
+        'scientificStatus': 'Working evidence collection; human review and eligibility resolution remain open',
+        'sourceSnapshot': '2026-11-10',
+        'files': files,
+    }
+    (output/'build-manifest.json').write_text(json.dumps(manifest, indent=2)+'\n', encoding='utf8')
+    return {'output': str(output), 'files': len(files), 'manuscriptAvailable': manuscript.is_file()}
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--output', type=Path, default=ROOT/'dist')
+    parser.add_argument('--require-manuscript', action='store_true')
+    args = parser.parse_args()
+    print(json.dumps(build(args.output, args.require_manuscript)))

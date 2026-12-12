@@ -1,0 +1,17 @@
+dist/
+.tmp/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.log
+manuscript/*.out
+manuscript/*.synctex.gz
+manuscript/.work/
+manuscript/qa/
+.env
+.env.*
+!.env.example

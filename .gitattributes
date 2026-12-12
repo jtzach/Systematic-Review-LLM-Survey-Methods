@@ -1,0 +1,7 @@
+# Preserve PDF/font bytes and the official template/source hashes across platforms.
+*.pdf binary
+*.png binary
+*.pfb binary
+*.tfm binary
+manuscript/* -text
+manuscript/*.json text eol=lf
