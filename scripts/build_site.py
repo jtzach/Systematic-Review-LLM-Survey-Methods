@@ -8,10 +8,11 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 
 VISUALS = {
+    'graphical_abstract.pdf': 'graphical-abstract.pdf',
     'figure1_research_map.svg': 'research-mind-map.svg',
     'figure1_research_map.pdf': 'research-mind-map.pdf',
-    'figure2_pipeline_panels.png': 'behavior-workflow.png',
-    'figure3_conditioning_panels.png': 'conditioning-methods.png',
+    'figure2_pipeline_panels.svg': 'behavior-workflow.svg',
+    'figure3_conditioning_panels.svg': 'conditioning-methods.svg',
     'figure4_validation_example.svg': 'validation-example.svg',
     'figure4_validation_example.pdf': 'validation-example.pdf',
 }
@@ -54,7 +55,7 @@ def build(output: Path, require_manuscript: bool = False) -> dict:
         copy(manuscript, Path('downloads/manuscript.pdf'))
     manifest = {
         'name': 'Persona Atlas',
-        'targetJournal': 'IEEE Access',
+        'targetJournal': 'Communications in Transportation Research',
         'scientificStatus': 'Working evidence collection; human review and eligibility resolution remain open',
         'sourceSnapshot': '2026-11-10',
         'files': files,

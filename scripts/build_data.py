@@ -20,7 +20,7 @@ SNAPSHOT = DATA / "source_assessments.json"
 YEAR_METADATA = DATA / "year_metadata.json"
 REVIEW_PROGRESS = DATA / "review_progress.json"
 SOURCE_CUTOFF = "2026-11-10"
-WEBSITE_REVISION = "2026-12-12"
+WEBSITE_REVISION = "2026-12-13"
 
 # These authored exclusion rationales explicitly identify nontransport tasks.
 # This override corrects the otherwise misleading word "transportation" in
@@ -438,7 +438,7 @@ def build():
     year_metadata = json.loads(YEAR_METADATA.read_text(encoding="utf8"))["records"] if YEAR_METADATA.exists() else {}
     records = [build_record(row, year_metadata) for row in snapshot["records"]]
     metadata = {
-        "title": "Persona-conditioned LLM evidence atlas", "targetJournal": "IEEE Access", "status": "author-review",
+        "title": "Persona-conditioned LLM evidence atlas", "targetJournal": "Communications in Transportation Research", "status": "author-review",
         "sourceCutoff": SOURCE_CUTOFF, "websiteRevision": WEBSITE_REVISION,
         "scope": "Current collection: persona-conditioned generative LLM methods for human transportation behavior. The schema can accommodate later domain extensions; no broader-domain search is claimed.",
         "counts": {"catalogueEntries": len(records), "eligibleRecommendations": sum(r["eligibleRecommendation"] for r in records), "humanVerified": sum(r["humanDecision"] is not None for r in records), "byStatus": count(records, "status"), "byScope": count(records, "scope"), "byDomain": count(records, "domain")},

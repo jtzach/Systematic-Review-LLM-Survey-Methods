@@ -2,13 +2,15 @@
 
 Companion research repository for a systematic review of persona-conditioned large language models for human-behavior modeling. The current evidence collection concerns transportation; the data model is designed to support additional domains.
 
-**Target journal:** IEEE Access (Survey). No journal submission has been made.
+**Target journal:** [Communications in Transportation Research (COMMTR)](https://www.sciopen.com/journal/2097-5023), Review. No journal submission has been made.
 
 **Scientific status:** author-review work in progress. The November 2026 search and assessment snapshot is provisional, with unresolved eligibility decisions and human verification pending. Catalogue entries and graph links must not be interpreted as a final set of included studies or proof of behavioral validity.
 
-The repository contains the IEEE Access manuscript source, **Persona Atlas**, structured assessment records and reproducible build scripts. Downloaded third-party paper PDFs and credentials are not redistributed.
+The repository contains the COMMTR working manuscript source, **Persona Atlas**, structured assessment records and reproducible build scripts. Downloaded third-party paper PDFs and credentials are not redistributed.
 
 Authors: Ioannis Tzachristas and Constantinos Antoniou, Technical University of Munich.
+
+The [13 December venue amendment](docs/commtr-transition-2026-12-13.md) describes the new target and remaining checks. The [reading PDF](manuscript/main.pdf) is a working preview. COMMTR requires the separate Word manuscript for submission.
 
 ## Persona Atlas
 
@@ -29,7 +31,7 @@ The companion website supports:
 
 The current data release contains **181 working report-family entries**, including **64 provisional eligible recommendations** across core, boundary and minimal-history strata. These are not final study-inclusion counts. All assessments await human verification. Browse tags are inferred navigation aids, not independently verified evidence claims.
 
-The [research mind map](manuscript/figure1_research_map.svg) organizes the transportation review around six questions. The [worked example](manuscript/figure4_validation_example.svg) uses invented trips to show why agreement on mode shares cannot establish individual accuracy. Both diagrams are available as vector PDFs in the manuscript directory. To regenerate the SVG and PDF pairs, install ReportLab and run `python scripts/draw_figures.py`. The website uses the checked-in files directly.
+The [research mind map](manuscript/figure1_research_map.svg) organizes the transportation review around six questions. The [worked example](manuscript/figure4_validation_example.svg) uses invented trips to show why agreement on mode shares cannot establish individual accuracy. All four illustrations and the [graphical abstract](manuscript/graphical_abstract.pdf) have editable SVG and vector PDF versions. They are conceptual drafts generated with code assisted by OpenAI Codex, pending journal policy clarification. To regenerate the SVG and PDF pairs, install ReportLab and run `python scripts/draw_figures.py`. The website uses the checked-in files directly.
 
 The [interactive guide](https://persona-atlas-llm-methods.jtzach.chatgpt.site/#view=map) and [evidence network](https://persona-atlas-llm-methods.jtzach.chatgpt.site/#view=map&panel=network) are part of the private preview. The network connects provisional method tags to catalogue records. GraphRAG remains a proposal documented in [the dated protocol amendment](docs/protocol-amendment-2026-12-12.md).
 
@@ -39,7 +41,7 @@ The [interactive guide](https://persona-atlas-llm-methods.jtzach.chatgpt.site/#v
 |---|---|
 | `site/` | Buildless HTML, CSS and JavaScript for the explorer |
 | `data/` | Public assessment snapshot, generated catalogue, graph and provenance |
-| `manuscript/` | IEEE Access draft, bibliography and required template assets |
+| `manuscript/` | COMMTR author draft, bibliography and editable vector figures |
 | `scripts/` | Offline data generation and static-site build |
 | `tests/` | Data and provenance checks |
 | `docs/` | Protocol amendments and development notes |
@@ -68,4 +70,4 @@ Please report corrections or candidate papers through [repository issues](https:
 
 ## Attribution and permissions
 
-The project distinguishes author-created review content from the publishers' source papers and the official IEEE template assets. Template provenance is recorded in `manuscript/TEMPLATE-NOTICE.txt`. No blanket license is asserted over third-party materials. Public repository access does not imply a license to redistribute the original paper PDFs.
+The project distinguishes author-created review content from the publishers' source papers and the historical IEEE template assets. Template provenance is recorded in `manuscript/TEMPLATE-NOTICE.txt`. No blanket license is asserted over third-party materials. Public repository access does not imply a license to redistribute the original paper PDFs.

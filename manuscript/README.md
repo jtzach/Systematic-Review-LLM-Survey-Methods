@@ -1,64 +1,23 @@
-# IEEE Access manuscript preparation
+# Communications in Transportation Research
 
-This author-review draft targets the **Survey** article category in **IEEE Access**. It has not been submitted. The 13 December 2026 visual revision retains the transportation scope and 10 November 2026 assessment snapshot. It introduces no new search, evidence decisions or GraphRAG experiment. See the [dated venue and resource amendment](../docs/protocol-amendment-2026-12-12.md).
+**Working Review for author assessment, 13 December 2026**
 
-The main source is `main.tex`. The scientific narrative and four illustrated explanations are in `content.tex`. The repository supplies `main.pdf` as a web reading copy. The original local LaTeX build is preserved in `output/pdf/ieee-access-review.pdf`. The public-source protocol remains in `review_protocol.tex`, with its original execution date and amendments. Screening and extraction records are managed separately from the typesetting files.
+*When do personas help large language models predict transportation behavior? A systematic review of travel choices and road-user interactions*
 
-Both named authors are affiliated only with the Technical University of Munich. The corresponding author is Ioannis Tzachristas, `ioannis.tzachristas@tum.de`. These details were confirmed by the author. No ORCID, IEEE membership, biography, funding statement or publication approval has been inferred.
+Ioannis Tzachristas and Constantinos Antoniou, Technical University of Munich. Correspondence goes to ioannis.tzachristas@tum.de.
 
-## What changed
+The primary editing document here is `main.tex`. Set pdfLaTeX as the compiler on Overleaf. The author PDF uses a compact two-column layout for reading. The journal requires its [Microsoft Word template](https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1498119308628897794&issn=2097-5023) for submission. A separate local Word draft was prepared for this revision. Future edits to either copy must be reconciled before submission. No journal submission has been made.
 
-- The official IEEE Access LaTeX class and IEEE bibliography style replace the Elsevier layout.
-- Four figures and two tables use full-width floats. The mind map connects six aspects of the research area. The workflow and conditioning panels show how models use person information. The two-commuter example illustrates how accurate mode shares can conceal incorrect individual predictions. Both people and their choices are hypothetical.
-- Draft headers replace unassigned publication dates, DOI and volume identifiers. These local overrides are isolated in `draft-format.tex`; the official class is unmodified.
-- The existing AI-use declaration is placed in the Acknowledgment section. The remaining disclosure requirements below are not represented as fulfilled.
-- Author biographies are explicitly marked pending. These placeholders must be replaced with author-approved text before submission.
-- A short Methods paragraph describes the actual Persona Atlas catalogue/provenance graph and marks inferred tags and pending human verification. The data-availability statement links to the working repository; no archival DOI, redistributed full texts or GraphRAG performance is claimed.
+## Contents
 
-## Requirements checked on 12 December 2026
+- `content.tex` compares travel and activity decisions with road-user interactions. It examines an intervention in each domain, a fare change and a crossing redesign.
+- `references.bib` records the report versions used in this synthesis. The generated `commtr-refs.tex` provides author–year references for the two-column preview. Rebuild with `python scripts/commtr_references.py` from the [review repository](https://github.com/jtzach/Systematic-Review-LLM-Survey-Methods) when a citation changes.
+- The four figure PDFs illustrate the research map, modeling workflow, conditioning methods and a hypothetical mode-share example. The separate graphical abstract summarizes the validation question. OpenAI Codex assisted with the drawing code. The shapes and examples were prepared for this review. No figures from LLM-PDM were reproduced.
+- `review_protocol.tex` preserves the 10 November 2026 protocol and its execution history. The change of journal adds no new eligibility decisions.
+- Earlier IEEE template assets and PNG illustrations remain for provenance. The active source no longer imports them.
 
-The [official submission guidelines](https://ieeeaccess.ieee.org/authors/submission-guidelines/) identify systematic literature reviews as Surveys and require a defined search/screening framework and a technical synthesis that adds to previous reviews. They require the IEEE Access two-column template, matching source and PDF files, all authors on both files, short author biographies, a populated public ORCID for the submitting author, and 3–10 keywords. The template describes a 150–250-word abstract; the retained abstract is approximately 214 words.
+## Before journal submission
 
-The journal recommends keeping the manuscript under 20 pages. Its page contains overlapping older and newer FAQ language for longer Surveys, so any eventual longer submission should be checked against the live instructions. The present draft has not been submitted to the portal or checked by its grammar checker.
+Resolve 683 retained title groups with unresolved eligibility in the assessment snapshot. Recheck source versions, full texts, citation coverage, unresolved records, possible retractions and extracted claims. Arrange independent human scrutiny of the authors’ own LLM-PDM study. Finalize the study flow and data availability statement from the linked ledger. The provisional 181 catalogue records include 64 recommendations for inclusion. These figures are distinct from final study counts.
 
-IEEE Access requires disclosure of AI-generated text in the acknowledgments and citation of the AI system in affected sections. The existing declaration is retained, but exact tool/model identification where available, section-level citations, author review and final wording remain to be completed. Illustrations already have provenance and AI-use descriptions in their captions. Their final compliance must be checked with the authors and applicable IEEE rules.
-
-## Scientific work and author inputs still open
-
-- Resolve the retained eligibility queue: the last audited snapshot contains 14,815 screened title groups and 683 retained groups with unresolved eligibility. These are not final study counts.
-- Complete source-version linkage, full-text assessment and evidence verification, including the five unavailable original pilot target texts and independent human scrutiny of the coauthored LLM-PDM report.
-- Complete or transparently amend remaining search/citation coverage; update searches before final submission if required by the agreed protocol.
-- Obtain human verification of eligibility, extraction and synthesis. No independent human screening has been claimed.
-- Agree funding, competing interests, contributions, biographies, ORCID and both authors' approval.
-- Verify the working repository link and contents at release, and establish any intended archival evidence deposit. A GitHub working repository is not automatically a final archived evidence dataset or DOI deposit.
-- Resolve the remaining optional bibliography fields and retraction/version checks before submission.
-
-## Web and print copies
-
-The manuscript and [four-page visual guide](../docs/persona-atlas-visual-guide.pdf) use smaller PDFs for online reading. The original source illustrations are retained. The local print build preserves the original embedded images. All 20 pages were compared with the print copies using rendered pages, extracted text, dimensions, links and document outlines.
-
-The web copies were prepared with PyMuPDF 1.27.1. Open a freshly compiled PDF as `doc` and use a separate output path to preserve the print original.
-
-```python
-doc.rewrite_images(quality=95, lossy=False, bitonal=False, gray=False)
-doc.save(output_path, garbage=3, deflate=True, use_objstms=1)
-```
-
-## Compile
-
-The complete official template dependencies used by the source are supplied in this directory. With a normal TeX installation, run:
-
-```sh
-pdflatex main.tex
-bibtex main
-pdflatex main.tex
-pdflatex main.tex
-```
-
-The same source also supports Tectonic/XeTeX for local verification through explicit mappings for the template's Type 1 fonts and a separate `xetex-compat.tex` shim. The preview uses the official spot color's CMYK alternate because the template's `spotcolor.sty` requires pdfTeX primitives; pdfLaTeX retains the original spot-color handling. The official template is designed for pdfLaTeX. Local Tectonic compatibility does not replace checking a final build in the chosen submission environment.
-
-`migration.json` records the original 12 December formatting migration and template provenance. Its historical figure hashes describe that earlier revision. `validation.json` records the current figure hashes, compilation, integrity and visual checks. `overleaf-sync.json` identifies the synchronized source revision. Temporary template examples, caches and renders are in `_work/` and are excluded from Git. No downloaded primary-study PDFs are redistributed in this directory.
-
-## Template provenance
-
-The official template was downloaded from the journal's [LaTeX template link](https://ieeeaccess.ieee.org/wp-content/uploads/2026/05/ACCESS_latex_template_20260513-1-1.zip), dated 13 May 2026. Its class files, bibliography style, font files, small logo/bullet assets and `spotcolor.sty` are third-party template materials, not newly authored project code. They retain their original notices; see `TEMPLATE-NOTICE.txt`. Sample manuscripts, sample author photographs and the template's example PDF are not included in the public manuscript source.
+Obtain author review of all AI-assisted work, clarify acceptability with COMMTR and replace materials if necessary. Confirm authorship contributions, funding, competing interests, biographies, photographs and author approvals. Resolve all placeholders, provide the separate graphical abstract and cover letter, and check the final release against the journal's current requirements. The template's production fields remain for the publisher.

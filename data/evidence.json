@@ -1,10 +1,10 @@
 {
   "metadata": {
     "title": "Persona-conditioned LLM evidence atlas",
-    "targetJournal": "IEEE Access",
+    "targetJournal": "Communications in Transportation Research",
     "status": "author-review",
     "sourceCutoff": "2026-11-10",
-    "websiteRevision": "2026-12-12",
+    "websiteRevision": "2026-12-13",
     "scope": "Current collection: persona-conditioned generative LLM methods for human transportation behavior. The schema can accommodate later domain extensions; no broader-domain search is claimed.",
     "counts": {
       "catalogueEntries": 181,

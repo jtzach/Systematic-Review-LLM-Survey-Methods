@@ -4,7 +4,7 @@
     "isGraphRAG": false,
     "description": "Report-to-source links reproduce recorded URLs. Method and persona-source links are explicitly inferred browse tags. No relation is a causal claim or evidence of methodological effectiveness.",
     "sourceCutoff": "2026-11-10",
-    "websiteRevision": "2026-12-12",
+    "websiteRevision": "2026-12-13",
     "nodeCount": 403,
     "edgeCount": 441
   },

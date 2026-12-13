@@ -1,95 +1,56 @@
 {
   "checked_date": "2026-12-13",
-  "status": "Visual revision of the IEEE Access author-review draft. Screening, verification and author approval remain open.",
-  "compiler": "Tectonic (XeTeX/xdvipdfmx), official IEEE Access class with separately documented local preview compatibility",
-  "native_pdflatex_or_overleaf_compilation_observed": false,
-  "manuscript_pages": 16,
-  "protocol_pages": 4,
+  "target": "Communications in Transportation Research",
+  "article_type": "Review",
+  "scientific_status": "Author review. Search and assessment snapshot 2026-11-10. Human verification pending.",
+  "journal_submitted": false,
+  "eligibility_unresolved_title_groups": 683,
+  "compiler": "Tectonic with XeTeX for the reading copy",
+  "native_overleaf_compile_observed": false,
+  "reading_copy_pages": 15,
+  "word_draft_pages": 15,
+  "word_template_sha256": "620ecae3b13c467e86fec2fc808f38695e8cd163e7d673f79d57ade660136894",
+  "local_word_draft_sha256": "27aea08790d26448ec68ad1185b6349c16e197c030fddd017341737b8cd876db",
   "cited_references": 50,
+  "abstract_words_whitespace": 205,
   "figures": 4,
   "tables": 2,
-  "integrity_checks": [
-    "All four figure references and two table labels resolve in order",
-    "The abstract, two tables, bibliography, 50 cited keys, public-source protocol and workflow illustration are preserved",
-    "Compiled reference labels match the cited bibliography keys",
-    "Official template files match the original migration hashes",
-    "Draft status, authorship contact and pending biographies are present in the compiled file",
-    "The two-person mode-share example is labeled hypothetical"
-  ],
-  "log_checks": "No overfull boxes, undefined citations or missing characters; nonfatal underfull layout warnings remain; BibTeX completed without warnings",
-  "visual_inspection": {
-    "reviewer_type": "AI assistant. Independent human scientific verification remains pending.",
-    "manuscript": "All 16 manuscript pages inspected in rendered contact sheets. Artwork and figure captions also checked at larger scale.",
-    "protocol": "Unchanged from the 12 December 2026 four-page visual check.",
-    "result": "No observed clipping, overlap or missing illustrations."
+  "graphical_abstract": true,
+  "reading_copy_pages_by_label": {
+    "fig:1": "4",
+    "fig:2": "4",
+    "fig:3": "5",
+    "tab:1": "5",
+    "fig:4": "11",
+    "tab:2": "12"
   },
-  "render_notes": "Poppler page renders inspected for the visual revision.",
-  "outputs": [
+  "log_checks": "No overfull boxes, undefined references or missing characters. Some underfull line warnings.",
+  "layout_checks": "Assistant checked renders of all pages of Word and LaTeX drafts and the four-page guide. Publisher pagination may change.",
+  "files": [
     {
-      "file": "output/pdf/ieee-access-review.pdf",
-      "sha256": "6a073f3e8f387fd0bf5fcabd881b71d7dd9e9407a6dd02d0a777095e28d13f55",
-      "bytes": 3005337,
-      "format": "Original local LaTeX build for print"
-    },
-    {
-      "file": "output/pdf/review-protocol.pdf",
-      "sha256": "fd67d30d4054a48065a0ee886c6678048abbf25c8e0d27ddb9666ad39c193137"
-    },
-    {
-      "file": "main.pdf",
-      "sha256": "92dccc1dede30306b53f784c698a184f991dd3f9a1a3bf7f740d273e3df9de6f",
-      "bytes": 1270208,
-      "format": "Web reading copy",
-      "print_sha256": "6a073f3e8f387fd0bf5fcabd881b71d7dd9e9407a6dd02d0a777095e28d13f55"
-    },
-    {
-      "file": "../docs/persona-atlas-visual-guide.pdf",
-      "sha256": "fd2b7bb869fc01e8d0fdf1338af9ea5ab0f70638cd906b4eff630b74cac515b3",
-      "bytes": 1138879,
-      "format": "Web reading copy",
-      "print_sha256": "31c8433f25b81dd21260b7c209f3878c269d7458faa890d6c7bd3916c64f72de"
-    }
-  ],
-  "journal_submitted": false,
-  "scope_broadened": false,
-  "companion_catalogue_graph_described": true,
-  "graphrag_answering_or_evaluation_implemented": false,
-  "human_verification_complete": false,
-  "remaining": "Eligibility resolution, source verification, author declarations/biographies/ORCID/approval, section-level AI citations and final live submission checks",
-  "current_sources": [
-    {
-      "file": "main.tex",
-      "sha256": "8e19b82ea5473205c8e64a8e5a621cbbd3972e5713d9b4c1b88ac8fc5e9ebe3b"
-    },
-    {
-      "file": "content.tex",
-      "sha256": "c63ae222f94469e2379ad7b10aa5f39389ac8d407825e3dd3c8fc76e56fb6afe"
+      "file": "graphical_abstract.pdf",
+      "sha256": "fb3ed48330d42b7ae7d370fb702458a8c88f110171709475c325abaf880dce8c"
     },
     {
       "file": "figure1_research_map.pdf",
-      "sha256": "dce68c5e3916d55d6121436cab737593878e63274d13e0d22dae880cfb928fef"
+      "sha256": "75ba0ccac70b0433d6f25e205b41e5b730ed4ceff6bced6f30222833f05dbaf0"
     },
     {
-      "file": "figure2_pipeline_panels.png",
-      "sha256": "8d83d118001a7198aff11030cb785cc86a5cd5446024e07ea1aa6d6d82650883"
+      "file": "figure2_pipeline_panels.pdf",
+      "sha256": "c58ab6f3deb72319d8b121f2bd7a4dd2532e5b6c21a1411628f3339b59c0bf2f"
     },
     {
-      "file": "figure3_conditioning_panels.png",
-      "sha256": "cbdfebde0a8b8b88fde9d30f824e67c2f6514270dc1e0f295e9b8be957457f8d"
+      "file": "figure3_conditioning_panels.pdf",
+      "sha256": "b29ea511e5582316609dee31a9244a4a064a693d71749cab58bb0f5e4e47aaee"
     },
     {
       "file": "figure4_validation_example.pdf",
-      "sha256": "6e25ae6affab90f36f38b93a6118f78d1cc2302b3583e0823e9b9f615dc680b0"
+      "sha256": "de472e5777a825077560149aa43214585b69d6939d633688cdf640a18f74604b"
+    },
+    {
+      "file": "main.pdf",
+      "sha256": "b15d60fdd1a0cbb55933368d940f5e5104f0b65d280e8f2ea2f9552609c34f9a"
     }
   ],
-  "float_pages": {
-    "fig:1": 4,
-    "fig:2": 5,
-    "fig:3": 6,
-    "tab:1": 7,
-    "fig:4": 13,
-    "tab:2": 13
-  },
-  "prior_record": "migration.json preserves the historical formatting migration and input hashes from 12 December 2026.",
-  "web_pdf_check": "PyMuPDF 1.27.1, image quality 95 with original source graphics retained. All 16 manuscript pages and four guide pages compared against the print originals by rendering. Text, page dimensions, links and document outlines retained."
+  "policy": "Seek editorial clarification of AI-assisted screening, synthesis and conceptual artwork. Human scientific verification and declarations are pending."
 }

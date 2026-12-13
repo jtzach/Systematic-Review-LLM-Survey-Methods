@@ -119,6 +119,7 @@
           <div class="guide-downloads">
             <a href="./visuals/research-mind-map.svg" target="_blank" rel="noopener">Full-size map</a>
             <a href="./visuals/research-mind-map.pdf" download>Map PDF</a>
+            <a href="./visuals/graphical-abstract.pdf" download>Graphical abstract</a>
             <a href="./downloads/persona-atlas-visual-guide.pdf" download>Four-page visual guide</a>
           </div>
         </div>
@@ -148,15 +149,15 @@
         <div class="guide-copy">
           <div class="eyebrow">FROM PEOPLE TO PREDICTIONS</div>
           <h3 id="workflow-title">Separate the person from the situation.</h3>
-          <p>A traveler’s usual trips describe their past behavior. A delayed train changes today’s options. The model can use both to simulate a choice.</p>
+          <p>A traveler’s usual trips describe their past behavior. A closed cycle path changes today’s options. The model can use both to simulate a choice.</p>
           <p>Reserve observed outcomes for an independent test. Giving the model those answers in advance would change what the test measures.</p>
           <a href="#view=map&amp;panel=conditioning" data-guide-link>Compare conditioning methods</a>
         </div>
         <figure>
-          <a href="./visuals/behavior-workflow.png" target="_blank" rel="noopener">
-            <img src="./visuals/behavior-workflow.png" loading="lazy" alt="Four illustrated stages. Observe people and travel histories, build a representation separate from the situation, simulate a response, then compare it with held-out human behavior.">
+          <a href="./visuals/behavior-workflow.svg" target="_blank" rel="noopener">
+            <img src="./visuals/behavior-workflow.svg" loading="lazy" alt="Four illustrated stages. Observe people and travel histories, build a representation separate from the situation, simulate a response, then compare it with held-out human behavior.">
           </a>
-          <figcaption>Illustrative workflow. <a href="./visuals/behavior-workflow.png" target="_blank" rel="noopener">Open full-size diagram</a></figcaption>
+          <figcaption>Illustrative workflow. <a href="./visuals/behavior-workflow.svg" target="_blank" rel="noopener">Open full-size diagram</a></figcaption>
         </figure>
       </section>
       <section data-guide="conditioning" class="illustrated-guide" hidden aria-labelledby="conditioning-title">
@@ -168,10 +169,10 @@
           <a href="#view=methods" data-view="methods">Browse all six method categories</a>
         </div>
         <figure>
-          <a href="./visuals/conditioning-methods.png" target="_blank" rel="noopener">
-            <img src="./visuals/conditioning-methods.png" loading="lazy" alt="A shared travel-choice task is shown alone, with an explicit persona, with retrieved history or with learned adaptation. The first three keep model weights fixed.">
+          <a href="./visuals/conditioning-methods.svg" target="_blank" rel="noopener">
+            <img src="./visuals/conditioning-methods.svg" loading="lazy" alt="A shared travel-choice task is shown alone, with an explicit persona, with retrieved history or with learned adaptation. The first three keep model weights fixed.">
           </a>
-          <figcaption>Illustrative comparison. <a href="./visuals/conditioning-methods.png" target="_blank" rel="noopener">Open full-size diagram</a></figcaption>
+          <figcaption>Illustrative comparison. <a href="./visuals/conditioning-methods.svg" target="_blank" rel="noopener">Open full-size diagram</a></figcaption>
         </figure>
       </section>
       <section data-guide="validation" class="illustrated-guide" hidden aria-labelledby="validation-title">
@@ -200,9 +201,9 @@
       </section>
     </section>
 
-    <section id="view-about" class="view-section" aria-labelledby="about-title" hidden><div class="section-heading"><div><div class="eyebrow">OPEN METHODS, VISIBLE LIMITS</div><h2 id="about-title">A review you can inspect.</h2><p>Persona Atlas accompanies a systematic review being prepared for IEEE Access.</p></div><a class="button secondary" href="./downloads/manuscript.pdf">Read the author-review manuscript</a></div>
+    <section id="view-about" class="view-section" aria-labelledby="about-title" hidden><div class="section-heading"><div><div class="eyebrow">OPEN METHODS, VISIBLE LIMITS</div><h2 id="about-title">A review you can inspect.</h2><p>Persona Atlas accompanies a systematic review being prepared for Communications in Transportation Research (COMMTR).</p></div><a class="button secondary" href="./downloads/manuscript.pdf">Read the author-review manuscript</a></div>
       <div class="about-grid"><article class="about-card"><h3>What is in this collection?</h3><p>Generative language-model methods that use profiles, preferences, traits or person-linked histories to model human transportation responses. The comparison spans travel and activity decisions, road-user behavior, and explicitly labeled boundary applications.</p><p>Current coverage is transportation. The data structure supports future domain collections; no cross-domain completeness is claimed.</p></article><article class="about-card"><h3>What is still being reviewed?</h3><div id="review-progress"></div><p>Report families, title groups and experiments are different units. An eligible recommendation is provisional and is not a final study-inclusion decision.</p></article><article class="about-card"><h3>How to read an assessment</h3><ol><li>Check the version and public source.</li><li>Inspect the source locations and appraisal notes.</li><li>Distinguish observed human evidence from synthetic targets.</li><li>Check whether a comparison isolates person conditioning.</li></ol><p>Extraction and eligibility recommendations are AI-assisted. Human verification remains pending.</p></article><article class="about-card"><h3>How to read the maps</h3><p>The <a href="#view=map" data-guide-link>research mind map</a> organizes questions about people, methods and evidence. The <a href="#view=map&amp;panel=network" data-guide-link>evidence network</a> connects specific reports to provisional method tags inferred from assessment notes. A missing link may reflect incomplete coding.</p><p>A future GraphRAG evaluation would compare graph-assisted retrieval with structured tables and text retrieval, using human-checked reference answers.</p></article></div>
-      <div class="about-lower"><div><h3>Authors and project</h3><p>Ioannis Tzachristas · Constantinos Antoniou<br>Technical University of Munich</p><p><a href="mailto:ioannis.tzachristas@tum.de">ioannis.tzachristas@tum.de</a></p><p>Target journal: <strong>IEEE Access</strong>. Author-review draft; not submitted.</p></div><div><h3>Reproducible resources</h3><ul class="resource-list"><li><a href="./data/evidence.json" download>Structured evidence catalogue · JSON</a></li><li><a href="./data/graph.json" download>Browsing graph and provenance · JSON</a></li><li><a href="https://github.com/jtzach/Systematic-Review-LLM-Survey-Methods" target="_blank" rel="noopener noreferrer">Source code, data and review files on GitHub</a></li></ul><p class="muted">The repository contains author-created review records. Follow source links for the original publications.</p></div></div>
+      <div class="about-lower"><div><h3>Authors and project</h3><p>Ioannis Tzachristas · Constantinos Antoniou<br>Technical University of Munich</p><p><a href="mailto:ioannis.tzachristas@tum.de">ioannis.tzachristas@tum.de</a></p><p>The authors are targeting <strong>Communications in Transportation Research (COMMTR)</strong>. The draft is under author review.</p></div><div><h3>Reproducible resources</h3><ul class="resource-list"><li><a href="./data/evidence.json" download>Structured evidence catalogue · JSON</a></li><li><a href="./data/graph.json" download>Browsing graph and provenance · JSON</a></li><li><a href="https://github.com/jtzach/Systematic-Review-LLM-Survey-Methods" target="_blank" rel="noopener noreferrer">Source code, data and review files on GitHub</a></li></ul><p class="muted">The repository contains author-created review records. Follow source links for the original publications.</p></div></div>
     </section>
   </main>
   <footer class="site-footer"><div><strong>Persona Atlas</strong><p>Inspect the method. Follow the evidence.</p></div><p>Transportation collection · Search snapshot 10 Nov 2026<br>Website edition 13 Dec 2026 · Human verification pending</p><a href="https://github.com/jtzach/Systematic-Review-LLM-Survey-Methods" target="_blank" rel="noopener noreferrer">Project repository</a></footer>

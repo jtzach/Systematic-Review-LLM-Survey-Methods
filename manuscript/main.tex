@@ -1,42 +1,71 @@
-\RequirePackage[T1]{fontenc}
-\input{xetex-compat}
-\documentclass[nolineno]{ieeeaccess}
-\usepackage{cite}
-\usepackage{amsmath,amssymb,amsfonts}
-\usepackage{graphicx,booktabs,array,textcomp}
-\usepackage{etoolbox}
-\usepackage{iftex}
+% Editable working document for the authors. Use COMMTR's Word template for submission.
+\documentclass[10pt,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[paperwidth=216mm,paperheight=285mm,top=21mm,bottom=19mm,left=21mm,right=21mm,headheight=12pt,headsep=6mm]{geometry}
+\usepackage{graphicx,booktabs,array,amsmath,amssymb,textcomp}
+\usepackage{fancyhdr,xcolor,titlesec,caption}
+\usepackage[authoryear,round,sort]{natbib}
 \usepackage{xurl}
-\usepackage[hidelinks]{hyperref}
+\definecolor{press}{HTML}{223D9B}
+\usepackage[colorlinks,allcolors=press]{hyperref}
 \urlstyle{same}
+\setlength{\columnsep}{6.5mm}
 \setlength{\emergencystretch}{2em}
-% The unmodified official template supports pdfLaTeX directly. These font maps
-% also permit local verification with XeTeX/Tectonic and xdvipdfmx.
-\ifXeTeX
-  \AtBeginDvi{\special{pdf:mapfile t1-times.map}}
-  \AtBeginDvi{\special{pdf:mapfile t1-formata.map}}
-  \AtBeginDvi{\special{pdf:mapfile t1-giovannistd.map}}
-\fi
-\input{draft-format}
-\begin{document}
-\history{Author-review draft revised 13 December 2026. Full-text assessment and human verification remain ongoing.}
-\doi{}
-\title{Persona conditioned large language models for human behavior modeling in transportation}
+\setlength{\parindent}{1.2em}
+\setlength{\bibsep}{2pt}
+\setlength{\bibhang}{1.2em}
+\renewcommand{\bibfont}{\small}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Tzachristas and Antoniou \enspace / \enspace Personas in transportation}
+\fancyhead[R]{\small Author draft \quad \thepage}
+\fancyfoot[L]{\footnotesize Communications in Transportation Research \enspace / \enspace Review}
+\fancyfoot[R]{\footnotesize Screening and verification in progress}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{press}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\large\bfseries}{\thesection}{.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt minus 1pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 1pt}{4pt}
+\captionsetup{font=small,labelfont=bf,labelsep=quad}
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\dbltopfraction}{.88}
+\renewcommand{\textfraction}{.09}
+\renewcommand{\dblfloatpagefraction}{.8}
+\setlength{\dbltextfloatsep}{11pt plus 2pt minus 1pt}
+\title{When do personas help large language models predict transportation behavior? A systematic review of travel choices and road-user interactions}
+\newcommand{\keywords}{large language models, personas, travel behavior, road-user interaction, behavioral validation, systematic review}
 \input{authors}
-\tfootnote{Prepared for IEEE Access as a Survey. Not submitted. Funding and author declarations remain pending.}
-\markboth{Tzachristas and Antoniou: Persona conditioned language models in transportation}{Tzachristas and Antoniou: Persona conditioned language models in transportation}
+\makeatletter
+\newcommand{\printtitle}{\@title}
+\makeatother
+\begin{document}
+\twocolumn[%
+\begin{@twocolumnfalse}
+\noindent{\color{press}\sffamily\bfseries Communications in Transportation Research\hfill Review \enspace / \enspace Author draft}\par
+\noindent{\color{press}\rule{\textwidth}{.6pt}}\par\vspace{7pt}
+{\raggedright\sffamily\bfseries\fontsize{17}{20}\selectfont\printtitle\par}
+\vspace{7pt}
+\noindent{\large\reviewauthors}\par
+\noindent{\small\reviewaddress\par}
+\noindent{\small\reviewcontact\par}
+\vspace{6pt}
+\renewenvironment{abstract}{\small\noindent\textcolor{press}{\textbf{ABSTRACT}}\quad}{\par}
 \begin{abstract}
-Large language models are increasingly conditioned on demographic profiles, preferences, behavioral histories and other representations of people to predict or simulate transportation behavior. This review compares how those representations enter generative models and what evidence supports their behavioral value across travel/activity decisions and road-user interactions. Public-source searching used OpenAlex, arXiv, TRID, bounded web searches and citation discovery. Title and available-abstract screening covered 14,815 normalized-title groups: 13,873 were excluded, 274 advanced to full text and 668 remained uncertain. Full-text assessment, further citation follow-up and human verification remain ongoing; this author-review version therefore presents an expanded provisional synthesis rather than a final systematic-review corpus. Inspected methods include profile prompting, observed-history conditioning, retrieval, learned behavioral representations and interacting agents. New evidence includes positive, null and adverse conditioning comparisons. Aggregate resemblance, constraint satisfaction, individual prediction and policy-response validity are distinct outcomes. Calibration, retrieval and downstream models can explain gains otherwise attributed to personas. Road-user models additionally require sequential, physical and interaction validity, while travel models require coherent activities, household constraints and representative population responses. We propose matched comparisons that distinguish adding person information from representing the same information differently, and separate empirical histories from agents' own generated memory. Persona-conditioned LLMs offer flexible behavioral interfaces, but their contribution depends on independently grounded, version-specific and task-appropriate validation.
+A model can reproduce the share of commuters who take the bus while assigning the wrong mode to every traveler. What evidence would justify using that model to predict an individual's response to a fare change? We examine how researchers use personas to condition large language models and how they test the resulting predictions in travel and activity decisions and road-user interactions. Searches of public sources and citation links yielded 14,815 groups of records with distinct normalized titles. At the assessment cutoff, 683 groups still required eligibility decisions. This working synthesis reports provisional findings from inspected studies pending full-text assessment and human verification. Studies use written profiles, observed histories, retrieved examples, learned representations and interacting agents. Results vary with the task and comparator. Added information, calibration or a downstream simulator can account for apparent gains. We propose two comparisons to isolate these effects. The first measures the value of person information under a fixed travel scenario. The second keeps the information constant and varies its representation. For travel choices, tests should distinguish population shares, individual predictions and responses to interventions. For road users, tests should additionally examine action timing, physical feasibility and responses to other people. The intended transportation decision determines which evidence is needed.
 \end{abstract}
-\begin{keywords}
-Behavioral validation, human mobility, large language models, personas, road-user behavior, travel behavior.
-\end{keywords}
-\maketitle
+\vspace{4pt}
+\noindent{\small\textcolor{press}{\textbf{KEYWORDS}}\quad\keywords\par}
+\vspace{5pt}
+\noindent{\footnotesize\itshape 13 December 2026. Working review for author assessment. Eligibility, declarations and approval remain open.\par}
+\noindent{\color{press}\rule{\textwidth}{.4pt}}\par\vspace{3pt}
+\end{@twocolumnfalse}]
+\raggedbottom
+\let\cite\citep
 \input{content}
 \input{declarations}
-\bibliographystyle{IEEEtran}
-\bibliography{references}
+\input{commtr-refs}
 \input{biographies}
-\EOD
-\vfill
+\section*{Graphical abstract}
+\noindent\makebox[\linewidth]{\includegraphics[height=170mm]{graphical_abstract.pdf}}
 \end{document}

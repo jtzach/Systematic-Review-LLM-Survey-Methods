@@ -1,8 +1,4 @@
-"""Rebuild the two original scientific diagrams in vector PDF and accessible SVG.
-
-Run with Python and ReportLab. The workflow and methods PNGs are independent
-illustrations and are never regenerated or changed by this script.
-"""
+"""Draw original conceptual diagrams for the COMMTR review and Persona Atlas."""
 from pathlib import Path
 from html import escape
 from reportlab.lib.colors import HexColor
@@ -11,30 +7,30 @@ from reportlab.pdfbase.pdfmetrics import stringWidth
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'manuscript'
-INK, MUTED, PAPER = '#172F49', '#425C74', '#FFFFFF'
-BLUE, GOLD, ORANGE = '#3264AC', '#B27706', '#CE5525'
-VIOLET, TEAL, GREEN = '#7853A6', '#147A7D', '#228058'
-ROSE = '#BA4053'
-
+INK, MUTED, PAPER = '#252827', '#445455', '#FFFFFF'
+BLUE, GOLD, ORANGE = '#9FBCC6', '#F3B44E', '#BB6247'
+TEAL, GREEN, ROSE = '#327978', '#A4CE99', '#BF4036'
+CREAM, MIST, SUN = '#F9E2B8', '#D6EBF0', '#F5CD49'
+from math import hypot
 
 class Plate:
     """A small shared drawing vocabulary keeps print and screen geometry identical."""
 
-    def __init__(self, filename, height, title, description):
+    def __init__(self, filename, height, title, description, width=1600):
         self.out = OUT / filename
         self.h = height
         self.svg = [
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="{height}" '
-            f'viewBox="0 0 1600 {height}" role="img" aria-labelledby="title description">',
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+            f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title description">',
             f'<title id="title">{escape(title)}</title><desc id="description">{escape(description)}</desc>'
         ]
-        self.c = Canvas(str(self.out.with_suffix('.pdf')), pagesize=(1600, height), invariant=1)
+        self.c = Canvas(str(self.out.with_suffix('.pdf')), pagesize=(width, height), invariant=1)
         self.c.setTitle(title)
         self.c.setSubject(description)
         self.c.setAuthor('Persona Atlas')
         self.c.setLineCap(1)
         self.c.setLineJoin(1)
-        self.box(0, 0, 1600, height, 0, PAPER)
+
 
     def style(self, fill, stroke, weight):
         if fill:
@@ -73,11 +69,11 @@ class Plate:
         self.path([(x1, y1), (x2, y2)], color, weight)
 
     def label(self, x, y, words, size, color=INK, bold=False, align='start', limit=None):
-        face = 'Helvetica-Bold' if bold else 'Helvetica'
+        face = 'Times-Bold' if bold else 'Times-Roman'
         width = stringWidth(words, face, size)
         if limit is not None and width > limit:
             raise ValueError(f'{words} needs {width:.1f} units, only {limit} allocated')
-        self.svg.append(f'<text x="{x}" y="{y}" font-family="Arial, Helvetica, sans-serif" '
+        self.svg.append(f'<text x="{x}" y="{y}" font-family="Times New Roman, Times, serif" '
                         f'font-size="{size}" font-weight="{700 if bold else 400}" text-anchor="{align}" '
                         f'fill="{color}">{escape(words)}</text>')
         self.c.setFillColor(HexColor(color))
@@ -95,14 +91,14 @@ class Plate:
 def smile(p, x, y, k=1):
     """White face, raised mouth corners, round eyes, antenna and blue ear pieces."""
     p.line(x, y-44*k, x, y-65*k, INK, 5*k)
-    p.dot(x, y-69*k, 9*k, '#FFBD46', INK, 4*k)
+    p.dot(x, y-69*k, 9*k, GOLD, INK, 4*k)
     for sign in (-1, 1):
-        p.box(x+sign*64*k-9*k, y-15*k, 18*k, 32*k, 7*k, '#61BBEF', INK, 4*k)
+        p.box(x+sign*64*k-9*k, y-15*k, 18*k, 32*k, 7*k, BLUE, INK, 4*k)
     p.box(x-60*k, y-42*k, 120*k, 88*k, 23*k, PAPER, INK, 5*k)
     for sign in (-1, 1):
         p.dot(x+sign*23*k, y-7*k, 8*k, INK)
         p.dot(x+sign*23*k+2*k, y-10*k, 2.2*k, PAPER)
-        p.dot(x+sign*40*k, y+11*k, 5*k, '#FFBDB0')
+        p.dot(x+sign*40*k, y+11*k, 5*k, '#E8B4A3')
     p.path([(x-20*k, y+10*k), (x-14*k, y+31*k, x+14*k, y+31*k, x+20*k, y+10*k)], INK, 5.7*k)
 
 
@@ -137,7 +133,7 @@ def walker(p, x, y, k=1, color=TEAL):
 
 def icon(p, name, x, y, color):
     """Six branch pictograms, each in a white medallion."""
-    p.dot(x, y, 31, PAPER)
+    p.dot(x, y, 26, PAPER)
     if name == 'sources':
         p.box(x-21, y-15, 42, 30, 5, PAPER, color, 3)
         p.dot(x-9, y-5, 5, color)
@@ -170,105 +166,11 @@ def icon(p, name, x, y, color):
         p.line(x+9, y+9, x+19, y+19, color, 5.5)
 
 
-def skyline(p):
-    """A small transit scene above the central topic."""
-    p.dot(866, 95, 29, '#FFD988')
-    for x, y, w in [(685, 140, 45), (733, 99, 49), (780, 128, 40), (819, 116, 46), (868, 150, 44)]:
-        p.box(x, y, w, 203-y, 5, '#E0ECF7', '#A2BDDA', 2)
-        for xx in range(x+10, x+w-5, 13):
-            for yy in range(y+12, 181, 18):
-                p.line(xx, yy, xx, yy+5, '#92AFCD', 4)
-    p.line(656, 203, 942, 203, '#6A8BAA', 3)
-    for x, y in [(678, 170), (916, 161)]:
-        p.line(x, y, x, 202, INK, 3)
-        p.dot(x, y-8, 18, '#A6DBBE', '#318969', 2.5)
-    bus(p, 795, 169, 1.17, '#528BD9')
-    p.line(742, 218, 795, 218, '#C0D4E7', 3)
-    p.line(805, 218, 842, 218, '#C0D4E7', 3)
-
-
-def street(p):
-    """A marked crossing below the central topic."""
-    p.line(644, 836, 956, 836, '#7296B1', 3)
-    p.line(661, 872, 939, 872, '#C5D6E4', 3)
-    for xx in range(793, 887, 22):
-        p.path([(xx, 844), (xx+12, 844), (xx+5, 865), (xx-8, 865)], None, 0, '#9DB2C7', True)
-    p.path([(655, 820), (655, 798, 656, 795, 678, 792), (693, 772), (733, 772),
-            (750, 792), (771, 795), (778, 796, 780, 802, 780, 820)], INK, 3.5, '#FFA55C', True)
-    p.path([(684, 793), (697, 777), (730, 777), (743, 793)], INK, 2.5, '#FFF5DC', True)
-    p.line(713, 778, 713, 793, INK, 2.5)
-    for xx in (681, 756):
-        p.dot(xx, 822, 12, INK)
-        p.dot(xx, 822, 5, '#DBE9F4')
-    walker(p, 839, 790, 1.78, '#227C79')
-    p.line(919, 779, 919, 834, INK, 5)
-    p.box(903, 721, 32, 63, 9, INK)
-    for y, c in [(734, '#FF9C93'), (752, '#FFDC87'), (770, '#73D7AF')]:
-        p.dot(919, y, 6, c)
-
-
-BRANCHES = [
-    ('sources', 'Persona sources', GOLD, '#FFFAEB', 'Whose behavior is represented?',
-     ['Observed profiles and trip histories', 'Inferred preferences or groups', 'Authored roles and traits']),
-    ('methods', 'Conditioning methods', ORANGE, '#FFF3EB', 'How does the model use a persona?',
-     ['Prompts, histories and retrieval', 'Learned representations or tuning', 'Interacting agents and hybrid models']),
-    ('study', 'Study design', BLUE, '#F1F6FF', 'What explains a change in predictions?',
-     ['Compare with context alone', 'Vary one model component at a time', 'Reserve unseen outcomes for testing']),
-    ('travel', 'Travel and activity', VIOLET, '#F8F3FF', 'Which trips does a person make?',
-     ['Mode, route and destination', 'Daily schedules and household needs', 'Responses to fares and service changes']),
-    ('road', 'Road users', TEAL, '#EBF9F9', 'How do people interact on the road?',
-     ['Crossing and yielding decisions', 'Driving style and trajectories', 'Responses to other road users']),
-    ('validation', 'Validation', GREEN, '#EFF9F2', 'What does the evidence support?',
-     ['Individual choices and group shares', 'Timing and physical feasibility', 'Transfer to new people or places']),
-]
-
-
-def mind_map():
-    p = Plate('figure1_research_map', 960, 'LLM personas in transportation',
-              'Six branches connect people and modeling methods to transportation behavior and evidence. '
-              + ' '.join(title + '. ' + ' '.join(s + '.' for s in lines)
-                         for _, title, _, _, _, lines in BRANCHES))
-    # Continuous colored stems connect the central hub to six tributary trees.
-    for i, (_, _, color, _, _, _) in enumerate(BRANCHES):
-        j = i % 3
-        x = (lambda u: u) if i < 3 else (lambda u: 1600-u)
-        end_y = (155, 480, 805)[j]
-        start_y = (392, 480, 568)[j]
-        p.path([(x(691), start_y), (x(580), start_y, x(649), end_y, x(551), end_y)],
-               color, 9)
-    skyline(p)
-    street(p)
-    for i, (name, title, tint, pale, question, leaves) in enumerate(BRANCHES):
-        # Reserve a separate connector beside every label, so no line crosses text.
-        x, y = (10 if i < 3 else 1035), 10+(i % 3)*325
-        p.box(x, y, 555, 290, 24, pale, tint, 2.2)
-        p.box(x, y, 555, 78, 24, tint)
-        p.box(x, y+39, 555, 39, 0, tint)
-        icon(p, name, x+43, y+39, tint)
-        p.label(x+91, y+51, title, 36, PAPER, True, limit=452)
-        p.label(x+22, y+117, question, 26, INK, True, limit=519)
-        p.line(x+28, y+147, x+28, y+248, tint, 3.2)
-        for n, s in enumerate(leaves):
-            yy = y+154+n*47
-            p.path([(x+28, yy-9), (x+28, yy+1, x+31, yy+4, x+42, yy+4), (x+48, yy+4)], tint, 3.2)
-            p.dot(x+49, yy+4, 5, tint)
-            p.label(x+65, yy+13, s, 25.5, INK, limit=481)
-        p.dot(x+555 if i < 3 else x, y+145, 8, PAPER, tint, 4)
-    # The hub has one friendly LLM face. Decorative scenes distinguish trips
-    # from street interactions without encoding magnitudes or extra observations.
-    p.dot(800, 480, 178, PAPER, '#C7D9EB', 3)
-    p.dot(800, 480, 164, '#EDF5FF')
-    smile(p, 800, 424, 1.13)
-    p.label(800, 528, 'LLM personas', 38, INK, True, 'middle', 300)
-    p.label(800, 572, 'in transportation', 31, INK, True, 'middle', 271)
-    p.finish()
-
-
 def portrait(p, x, y, alternative):
     skin = '#AF7050' if alternative else '#F6C39C'
-    shirt = '#74CABC' if alternative else '#FFAF89'
-    hair = '#243951'
-    p.dot(x, y, 49, '#E7F5F1' if alternative else '#FFEDDA')
+    shirt = BLUE if alternative else GOLD
+    hair = INK
+    p.dot(x, y, 49, MIST if alternative else CREAM)
     if not alternative:
         p.box(x-33, y-36, 66, 62, 24, hair)
     p.path([(x-35, y+36), (x-34, y+5, x+34, y+5, x+35, y+36),
@@ -288,53 +190,265 @@ def portrait(p, x, y, alternative):
     p.path([(x-7, y+5), (x-5, y+12, x+5, y+12, x+7, y+5)], INK, 2.8)
 
 
+def center(p, x, y, text, size=34, bold=False, width=None, color=INK):
+    p.label(x, y, text, size, color, bold, 'middle', width)
+
+
+def arrow(p, x, y, u, v, color=INK, width=4, tip=15):
+    length = hypot(u-x, v-y)
+    a, b = (u-x)/length, (v-y)/length
+    i, j = u-tip*a, v-tip*b
+    p.line(x, y, i, j, color, width)
+    p.path([(u,v), (i+.48*tip*b,j-.48*tip*a), (i-.48*tip*b,j+.48*tip*a)], color, 1, color, True)
+
+
+def tag(p, x, y, text, width, tint=PAPER, size=34):
+    p.box(x-width/2, y-31, width, 59, 0, tint, INK, 2.5)
+    center(p, x, y+10, text, size, False, width-13)
+
+
+def num(p, x, y, a, r=23):
+    p.dot(x, y, r, ORANGE)
+    center(p, x, y+r*.47, str(a), r*1.35, True, 2*r, PAPER)
+
+
+def database(p, x, y, k=1):
+    w, h = 61*k, 46*k
+    p.box(x-w, y-h, 2*w, 2*h, 0, GOLD, INK, 3*k)
+    for n in range(4):
+        t = y-h+n*(2*h/3)
+        p.path([(x-w,t), (x-w,t+29*k,x+w,t+29*k,x+w,t),
+                (x+w,t-29*k,x-w,t-29*k,x-w,t)] if n == 0 else
+               [(x-w,t), (x-w,t+29*k,x+w,t+29*k,x+w,t)], INK, 3*k,
+               GOLD if n in [0,3] else None)
+
+
+def profile(p, x, y):
+    p.box(x-87, y-67, 174, 134, 10, CREAM, INK, 3)
+    portrait(p, x-23, y, False)
+    for dy, end in [(-27,74),(-6,62),(15,71),(36,55)]:
+        p.line(x+39, y+dy, x+end, y+dy, MUTED, 4)
+
+
+def bars(p,x,y):
+    p.box(x-78,y-50,144,99,6,MIST,INK,3)
+    for dx,h,c in [(-59,28,BLUE),(-27,64,GOLD),(5,47,TEAL)]:
+        p.box(x+dx,y+31-h,22,h,0,c,INK,2)
+    p.line(x-66,y+31,x+42,y+31,INK,3)
+    p.line(x+66,y+18,x+98,y+51,INK,14)
+    p.dot(x+50,y+1,36,PAPER,INK,4)
+    p.dot(x+50,y+1,30,PAPER,BLUE,6)
+    p.path([(x+35,y+2),(x+45,y+11),(x+65,y-10)],TEAL,5)
+
+
+def travels(p,x,y,k=1):
+    bus(p, x-67*k, y, 1.17*k, BLUE)
+    bike(p,x+66*k,y,1.12*k,TEAL)
+
+
+def crossing(p, x, y):
+    p.line(x-119,y+37,x+124,y+37,INK,2.4)
+    for dx in [-17,7,31,55,79]:
+        p.line(x+dx,y+55,x+dx+10,y+42,BLUE,10)
+    walker(p,x+35,y-12,1.7,INK)
+    p.box(x+91,y-61,30,57,4,INK)
+    p.line(x+106,y-4,x+106,y+37,INK,4)
+    p.dot(x+106,y-47,8,'#EA8C68')
+    p.dot(x+106,y-19,8,GREEN)
+    bus(p,x-62,y-1,1.22, GOLD)
+
+
+BRANCHES = [
+    ('sources','Persona sources', 'Whose behavior is represented?',
+     ['Observed profiles and trips','Inferred preferences or groups','Authored roles and traits']),
+    ('methods','Conditioning methods','How does the model use a persona?',
+     ['Prompts, histories and retrieval','Learned representations or tuning','Interacting agents and hybrid models']),
+    ('study','Study design','What changes the predictions?',
+     ['Compare with context alone','Vary one component at a time','Reserve unseen outcomes for testing']),
+    ('travel','Travel and activity','Which trips does a person make?',
+     ['Mode, route and destination','Daily schedules and household needs','Responses to fares or service changes']),
+    ('road','Road users','How do people interact on the road?',
+     ['Crossing and yielding decisions','Driving style and trajectories','Responses to other road users']),
+    ('validation','Validation','What does the evidence support?',
+     ['Individual choices and group shares','Timing and physical feasibility','Transfer to new people or places'])
+]
+
+
+def mind_map():
+    p = Plate('figure1_research_map',960,'Personas in transportation',
+              'Six branches connect model design and transportation decisions. '+
+              ' '.join(title+'. '+question+' '+'. '.join(lines)+'.' for _,title,question,lines in BRANCHES))
+    for i, (name,title,question,leaves) in enumerate(BRANCHES):
+        left = i < 3
+        x,y = (12 if left else 1034), 12+(i%3)*325
+        end = x+554 if left else x
+        stem = 690 if left else 910
+        p.path([(stem,446+(i%3-1)*50), ((stem+end)/2,446+(i%3-1)*50,
+                (stem+end)/2,y+155,end,y+155)],INK,3)
+        tint = [CREAM,MIST,'#E7E8DE',CREAM,MIST,'#E7E8DE'][i]
+        p.box(x,y+30,554,261,15,PAPER,INK,2.8)
+        p.dot(end,y+155,8,GOLD,INK,2)
+        p.box(x+22,y+3,425,57,0,tint,INK,2.4)
+        icon(p,name,x+58,y+31,INK)
+        p.label(x+103,y+43,title,34,INK,True,limit=330)
+        p.label(x+24,y+105,question,31,INK,True,limit=510)
+        p.line(x+31,y+142,x+31,y+244,INK,2.4)
+        for j,leaf in enumerate(leaves):
+            row=y+142+j*51
+            p.line(x+31,row,x+52,row,INK,2.4)
+            p.dot(x+31,row,5.5,GOLD,INK,2)
+            p.label(x+62,row+10,leaf,31,INK,limit=481)
+    profile(p,800,123)
+    center(p,800,242,'Person information',33)
+    p.box(654,327,292,271,48,PAPER,INK,3)
+    smile(p,800,427,1.05)
+    center(p,800,529,'LLM personas',37,True)
+    center(p,800,571,'in transportation',33)
+    crossing(p,800,788)
+    center(p,800,905,'Transport decisions',33)
+    p.finish()
+
+
+def pipeline():
+    p = Plate('figure2_pipeline_panels',674,'A test of persona conditioning',
+              'Past trips inform a traveler profile. A cycle path closure changes the situation. '
+              'Compare a simulated travel choice with the observed choice reserved for testing.')
+    xs=[163,569,1009,1441]
+    headers=['Past trips','Person profile','Travel choice','Validation']
+    for i,x in enumerate(xs):
+        num(p,x-130,237,i+1)
+        tag(p,x,237,headers[i],203 if i!=1 else 209,size=33)
+    database(p,xs[0],380,1.09)
+    profile(p,xs[1],378)
+    smile(p,xs[2],395,1.24)
+    bars(p,xs[3],375)
+    for a,b in [(247,468),(668,904),(1115,1348)]:
+        arrow(p,a,375,b,375)
+    for x,s,t in zip(xs,['Earlier journeys','Usually cycles','Bus or bicycle?','Check the choice'],
+                    ['in a travel diary','to work','Predict one trip','for this traveler']):
+        center(p,x,506,s,33,width=306)
+        center(p,x,546,t,33,width=310)
+    tag(p,1009,45,'Current situation',308,MIST)
+    center(p,1009,125,'The cycle path is closed today',34)
+    arrow(p,1009,146,1009,196)
+    p.path([(1441,594),(1441,623),(1150,623)],INK,3.8)
+    arrow(p,1441,622,1441,566)
+    tag(p,802,623,'Observed trip held out from model development',692,CREAM,size=33)
+    p.finish()
+
+
+def conditioning():
+    p=Plate('figure3_conditioning_panels',856,'Four ways to condition a mode choice',
+            'Fix the trip and travel options. Compare context alone with a profile, '
+            'selected history and a learned representation. No performance is implied.')
+    rows=[
+        ('(a) Context only', 'Trip and options', 'No person information', 'Scenario prompt', 'Frozen model'),
+        ('(b) Explicit profile', 'Same trip and options', 'Usually cycles to work', 'Profile in prompt', 'Frozen model'),
+        ('(c) Retrieved history', 'Same trip and options', 'Selected earlier trips', 'History in prompt', 'Frozen model'),
+        ('(d) Learned adaptation', 'Same trip and options', 'Training examples', 'Learned parameters', 'Adapted system')
+    ]
+    for i,(name,trip,info,action,system) in enumerate(rows):
+        y=36+i*211
+        p.box(10,y,1580,174,24,PAPER,ROSE,4)
+        p.box(41,y-30,365,52,0,PAPER,ROSE,3)
+        center(p,223,y+7,name,33,False,352)
+        p.box(42,y+39,423,112,15,PAPER,'#DBA823',4)
+        center(p,253,y+83,trip,33,False,400)
+        center(p,253,y+126,info,33,False,400)
+        arrow(p,484,y+96,568,y+96,'#DBA823',16,29)
+        p.box(590,y+39,540,112,15,PAPER,'#DBA823',4)
+        smile(p,674,y+106,.74)
+        center(p,916,y+83,action,33,False,371)
+        center(p,916,y+126,system,33,False,375)
+        arrow(p,1152,y+96,1231,y+96,'#DBA823',16,29)
+        travels(p,1402,y+75,.91)
+        center(p,1402,y+145,'Mode choice',33)
+    p.finish()
+
+
 def example():
-    p = Plate('figure4_validation_example', 610, 'When group shares hide individual errors',
-              'Hypothetical example. Maya takes the bus and Leo cycles. The model predicts the opposite '
-              'for each. Both sets have half bus and half bicycle trips. Neither person is predicted correctly.')
-    p.box(10, 10, 1580, 590, 26, PAPER, '#CFDDEA', 2.5)
-    p.box(10, 10, 1580, 86, 26, INK)
-    p.box(10, 54, 1580, 42, 0, INK)
-    p.label(46, 67, 'Can the model get the totals right and both people wrong?', 38, PAPER, True, limit=1130)
-    p.box(1232, 29, 325, 48, 24, '#E9F2FF')
-    p.label(1394, 62, 'Hypothetical example', 26, INK, True, 'middle', 303)
-    p.label(60, 161, 'Commuter', 30, MUTED, True)
-    p.label(456, 161, 'Observed trip', 30, BLUE, True, 'middle')
-    smile(p, 669, 147, .43)
-    p.label(720, 161, 'Model prediction', 30, VIOLET, True)
-    p.line(48, 184, 1000, 184, '#C8D6E4', 2)
-    p.line(48, 365, 1000, 365, '#DCE5EC', 2)
-    for n, (name, first, second) in enumerate([('Maya', bus, bike), ('Leo', bike, bus)]):
-        y = 273+n*185
-        portrait(p, 105, y, n)
-        p.label(180, y+10, name, 32, INK, True)
-        for x, method in [(446, first), (820, second)]:
-            method(p, x, y-21, 1.26)
-            p.label(x, y+58, 'Bus' if method is bus else 'Bicycle', 28, INK, True, 'middle')
-        # Explicit mismatches avoid relying on color to communicate correctness.
-        p.dot(630, y-2, 26, '#FFF1EF', ROSE, 2.6)
-        p.line(619, y-13, 641, y+9, ROSE, 5)
-        p.line(641, y-13, 619, y+9, ROSE, 5)
-    p.line(1023, 121, 1023, 571, '#D8E2ED', 2.5)
-    p.box(1052, 121, 510, 266, 22, '#EBF7F1')
-    p.label(1080, 167, 'Group shares match', 32, GREEN, True)
-    for n, header in enumerate(['Observed', 'Predicted']):
-        y = 196+n*68
-        p.label(1080, y+34, header, 25, INK, True)
-        for i, color in enumerate([BLUE, TEAL]):
-            x = 1222+i*154
-            p.box(x, y, 154, 48, 0, color)
-            p.label(x+77, y+33, '50%', 25, PAPER, True, 'middle')
-    for x, color, label in [(1223, BLUE, 'Bus'), (1375, TEAL, 'Bicycle')]:
-        p.dot(x+10, 349, 9, color)
-        p.label(x+30, 358, label, 25, INK)
-    p.box(1052, 404, 510, 166, 22, '#FFF0F1')
-    p.label(1080, 453, 'Individual choices differ', 32, ROSE, True, limit=455)
-    p.label(1080, 532, '0 of 2', 54, ROSE, True)
-    p.label(1252, 528, 'predicted correctly', 28, INK, True, limit=290)
+    p=Plate('figure4_validation_example',574,'Correct totals can conceal two individual errors',
+             'Illustration only. Maya takes the bus and Leo cycles. Both model predictions are wrong. '
+             'The observed and predicted shares still match.')
+    for x,s in [(117,'Traveler'),(413,'Observed'),(806,'Predicted')]:
+        tag(p,x,46,s,207,MIST if s=='Observed' else CREAM if s=='Predicted' else PAPER)
+    smile(p,630,56,.52)
+    p.line(992,15,992,555,INK,2)
+    for i,(name,f,g) in enumerate([('Maya',bus,bike),('Leo',bike,bus)]):
+        y=196+204*i
+        portrait(p,117,y,i)
+        center(p,117,y+96,name,34)
+        for x,m in [(413,f),(806,g)]:
+            m(p,x,y,1.64)
+            center(p,x,y+96,'Bus' if m==bus else 'Bicycle',34)
+        p.line(512,y,581,y,INK,2.5)
+        p.line(646,y,710,y,INK,2.5)
+        p.line(597,y-17,631,y+17,ROSE,6)
+        p.line(597,y+17,631,y-17,ROSE,6)
+    center(p,506,552,'Correct individual predictions = 0 of 2',35,True)
+    center(p,1298,56,'Group mode shares',36,True)
+    for i,(s,c) in enumerate([('Observed',BLUE),('Predicted',GOLD)]):
+        x=1038+265*i
+        p.box(x,104,34,28,0,c,INK,2)
+        p.label(x+44,129,s,32)
+    for i,s in enumerate(['Bus','Bicycle']):
+        x=1165+i*260
+        for j,c in enumerate([BLUE,GOLD]):
+            u=x-92+j*97
+            p.box(u,223,86,180,0,c,INK,2)
+            center(p,u+43,206,'50%',32)
+        center(p,x,454,s,34)
+    p.line(1030,404,1562,404,INK,2.8)
+    center(p,1295,550,'Both shares match',35,True)
+    p.finish()
+
+
+def graphical_abstract():
+    p=Plate('graphical_abstract',2656,'Testing a transportation persona',
+            'A traveler profile and the current situation feed the model. Compare predicted trips and '
+            'crossings with human observations. Equal group shares can hide two incorrect predictions.',1062)
+    center(p,531,85,'When do personas help predict',70,True,1036)
+    center(p,531,170,'transportation behavior?',70,True)
+    p.line(38,221,1024,221,INK,3)
+    tag(p,263,315,'Person profile',390,CREAM,53)
+    tag(p,799,315,'Trip context',370,MIST,53)
+    profile(p,264,478)
+    travels(p,799,481,1.54)
+    center(p,264,633,'Usually cycles',50)
+    center(p,798,633,'Cycle path closed',50)
+    arrow(p,263,679,448,840,INK,6,25)
+    arrow(p,799,679,616,840,INK,6,25)
+    smile(p,531,978,2.08)
+    center(p,531,1157,'Large language model',59,True)
+    arrow(p,487,1206,302,1355,INK,6,25)
+    arrow(p,575,1206,760,1355,INK,6,25)
+    tag(p,266,1430,'Travel choices',411,CREAM,53)
+    tag(p,796,1430,'Road interactions',425,MIST,51)
+    travels(p,264,1610,1.62)
+    crossing(p,799,1610)
+    center(p,264,1756,'Who switches mode?',48)
+    center(p,798,1756,'Who crosses, when?',48)
+    p.line(38,1844,1024,1844,INK,3)
+    center(p,531,1950,'A two-traveler example',63,True)
+    for i,(name,actual,pred) in enumerate([('Maya',bus,bike),('Leo',bike,bus)]):
+        y=2158+158*i
+        portrait(p,88,y,i)
+        p.label(169,y+17,name,54)
+        actual(p,508,y,1.58)
+        pred(p,870,y,1.58)
+        p.line(667,y-18,703,y+18,ROSE,7)
+        p.line(667,y+18,703,y-18,ROSE,7)
+    center(p,508,2051,'Observed',50)
+    center(p,870,2051,'Predicted',50)
+    p.box(21,2430,1020,204,21,PAPER,INK,3.5)
+    center(p,531,2511,'Both mode shares match.',57,True)
+    center(p,531,2592,'Neither person is predicted correctly.',54,True,994)
     p.finish()
 
 
 if __name__ == '__main__':
     mind_map()
+    pipeline()
+    conditioning()
     example()
+    graphical_abstract()

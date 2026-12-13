@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1062" height="2656" viewBox="0 0 1062 2656" role="img" aria-labelledby="title description">
+<title id="title">Testing a transportation persona</title><desc id="description">A traveler profile and the current situation feed the model. Compare predicted trips and crossings with human observations. Equal group shares can hide two incorrect predictions.</desc>
+<text x="531" y="85" font-family="Times New Roman, Times, serif" font-size="70" font-weight="700" text-anchor="middle" fill="#252827">When do personas help predict</text>
+<text x="531" y="170" font-family="Times New Roman, Times, serif" font-size="70" font-weight="700" text-anchor="middle" fill="#252827">transportation behavior?</text>
+<path d="M38 221 L1024 221" fill="none" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="68.0" y="284" width="390" height="59" rx="0" fill="#F9E2B8" stroke="#252827" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="263" y="325" font-family="Times New Roman, Times, serif" font-size="53" font-weight="400" text-anchor="middle" fill="#252827">Person profile</text>
+<rect x="614.0" y="284" width="370" height="59" rx="0" fill="#D6EBF0" stroke="#252827" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="799" y="325" font-family="Times New Roman, Times, serif" font-size="53" font-weight="400" text-anchor="middle" fill="#252827">Trip context</text>
+<rect x="177" y="411" width="174" height="134" rx="10" fill="#F9E2B8" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="241" cy="478" r="49" fill="#F9E2B8" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="208" y="442" width="66" height="62" rx="24" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206 514 C207 483 275 483 276 514 C261 530 221 530 206 514 Z" fill="#F3B44E" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="241" cy="471" r="25" fill="#F6C39C" stroke="#252827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M215 473 C212 436 264 432 268 472 C259 470 255 463 248 456 C240 466 226 471 215 473" fill="#252827" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="230" cy="473" r="2.8" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="252" cy="473" r="2.8" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M234 483 C236 490 246 490 248 483" fill="none" stroke="#252827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M303 451 L338 451" fill="none" stroke="#445455" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M303 472 L326 472" fill="none" stroke="#445455" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M303 493 L335 493" fill="none" stroke="#445455" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M303 514 L319 514" fill="none" stroke="#445455" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="643.5677999999999" cy="517.036" r="16.216199999999997" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="643.5677999999999" cy="517.036" r="6.846839999999999" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="748.0722" cy="517.036" r="16.216199999999997" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="748.0722" cy="517.036" r="6.846839999999999" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="614.7389999999999" y="435.955" width="162.16199999999998" height="79.27919999999999" rx="14.414399999999999" fill="#9FBCC6" stroke="#252827" stroke-width="5.405399999999999" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="629.1533999999999" y="448.5676" width="27.026999999999997" height="32.432399999999994" rx="5.405399999999999" fill="#EDFAFF" stroke="#252827" stroke-width="3.2432399999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="663.3875999999999" y="448.5676" width="27.026999999999997" height="32.432399999999994" rx="5.405399999999999" fill="#EDFAFF" stroke="#252827" stroke-width="3.2432399999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="697.6217999999999" y="448.5676" width="27.026999999999997" height="32.432399999999994" rx="5.405399999999999" fill="#EDFAFF" stroke="#252827" stroke-width="3.2432399999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="731.8559999999999" y="448.5676" width="27.026999999999997" height="32.432399999999994" rx="5.405399999999999" fill="#EDFAFF" stroke="#252827" stroke-width="3.2432399999999997" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M627.3516 495.4144 L758.8829999999999 495.4144" fill="none" stroke="#FCDA77" stroke-width="7.207199999999999" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="769.6937999999999" cy="499.018" r="4.86486" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="848.896" cy="499.9728" r="29.321600000000004" fill="#FFFFFF" stroke="#252827" stroke-width="6.0368" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="952.384" cy="499.9728" r="29.321600000000004" fill="#FFFFFF" stroke="#252827" stroke-width="6.0368" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M848.896 499.9728 L876.4928 460.3024 L902.3648 499.9728 L848.896 499.9728" fill="none" stroke="#327978" stroke-width="7.7616000000000005" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M902.3648 499.9728 L935.136 460.3024 L876.4928 460.3024 L869.5936 444.7792" fill="none" stroke="#327978" stroke-width="7.7616000000000005" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M952.384 499.9728 L928.2368 439.6048 L943.76 439.6048" fill="none" stroke="#327978" stroke-width="7.7616000000000005" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M857.52 444.7792 L879.9424 444.7792" fill="none" stroke="#252827" stroke-width="6.8992" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="902.3648" cy="499.9728" r="6.8992" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="264" y="633" font-family="Times New Roman, Times, serif" font-size="50" font-weight="400" text-anchor="middle" fill="#252827">Usually cycles</text>
+<text x="798" y="633" font-family="Times New Roman, Times, serif" font-size="50" font-weight="400" text-anchor="middle" fill="#252827">Cycle path closed</text>
+<path d="M263 679 L429.1414471976306 823.5879621557758" fill="none" stroke="#252827" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M448 840 L437.0192253628582 814.5358568106385 L421.263669032403 832.6400675009131 Z" fill="#252827" stroke="#252827" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M799 679 L634.7698724852427 823.4866149173548" fill="none" stroke="#252827" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M616 840 L642.6962973249124 832.4961537102713 L626.843447645573 814.4770761244383 Z" fill="#252827" stroke="#252827" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M531 886.48 L531 842.8" fill="none" stroke="#252827" stroke-width="10.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="531" cy="834.48" r="18.72" fill="#F3B44E" stroke="#252827" stroke-width="8.32" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="379.15999999999997" y="946.8" width="37.44" height="66.56" rx="14.56" fill="#9FBCC6" stroke="#252827" stroke-width="8.32" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="645.4" y="946.8" width="37.44" height="66.56" rx="14.56" fill="#9FBCC6" stroke="#252827" stroke-width="8.32" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="406.2" y="890.64" width="249.60000000000002" height="183.04000000000002" rx="47.84" fill="#FFFFFF" stroke="#252827" stroke-width="10.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="483.15999999999997" cy="963.44" r="16.64" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="487.32" cy="957.2" r="4.5760000000000005" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="447.8" cy="1000.88" r="10.4" fill="#E8B4A3" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="578.84" cy="963.44" r="16.64" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="583.0" cy="957.2" r="4.5760000000000005" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="614.2" cy="1000.88" r="10.4" fill="#E8B4A3" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M489.4 998.8 C501.88 1042.48 560.12 1042.48 572.6 998.8" fill="none" stroke="#252827" stroke-width="11.856000000000002" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="531" y="1157" font-family="Times New Roman, Times, serif" font-size="59" font-weight="700" text-anchor="middle" fill="#252827">Large language model</text>
+<path d="M487 1206 L321.4702758622158 1339.318534575837" fill="none" stroke="#252827" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M302 1355 L328.997379265814 1348.6642669897005 L313.94317245861754 1329.9728021619735 Z" fill="#252827" stroke="#252827" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M575 1206 L740.5297241377842 1339.318534575837" fill="none" stroke="#252827" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M760 1355 L748.0568275413824 1329.9728021619735 L733.002620734186 1348.6642669897005 Z" fill="#252827" stroke="#252827" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="60.5" y="1399" width="411" height="59" rx="0" fill="#F9E2B8" stroke="#252827" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="266" y="1440" font-family="Times New Roman, Times, serif" font-size="53" font-weight="400" text-anchor="middle" fill="#252827">Travel choices</text>
+<rect x="583.5" y="1399" width="425" height="59" rx="0" fill="#D6EBF0" stroke="#252827" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="796" y="1440" font-family="Times New Roman, Times, serif" font-size="51" font-weight="400" text-anchor="middle" fill="#252827">Road interactions</text>
+<circle cx="100.49339999999998" cy="1647.908" r="17.0586" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="100.49339999999998" cy="1647.908" r="7.20252" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="210.42659999999998" cy="1647.908" r="17.0586" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="210.42659999999998" cy="1647.908" r="7.20252" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="70.16699999999999" y="1562.615" width="170.58599999999998" height="83.3976" rx="15.1632" fill="#9FBCC6" stroke="#252827" stroke-width="5.6861999999999995" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="85.33019999999998" y="1575.8828" width="28.431" height="34.1172" rx="5.6861999999999995" fill="#EDFAFF" stroke="#252827" stroke-width="3.41172" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="121.34279999999998" y="1575.8828" width="28.431" height="34.1172" rx="5.6861999999999995" fill="#EDFAFF" stroke="#252827" stroke-width="3.41172" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="157.35539999999997" y="1575.8828" width="28.431" height="34.1172" rx="5.6861999999999995" fill="#EDFAFF" stroke="#252827" stroke-width="3.41172" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="193.368" y="1575.8828" width="28.431" height="34.1172" rx="5.6861999999999995" fill="#EDFAFF" stroke="#252827" stroke-width="3.41172" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M83.43479999999998 1625.1632 L221.79899999999998 1625.1632" fill="none" stroke="#FCDA77" stroke-width="7.5816" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="233.17139999999998" cy="1628.954" r="5.11758" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="316.488" cy="1629.9584" r="30.844800000000003" fill="#FFFFFF" stroke="#252827" stroke-width="6.3504000000000005" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="425.35200000000003" cy="1629.9584" r="30.844800000000003" fill="#FFFFFF" stroke="#252827" stroke-width="6.3504000000000005" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M316.488 1629.9584 L345.51840000000004 1588.2272 L372.7344 1629.9584 L316.488 1629.9584" fill="none" stroke="#327978" stroke-width="8.164800000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M372.7344 1629.9584 L407.208 1588.2272 L345.51840000000004 1588.2272 L338.2608 1571.8976" fill="none" stroke="#327978" stroke-width="8.164800000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M425.35200000000003 1629.9584 L399.9504 1566.4544 L416.28000000000003 1566.4544" fill="none" stroke="#327978" stroke-width="8.164800000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M325.56 1571.8976 L349.1472 1571.8976" fill="none" stroke="#252827" stroke-width="7.257600000000001" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="372.7344" cy="1629.9584" r="7.257600000000001" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M680 1647 L923 1647" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M782 1665 L792 1652" fill="none" stroke="#9FBCC6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M806 1665 L816 1652" fill="none" stroke="#9FBCC6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M830 1665 L840 1652" fill="none" stroke="#9FBCC6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M854 1665 L864 1652" fill="none" stroke="#9FBCC6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M878 1665 L888 1652" fill="none" stroke="#9FBCC6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="842.5" cy="1562.3" r="10.2" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M839.1 1581.0 L830.6 1608.2 L808.5 1637.1" fill="none" stroke="#252827" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M830.6 1608.2 L849.3 1618.4 L856.1 1637.1" fill="none" stroke="#252827" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M808.5 1599.7 L818.7 1584.4 L839.1 1581.0 L849.3 1594.6 L862.9 1599.7" fill="none" stroke="#252827" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="890" y="1549" width="30" height="57" rx="4" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M905 1606 L905 1647" fill="none" stroke="#252827" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="905" cy="1563" r="8" fill="#EA8C68" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="905" cy="1591" r="8" fill="#A4CE99" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="701.62" cy="1633.4" r="10.98" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="701.62" cy="1633.4" r="4.636" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="772.38" cy="1633.4" r="10.98" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="772.38" cy="1633.4" r="4.636" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="682.1" y="1578.5" width="109.8" height="53.68" rx="9.76" fill="#F3B44E" stroke="#252827" stroke-width="3.66" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="691.86" y="1587.04" width="18.3" height="21.96" rx="3.66" fill="#EDFAFF" stroke="#252827" stroke-width="2.196" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="715.04" y="1587.04" width="18.3" height="21.96" rx="3.66" fill="#EDFAFF" stroke="#252827" stroke-width="2.196" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="738.22" y="1587.04" width="18.3" height="21.96" rx="3.66" fill="#EDFAFF" stroke="#252827" stroke-width="2.196" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="761.4" y="1587.04" width="18.3" height="21.96" rx="3.66" fill="#EDFAFF" stroke="#252827" stroke-width="2.196" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M690.64 1618.76 L779.7 1618.76" fill="none" stroke="#FCDA77" stroke-width="4.88" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="787.02" cy="1621.2" r="3.294" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="264" y="1756" font-family="Times New Roman, Times, serif" font-size="48" font-weight="400" text-anchor="middle" fill="#252827">Who switches mode?</text>
+<text x="798" y="1756" font-family="Times New Roman, Times, serif" font-size="48" font-weight="400" text-anchor="middle" fill="#252827">Who crosses, when?</text>
+<path d="M38 1844 L1024 1844" fill="none" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="531" y="1950" font-family="Times New Roman, Times, serif" font-size="63" font-weight="700" text-anchor="middle" fill="#252827">A two-traveler example</text>
+<circle cx="88" cy="2158" r="49" fill="#F9E2B8" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="55" y="2122" width="66" height="62" rx="24" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M53 2194 C54 2163 122 2163 123 2194 C108 2210 68 2210 53 2194 Z" fill="#F3B44E" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="88" cy="2151" r="25" fill="#F6C39C" stroke="#252827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M62 2153 C59 2116 111 2112 115 2152 C106 2150 102 2143 95 2136 C87 2146 73 2151 62 2153" fill="#252827" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="77" cy="2153" r="2.8" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="99" cy="2153" r="2.8" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M81 2163 C83 2170 93 2170 95 2163" fill="none" stroke="#252827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="169" y="2175" font-family="Times New Roman, Times, serif" font-size="54" font-weight="400" text-anchor="start" fill="#252827">Maya</text>
+<circle cx="462.18" cy="2189.6" r="14.22" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="462.18" cy="2189.6" r="6.004" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="553.82" cy="2189.6" r="14.22" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="553.82" cy="2189.6" r="6.004" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="436.9" y="2118.5" width="142.20000000000002" height="69.52000000000001" rx="12.64" fill="#9FBCC6" stroke="#252827" stroke-width="4.74" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="449.54" y="2129.56" width="23.700000000000003" height="28.44" rx="4.74" fill="#EDFAFF" stroke="#252827" stroke-width="2.8440000000000003" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="479.56" y="2129.56" width="23.700000000000003" height="28.44" rx="4.74" fill="#EDFAFF" stroke="#252827" stroke-width="2.8440000000000003" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="509.58" y="2129.56" width="23.700000000000003" height="28.44" rx="4.74" fill="#EDFAFF" stroke="#252827" stroke-width="2.8440000000000003" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="539.6" y="2129.56" width="23.700000000000003" height="28.44" rx="4.74" fill="#EDFAFF" stroke="#252827" stroke-width="2.8440000000000003" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M447.96 2170.64 L563.3 2170.64" fill="none" stroke="#FCDA77" stroke-width="6.32" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="572.78" cy="2173.8" r="4.266000000000001" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="822.6" cy="2175.38" r="26.86" fill="#FFFFFF" stroke="#252827" stroke-width="5.53" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="917.4" cy="2175.38" r="26.86" fill="#FFFFFF" stroke="#252827" stroke-width="5.53" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M822.6 2175.38 L847.88 2139.04 L871.58 2175.38 L822.6 2175.38" fill="none" stroke="#327978" stroke-width="7.11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M871.58 2175.38 L901.6 2139.04 L847.88 2139.04 L841.56 2124.82" fill="none" stroke="#327978" stroke-width="7.11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M917.4 2175.38 L895.28 2120.08 L909.5 2120.08" fill="none" stroke="#327978" stroke-width="7.11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M830.5 2124.82 L851.04 2124.82" fill="none" stroke="#252827" stroke-width="6.32" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="871.58" cy="2175.38" r="6.32" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M667 2140 L703 2176" fill="none" stroke="#BF4036" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M667 2176 L703 2140" fill="none" stroke="#BF4036" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="88" cy="2316" r="49" fill="#D6EBF0" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M53 2352 C54 2321 122 2321 123 2352 C108 2368 68 2368 53 2352 Z" fill="#9FBCC6" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="88" cy="2309" r="25" fill="#AF7050" stroke="#252827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="68" cy="2293" r="10" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="77" cy="2287" r="11" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="88" cy="2288" r="13" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="101" cy="2289" r="11" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="109" cy="2296" r="9" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="77" cy="2310" r="8" fill="#AF7050" stroke="#252827" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="99" cy="2310" r="8" fill="#AF7050" stroke="#252827" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M85 2310 L91 2310" fill="none" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="77" cy="2311" r="2.8" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="99" cy="2311" r="2.8" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M81 2321 C83 2328 93 2328 95 2321" fill="none" stroke="#252827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="169" y="2333" font-family="Times New Roman, Times, serif" font-size="54" font-weight="400" text-anchor="start" fill="#252827">Leo</text>
+<circle cx="460.6" cy="2333.38" r="26.86" fill="#FFFFFF" stroke="#252827" stroke-width="5.53" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="555.4" cy="2333.38" r="26.86" fill="#FFFFFF" stroke="#252827" stroke-width="5.53" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M460.6 2333.38 L485.88 2297.04 L509.58 2333.38 L460.6 2333.38" fill="none" stroke="#327978" stroke-width="7.11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M509.58 2333.38 L539.6 2297.04 L485.88 2297.04 L479.56 2282.82" fill="none" stroke="#327978" stroke-width="7.11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M555.4 2333.38 L533.28 2278.08 L547.5 2278.08" fill="none" stroke="#327978" stroke-width="7.11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M468.5 2282.82 L489.04 2282.82" fill="none" stroke="#252827" stroke-width="6.32" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="509.58" cy="2333.38" r="6.32" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="824.18" cy="2347.6" r="14.22" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="824.18" cy="2347.6" r="6.004" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="915.82" cy="2347.6" r="14.22" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="915.82" cy="2347.6" r="6.004" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="798.9" y="2276.5" width="142.20000000000002" height="69.52000000000001" rx="12.64" fill="#9FBCC6" stroke="#252827" stroke-width="4.74" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="811.54" y="2287.56" width="23.700000000000003" height="28.44" rx="4.74" fill="#EDFAFF" stroke="#252827" stroke-width="2.8440000000000003" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="841.56" y="2287.56" width="23.700000000000003" height="28.44" rx="4.74" fill="#EDFAFF" stroke="#252827" stroke-width="2.8440000000000003" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="871.58" y="2287.56" width="23.700000000000003" height="28.44" rx="4.74" fill="#EDFAFF" stroke="#252827" stroke-width="2.8440000000000003" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="901.6" y="2287.56" width="23.700000000000003" height="28.44" rx="4.74" fill="#EDFAFF" stroke="#252827" stroke-width="2.8440000000000003" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M809.96 2328.64 L925.3 2328.64" fill="none" stroke="#FCDA77" stroke-width="6.32" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="934.78" cy="2331.8" r="4.266000000000001" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M667 2298 L703 2334" fill="none" stroke="#BF4036" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M667 2334 L703 2298" fill="none" stroke="#BF4036" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="508" y="2051" font-family="Times New Roman, Times, serif" font-size="50" font-weight="400" text-anchor="middle" fill="#252827">Observed</text>
+<text x="870" y="2051" font-family="Times New Roman, Times, serif" font-size="50" font-weight="400" text-anchor="middle" fill="#252827">Predicted</text>
+<rect x="21" y="2430" width="1020" height="204" rx="21" fill="#FFFFFF" stroke="#252827" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="531" y="2511" font-family="Times New Roman, Times, serif" font-size="57" font-weight="700" text-anchor="middle" fill="#252827">Both mode shares match.</text>
+<text x="531" y="2592" font-family="Times New Roman, Times, serif" font-size="54" font-weight="700" text-anchor="middle" fill="#252827">Neither person is predicted correctly.</text>
+</svg>
