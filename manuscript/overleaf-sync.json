@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "destination": "Author-supplied shared Overleaf project",
   "status": "Pushed and remote revision verified",
-  "previous_commit": "217de3bc2331dff4bb26b45e68c7cd82ef193135",
-  "commit": "76ced040093139458180e51b1db9fdfdc1e71826",
-  "verified_remote_commit": "76ced040093139458180e51b1db9fdfdc1e71826",
+  "previous_commit": "76ced040093139458180e51b1db9fdfdc1e71826",
+  "commit": "352a9eba269397f95a91fac3c20886ac8ea65101",
+  "verified_remote_commit": "352a9eba269397f95a91fac3c20886ac8ea65101",
   "push_mode": "Normal fast-forward push; no force",
   "existing_history_preserved": true,
   "legacy_files_deleted": false,
@@ -28,7 +28,7 @@
     },
     {
       "file": "content.tex",
-      "sha256": "19a93f9ba7a7c6fcc063a0f097152d86a703f66c79fda7e14cfc5aa09cf4f222"
+      "sha256": "c63ae222f94469e2379ad7b10aa5f39389ac8d407825e3dd3c8fc76e56fb6afe"
     },
     {
       "file": "declarations.tex",
@@ -40,7 +40,7 @@
     },
     {
       "file": "figure1_research_map.pdf",
-      "sha256": "526ba7b612d3aebaed038e61b810b9ab58177b0d1c30382c701df08dabdfe497"
+      "sha256": "dce68c5e3916d55d6121436cab737593878e63274d13e0d22dae880cfb928fef"
     },
     {
       "file": "figure2_pipeline_panels.png",
@@ -48,7 +48,11 @@
     },
     {
       "file": "figure3_conditioning_panels.png",
-      "sha256": "4228bae4381605fee0df0f8ef89aa7293f7a62bc8046013c27309a44d57f6326"
+      "sha256": "cbdfebde0a8b8b88fde9d30f824e67c2f6514270dc1e0f295e9b8be957457f8d"
+    },
+    {
+      "file": "figure4_validation_example.pdf",
+      "sha256": "6e25ae6affab90f36f38b93a6118f78d1cc2302b3583e0823e9b9f615dc680b0"
     },
     {
       "file": "ieeeaccess.cls",
@@ -68,7 +72,7 @@
     },
     {
       "file": "main.tex",
-      "sha256": "5f195ac3ae3f68209a559cee414e92d288d1fb90ef1de83e0f25474957d6294e"
+      "sha256": "8e19b82ea5473205c8e64a8e5a621cbbd3972e5713d9b4c1b88ac8fc5e9ebe3b"
     },
     {
       "file": "notaglinelogo.png",
@@ -270,19 +274,22 @@
   "official_template_files": "Unmodified; upstream whitespace retained",
   "scientific_status": "Provisional synthesis; eligibility assessment, human verification and author declarations remain open",
   "journal_submitted": false,
-  "source_sync_commit": "4e44d76571f3c4d3b38cbde7a542e9c336e4565c",
+  "source_sync_commit": "352a9eba269397f95a91fac3c20886ac8ea65101",
   "additional_files": [
     "README.md with Overleaf-specific compilation and author-review status",
     ".gitattributes preserving exact bytes and marking PDF/PNG/font binaries"
   ],
   "asset_integrity": {
-    "checked_date": "2026-12-12",
-    "method": "Compared raw git show HEAD:file subprocess bytes with source files; no PowerShell text redirection",
-    "checked_files": 61,
-    "mismatches_before_attributes": 0,
-    "mismatches_after_attributes": 0,
-    "renormalized_scope": "Only 61 copied source/template files; no content changes resulted",
-    "figure1_research_map_pdf_sha256": "526ba7b612d3aebaed038e61b810b9ab58177b0d1c30382c701df08dabdfe497",
+    "checked_date": "2026-12-13",
+    "method": "Compared each source file as a Git blob against the verified remote revision tree",
+    "checked_files": 62,
+    "mismatches": 0,
+    "figure_sha256": {
+      "figure1_research_map.pdf": "dce68c5e3916d55d6121436cab737593878e63274d13e0d22dae880cfb928fef",
+      "figure2_pipeline_panels.png": "8d83d118001a7198aff11030cb785cc86a5cd5446024e07ea1aa6d6d82650883",
+      "figure3_conditioning_panels.png": "cbdfebde0a8b8b88fde9d30f824e67c2f6514270dc1e0f295e9b8be957457f8d",
+      "figure4_validation_example.pdf": "6e25ae6affab90f36f38b93a6118f78d1cc2302b3583e0823e9b9f615dc680b0"
+    },
     "attribute_rules": [
       "* -text",
       "*.pdf binary",
@@ -291,5 +298,13 @@
       "*.tfm binary"
     ],
     "attribute_commit": "76ced040093139458180e51b1db9fdfdc1e71826"
-  }
+  },
+  "updated_files": [
+    "main.tex",
+    "content.tex",
+    "figure1_research_map.pdf",
+    "figure3_conditioning_panels.png",
+    "figure4_validation_example.pdf",
+    "README.md"
+  ]
 }

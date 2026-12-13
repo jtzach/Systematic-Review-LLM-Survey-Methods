@@ -7,6 +7,15 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 
+VISUALS = {
+    'figure1_research_map.svg': 'research-mind-map.svg',
+    'figure1_research_map.pdf': 'research-mind-map.pdf',
+    'figure2_pipeline_panels.png': 'behavior-workflow.png',
+    'figure3_conditioning_panels.png': 'conditioning-methods.png',
+    'figure4_validation_example.svg': 'validation-example.svg',
+    'figure4_validation_example.pdf': 'validation-example.pdf',
+}
+
 def build(output: Path, require_manuscript: bool = False) -> dict:
     output = output.resolve()
     if not output.is_relative_to(ROOT):
@@ -15,6 +24,9 @@ def build(output: Path, require_manuscript: bool = False) -> dict:
         raise ValueError('Build output cannot replace a source directory')
     source = ROOT/'site'
     required = [source/'index.html', source/'app.js', source/'engine.mjs', source/'styles.css', ROOT/'data/evidence.json', ROOT/'data/graph.json']
+    required.extend([source/'guide.css', *(ROOT/'manuscript'/filename for filename in VISUALS)])
+    guide = ROOT/'docs'/'persona-atlas-visual-guide.pdf'
+    required.append(guide)
     if require_manuscript:
         required.append(ROOT/'manuscript/main.pdf')
     for path in required:
@@ -34,6 +46,9 @@ def build(output: Path, require_manuscript: bool = False) -> dict:
             copy(path, path.relative_to(source))
     for name in ('evidence.json', 'graph.json'):
         copy(ROOT/'data'/name, Path('data')/name)
+    for source_name, web_name in VISUALS.items():
+        copy(ROOT/'manuscript'/source_name, Path('visuals')/web_name)
+    copy(guide, Path('downloads')/guide.name)
     manuscript = ROOT/'manuscript/main.pdf'
     if manuscript.is_file():
         copy(manuscript, Path('downloads/manuscript.pdf'))

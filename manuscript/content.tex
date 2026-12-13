@@ -48,18 +48,22 @@ Appraisal separates persona consistency, plausibility, population resemblance, i
 
 \section{A framework for persona conditioned transportation models}
 
+The six branches of Figure~\ref{fig:1} connect model design to behavioral evidence. A commuter's past trips might inform a prediction of tomorrow's travel mode. A pedestrian's crossing history might inform a prediction of when they will step off the curb. Both tasks call for a comparison with and without person information, but the second also requires evidence about timing and interaction.
+
 \subsection{Person representations and their grounding}
 
 A useful taxonomy begins with the source of person information. Observed individual representations draw on a respondent's attributes, choices, or history. Population representations describe a segment or archetype, such as a cyclist comfort group. Designed personas specify hypothetical characteristics. Learned representations encode information in embeddings or adapted parameters. History-based representations retain sequences of observations or decisions, potentially with no explicit trait description. These categories can overlap: a household agent may combine demographic attributes, an activity history, and a learned preference representation.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=\linewidth]{figure1_research_map.pdf}
-\caption{Conceptual organization of persona-conditioned transportation modeling across people and representations, conditioning mechanisms, transportation behaviors, and evidence and validation. Travel decisions and road-user interactions share evaluation questions while differing in temporal and interaction demands. This proposed framework contains no empirical counts or estimates of the literature's distribution. Created programmatically with SVG and ReportLab using OpenAI Codex assistance (GPT-6-based assistant; exact model build not exposed).}\label{fig:1}
+\caption{Research map of persona-conditioned LLMs in transportation. The left branches cover persona sources, conditioning methods and study design. The right branches distinguish travel and activity decisions from road-user interactions and identify validation targets. Branches organize concepts without encoding study counts or effect sizes. Original vector diagram drawn with code using OpenAI Codex.}\label{fig:1}
 \end{figure*}
 
 Grounding should be recorded separately from representation format. A detailed narrative can be entirely invented, while a short vector may be estimated from observed behavior. Likewise, a history can contain human observations or the model's own generated actions. The latter can stabilize an ongoing simulation but does not independently establish that the simulated person resembles a real individual. Treating both as simply personalized obscures this distinction. A reproducible report should specify who or what the persona refers to, which evidence supports each component, and how missing information was handled.
 
 \subsection{Conditioning mechanisms}
+
+Figure~\ref{fig:2} follows a person representation from the observations used to build it to an independent test of the model's responses.
 
 Explicit prompting places attributes, preferences, or a role description in the model's context. Its transparency makes the intervention easy to inspect, but wording, ordering, missing attributes, and instructions about role adoption can influence behavior. General persona research reinforces the need to record the exact prompt rather than a label such as demographic personalization \cite{AI4T_BR05,AI4T_BC01}. A natural-language profile should therefore be treated as an experimental input with a defined construction procedure.
 
@@ -76,7 +80,7 @@ Interacting-agent designs distribute decision-making across travelers, household
 
 Three outputs are often conflated: a prediction of a person's response, a synthetic response attributed to a hypothetical person, and a recommendation intended to help a real person. The first can be evaluated against an observed individual outcome. The second requires a stated target distribution or behavioral process. The third concerns assistance and may be useful even when it does not reproduce what a person would have chosen. This review centers on the first two. A personalized route assistant does not become a human route-choice model solely because it knows the user's preferences.
 
-The distinction is equally important for road-user systems. A generative model may output high-level intentions, maneuver classes, motion parameters, or complete trajectories. A simulator then converts these into actions under physical constraints. The resulting trajectory is jointly determined by the LLM and the simulator. A paper's claim should match the level actually generated and evaluated. Figure 3 contrasts a context-only reference condition with three illustrative conditioning mechanisms, distinguishing the supplied information, model, and behavioral output.
+The distinction is equally important for road-user systems. A generative model may output high-level intentions, maneuver classes, motion parameters, or complete trajectories. A simulator then converts these into actions under physical constraints. The resulting trajectory is jointly determined by the LLM and the simulator. A paper's claim should match the level actually generated and evaluated. Figure~\ref{fig:3} contrasts a context-only reference condition with three illustrative conditioning mechanisms, distinguishing the supplied information, model, and behavioral output.
 
 \begin{figure*}[t]
 \centering\includegraphics[width=\linewidth]{figure3_conditioning_panels.png}
@@ -212,7 +216,12 @@ Information availability must match the intended use. Predicting future decision
 
 \subsection{Individual and population fidelity}
 
-Agreement at the population level is insufficient to establish individual fidelity. Different models can reproduce the same overall mode share while assigning modes to different people. Matching an average satisfaction score can conceal incorrect variation across households or subgroups. A population simulator should therefore examine distributions and relevant conditional patterns; an individual predictor should also examine person-level outcomes or repeated decisions. General survey-persona research provides a useful warning that group resemblance and participant correspondence are distinct evaluation targets \cite{AI4T_BC02}.
+Agreement at the population level is insufficient to establish individual fidelity. In the hypothetical example in Figure~\ref{fig:4}, a model reproduces the observed mode shares exactly while assigning each commuter the other's mode. Matching an average satisfaction score can likewise conceal incorrect variation across households or subgroups. A population simulator should therefore examine distributions and relevant conditional patterns. An individual predictor should also examine person-level outcomes or repeated decisions. General survey-persona research provides a useful warning that group resemblance and participant correspondence are distinct evaluation targets \cite{AI4T_BC02}.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\linewidth]{figure4_validation_example.pdf}
+\caption{Why matching mode shares can conceal individual errors. Maya takes the bus and Leo cycles. Swapping their predicted modes preserves both 50\% shares but gives zero correct predictions out of two. This constructed example illustrates a property of aggregation and contains no study observations or model performance estimates. Original vector diagram drawn with code using OpenAI Codex.}\label{fig:4}
+\end{figure*}
 
 \subsection{Sequential and interaction validity}
 
@@ -292,4 +301,4 @@ The current evidence map remains provisional because full-text retrieval and ass
 
 \section*{Acknowledgment}\label{sec:ai-disclosure}
 
-OpenAI Codex was used to assist with public-source retrieval, provisional eligibility assessment, evidence extraction, coding, manuscript organization and drafting, reference management, and figure preparation. Conceptual illustrations also used OpenAI's image-generation tool, as disclosed in their captions. The exact image-model version was not exposed by the interface. This author-review version has not yet undergone the authors' final source verification, editing, and approval. No AI system is listed as an author, and no completed human review is asserted. The disclosure and the Methods section must be updated to describe the human verification actually completed before submission.
+OpenAI Codex was used to assist with public-source retrieval, provisional eligibility assessment, evidence extraction, coding, manuscript organization and drafting, reference management, and figure preparation. Figures~\ref{fig:1} and~\ref{fig:4} were drawn with code. Figures~\ref{fig:2} and~\ref{fig:3} used OpenAI's image-generation tool, as disclosed in their captions. The exact image-model version was not exposed by the interface. This author-review version has not yet undergone the authors' final source verification, editing, and approval. No AI system is listed as an author, and no completed human review is asserted. The disclosure and the Methods section must be updated to describe the human verification actually completed before submission.

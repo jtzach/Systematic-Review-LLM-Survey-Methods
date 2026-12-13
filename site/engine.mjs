@@ -1,5 +1,13 @@
 export const PAGE_SIZE = 12;
 export const VIEWS = new Set(['explore','methods','map','about']);
+const GUIDE_PANELS = new Set(['overview','workflow','conditioning','validation','network']);
+const BRANCH_IDS = new Set(['sources','conditioning','design','travel','road','validation']);
+
+export function libraryRoute(filters={}) {
+  return {view:'explore',q:'',domain:'',persona:'',scope:'',sort:'relevance',methods:[],
+    status:'eligible-recommendation',page:1,paper:'',mapMethod:'',panel:'overview',branch:'',...filters};
+}
+
 const STATUS_ORDER = {'eligible-recommendation':0,contextual:1,uncertain:2,'awaiting-fulltext':3,'excluded-recommendation':4};
 export function normalize(value){return String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
 export function safeUrl(value){try{const u=new URL(String(value));return ['https:','http:'].includes(u.protocol)?u.href:null;}catch{return null;}}
@@ -24,9 +32,13 @@ export function parseState(hash,records=[],taxonomy={}){
  const p=new URLSearchParams(String(hash||'').replace(/^#/,''));
  const valid=(key,value)=>value&&(taxonomy[key]||[]).some(t=>t.id===value)?value:'';
  const ids=new Set(records.map(r=>r.id));
- return {view:VIEWS.has(p.get('view'))?p.get('view'):'explore',q:(p.get('q')||'').slice(0,400),domain:valid('domains',p.get('domain')),status:valid('statuses',p.get('status')),scope:valid('scopes',p.get('scope')),persona:valid('personaSources',p.get('persona')),methods:[...new Set((p.get('methods')||'').split(',').filter(x=>valid('methods',x)))],sort:['newest','title'].includes(p.get('sort'))?p.get('sort'):'relevance',page:Math.max(1,Math.min(999,Number.parseInt(p.get('page'),10)||1)),mapMethod:valid('methods',p.get('map')),paper:ids.has(p.get('paper'))?p.get('paper'):'',compare:[...new Set((p.get('compare')||'').split(',').filter(x=>ids.has(x)))].slice(0,3)};
+ const mapMethod=valid('methods',p.get('map'));
+ const panel=GUIDE_PANELS.has(p.get('panel'))?p.get('panel'):(mapMethod?'network':'overview');
+ const branch=BRANCH_IDS.has(p.get('branch'))?p.get('branch'):'';
+
+ return {view:VIEWS.has(p.get('view'))?p.get('view'):'explore',q:(p.get('q')||'').slice(0,400),domain:valid('domains',p.get('domain')),status:valid('statuses',p.get('status')),scope:valid('scopes',p.get('scope')),persona:valid('personaSources',p.get('persona')),methods:[...new Set((p.get('methods')||'').split(',').filter(x=>valid('methods',x)))],sort:['newest','title'].includes(p.get('sort'))?p.get('sort'):'relevance',page:Math.max(1,Math.min(999,Number.parseInt(p.get('page'),10)||1)),mapMethod,panel,branch,paper:ids.has(p.get('paper'))?p.get('paper'):'',compare:[...new Set((p.get('compare')||'').split(',').filter(x=>ids.has(x)))].slice(0,3)};
 }
-export function serializeState(s){const p=new URLSearchParams();p.set('view',s.view||'explore');for(const key of ['q','domain','status','scope','persona'])if(s[key])p.set(key,s[key]);if(s.methods?.length)p.set('methods',s.methods.join(','));if(s.sort&&s.sort!=='relevance')p.set('sort',s.sort);if(s.page>1)p.set('page',String(s.page));if(s.mapMethod)p.set('map',s.mapMethod);if(s.paper)p.set('paper',s.paper);if(s.compare?.length)p.set('compare',s.compare.join(','));return '#'+p.toString();}
+export function serializeState(s){const p=new URLSearchParams();p.set('view',s.view||'explore');for(const key of ['q','domain','status','scope','persona'])if(s[key])p.set(key,s[key]);if(s.methods?.length)p.set('methods',s.methods.join(','));if(s.sort&&s.sort!=='relevance')p.set('sort',s.sort);if(s.page>1)p.set('page',String(s.page));if(s.panel&&s.panel!=='overview')p.set('panel',s.panel);if(s.branch)p.set('branch',s.branch);if(s.mapMethod&&s.panel==='network')p.set('map',s.mapMethod);if(s.paper)p.set('paper',s.paper);if(s.compare?.length)p.set('compare',s.compare.join(','));return '#'+p.toString();}
 export function toggleComparison(ids,id){if(ids.includes(id))return {ids:ids.filter(x=>x!==id),limit:false};if(ids.length>=3)return {ids:[...ids],limit:true};return {ids:[...ids,id],limit:false};}
 export function csvCell(value){let text=String(value??'').replace(/\r?\n/g,' ');if(/^[=+@\-\t\r]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';}
 export function graphCapacity(width){return width<620?6:width<950?8:12;}

@@ -12,6 +12,8 @@ Authors: Ioannis Tzachristas and Constantinos Antoniou, Technical University of 
 
 ## Persona Atlas
 
+The [printable illustrated guide](docs/persona-atlas-visual-guide.pdf) puts the four figures and their teaching examples on individual landscape pages. To rebuild the guide after changing a figure, run `python scripts/build_visual_guide.py` with ReportLab and pypdf installed.
+
 [Open the owner-private Persona Atlas preview](https://persona-atlas-llm-methods.jtzach.chatgpt.site). Access requires the owner's account; this is not yet a public research portal.
 
 The companion website supports:
@@ -19,13 +21,17 @@ The companion website supports:
 - Searching report titles, methods, model mentions and assessment notes.
 - Filtering by behavior domain, conditioning method, person-information source, assessment status and scope.
 - Comparing up to three reports with their source versions, evidence locations and appraisal notes.
-- Browsing method categories and an interactive method-to-report map.
+- Exploring the illustrated research map and following a branch to matching reports.
+- Comparing four conditioning setups and working through a two-person validation example.
+- Browsing method categories and a separate interactive method-to-report network.
 - Downloading filtered records as CSV or JSON.
 - Inspecting the review's scope, provenance and remaining work.
 
 The current data release contains **181 working report-family entries**, including **64 provisional eligible recommendations** across core, boundary and minimal-history strata. These are not final study-inclusion counts. All assessments await human verification. Browse tags are inferred navigation aids, not independently verified evidence claims.
 
-The map is a structured catalogue graph. It does **not** implement or evaluate GraphRAG. The proposed evaluation is documented in [the dated protocol amendment](docs/protocol-amendment-2026-12-12.md).
+The [research mind map](manuscript/figure1_research_map.svg) organizes the transportation review around six questions. The [worked example](manuscript/figure4_validation_example.svg) uses invented trips to show why agreement on mode shares cannot establish individual accuracy. Both diagrams are available as vector PDFs in the manuscript directory. To regenerate the SVG and PDF pairs, install ReportLab and run `python scripts/draw_figures.py`. The website uses the checked-in files directly.
+
+The [interactive guide](https://persona-atlas-llm-methods.jtzach.chatgpt.site/#view=map) and [evidence network](https://persona-atlas-llm-methods.jtzach.chatgpt.site/#view=map&panel=network) are part of the private preview. The network connects provisional method tags to catalogue records. GraphRAG remains a proposal documented in [the dated protocol amendment](docs/protocol-amendment-2026-12-12.md).
 
 ## Repository layout
 

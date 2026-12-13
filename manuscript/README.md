@@ -1,15 +1,15 @@
 # IEEE Access manuscript preparation
 
-**Target:** IEEE Access, article type **Survey**. **Status:** author-review draft; not submitted and not submission-ready. This is a formatting migration of the transportation-focused manuscript assessed on 10 November 2026, with a short description of the companion catalogue/provenance graph. It does not broaden the review or claim an implemented GraphRAG answering system or retrieval experiment. The dated venue/resource amendment is in [`../docs/protocol-amendment-2026-12-12.md`](../docs/protocol-amendment-2026-12-12.md).
+This author-review draft targets the **Survey** article category in **IEEE Access**. It has not been submitted. The 13 December 2026 visual revision retains the transportation scope and 10 November 2026 assessment snapshot. It introduces no new search, evidence decisions or GraphRAG experiment. See the [dated venue and resource amendment](../docs/protocol-amendment-2026-12-12.md).
 
-The main source is `main.tex`. The scientific narrative is in `content.tex`, with the original bibliography and three conceptual illustrations retained. The final locally compiled reading copy is `main.pdf` (with an identical local copy under `output/pdf/`). The public-source protocol remains in `review_protocol.tex`, with its original execution date and amendments. Screening and extraction records are managed separately from the typesetting files.
+The main source is `main.tex`. The scientific narrative and four illustrated explanations are in `content.tex`. The repository supplies `main.pdf` as a web reading copy. The original local LaTeX build is preserved in `output/pdf/ieee-access-review.pdf`. The public-source protocol remains in `review_protocol.tex`, with its original execution date and amendments. Screening and extraction records are managed separately from the typesetting files.
 
 Both named authors are affiliated only with the Technical University of Munich. The corresponding author is Ioannis Tzachristas, `ioannis.tzachristas@tum.de`. These details were confirmed by the author. No ORCID, IEEE membership, biography, funding statement or publication approval has been inferred.
 
 ## What changed
 
 - The official IEEE Access LaTeX class and IEEE bibliography style replace the Elsevier layout.
-- Three figures and two tables use full-width floats suitable for the two-column format. Table wording and scientific claims are preserved.
+- Four figures and two tables use full-width floats. The mind map connects six aspects of the research area. The workflow and conditioning panels show how models use person information. The two-commuter example illustrates how accurate mode shares can conceal incorrect individual predictions. Both people and their choices are hypothetical.
 - Draft headers replace unassigned publication dates, DOI and volume identifiers. These local overrides are isolated in `draft-format.tex`; the official class is unmodified.
 - The existing AI-use declaration is placed in the Acknowledgment section. The remaining disclosure requirements below are not represented as fulfilled.
 - Author biographies are explicitly marked pending. These placeholders must be replaced with author-approved text before submission.
@@ -33,6 +33,17 @@ IEEE Access requires disclosure of AI-generated text in the acknowledgments and 
 - Verify the working repository link and contents at release, and establish any intended archival evidence deposit. A GitHub working repository is not automatically a final archived evidence dataset or DOI deposit.
 - Resolve the remaining optional bibliography fields and retraction/version checks before submission.
 
+## Web and print copies
+
+The manuscript and [four-page visual guide](../docs/persona-atlas-visual-guide.pdf) use smaller PDFs for online reading. The original source illustrations are retained. The local print build preserves the original embedded images. All 20 pages were compared with the print copies using rendered pages, extracted text, dimensions, links and document outlines.
+
+The web copies were prepared with PyMuPDF 1.27.1. Open a freshly compiled PDF as `doc` and use a separate output path to preserve the print original.
+
+```python
+doc.rewrite_images(quality=95, lossy=False, bitonal=False, gray=False)
+doc.save(output_path, garbage=3, deflate=True, use_objstms=1)
+```
+
 ## Compile
 
 The complete official template dependencies used by the source are supplied in this directory. With a normal TeX installation, run:
@@ -46,7 +57,7 @@ pdflatex main.tex
 
 The same source also supports Tectonic/XeTeX for local verification through explicit mappings for the template's Type 1 fonts and a separate `xetex-compat.tex` shim. The preview uses the official spot color's CMYK alternate because the template's `spotcolor.sty` requires pdfTeX primitives; pdfLaTeX retains the original spot-color handling. The official template is designed for pdfLaTeX. Local Tectonic compatibility does not replace checking a final build in the chosen submission environment.
 
-`migration.json` records source hashes, template provenance and the limited formatting changes. `validation.json` records the performed compile, integrity and visual checks. Temporary template examples, caches and renders are in `_work/` and are excluded from Git. No downloaded primary-study PDFs are redistributed in this directory.
+`migration.json` records the original 12 December formatting migration and template provenance. Its historical figure hashes describe that earlier revision. `validation.json` records the current figure hashes, compilation, integrity and visual checks. `overleaf-sync.json` identifies the synchronized source revision. Temporary template examples, caches and renders are in `_work/` and are excluded from Git. No downloaded primary-study PDFs are redistributed in this directory.
 
 ## Template provenance
 
