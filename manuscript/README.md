@@ -1,23 +1,23 @@
 # Communications in Transportation Research
 
-**Working Review for author assessment, 13 December 2026**
+**Working Review, 14 December 2026**
 
 *When do personas help large language models predict transportation behavior? A systematic review of travel choices and road-user interactions*
 
-Ioannis Tzachristas and Constantinos Antoniou, Technical University of Munich. Correspondence goes to ioannis.tzachristas@tum.de.
+Ioannis Tzachristas and Constantinos Antoniou, Technical University of Munich.
 
-The primary editing document here is `main.tex`. Set pdfLaTeX as the compiler on Overleaf. The author PDF uses a compact two-column layout for reading. The journal requires its [Microsoft Word template](https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1498119308628897794&issn=2097-5023) for submission. A separate local Word draft was prepared for this revision. Future edits to either copy must be reconciled before submission. No journal submission has been made.
+## Editing the short version
 
-## Contents
+Open `main.tex`. The complete text, one table, three takeaway boxes and 25 references are in this file. Keep `research-map.pdf`, `validation-example.pdf` and `graphical-abstract.pdf` next to it. Compile twice with pdfLaTeX or XeLaTeX. The author proof was checked locally using Tectonic with XeTeX. Its ten pages include the references, biographies and horizontal graphical abstract. A different TeX installation may shift page breaks.
 
-- `content.tex` compares travel and activity decisions with road-user interactions. It examines an intervention in each domain, a fare change and a crossing redesign.
-- `references.bib` records the report versions used in this synthesis. The generated `commtr-refs.tex` provides author–year references for the two-column preview. Rebuild with `python scripts/commtr_references.py` from the [review repository](https://github.com/jtzach/Systematic-Review-LLM-Survey-Methods) when a citation changes.
-- The four figure PDFs illustrate the research map, modeling workflow, conditioning methods and a hypothetical mode-share example. The separate graphical abstract summarizes the validation question. OpenAI Codex assisted with the drawing code. The shapes and examples were prepared for this review. No figures from LLM-PDM were reproduced.
-- `review_protocol.tex` preserves the 10 November 2026 protocol and its execution history. The change of journal adds no new eligibility decisions.
-- Earlier IEEE template assets and PNG illustrations remain for provenance. The active source no longer imports them.
+This reading edition replaces private prompts with brief status notices. The publisher's separate [Word template](https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1498119308628897794&issn=2097-5023) is the submission master. Keep edits in sync with that copy. The page limit is an author preference. This version does not claim journal acceptance of the format or workflow.
 
-## Before journal submission
+## Search and scientific status
 
-Resolve 683 retained title groups with unresolved eligibility in the assessment snapshot. Recheck source versions, full texts, citation coverage, unresolved records, possible retractions and extracted claims. Arrange independent human scrutiny of the authors’ own LLM-PDM study. Finalize the study flow and data availability statement from the linked ledger. The provisional 181 catalogue records include 64 recommendations for inclusion. These figures are distinct from final study counts.
+The assessment snapshot dates to 10 November 2026. Searches used public OpenAlex, TRID, arXiv, web and citation sources. Scopus was omitted. No Web of Science exports were used. Broad arXiv retrieval was incomplete. A full screening ledger, independent review of LLM-PDM and human verification of source versions, assessments and claims remain necessary. Eligibility remains unresolved for 683 title groups. The 64 provisional recommendations among 181 catalogue records cannot be used as a final inclusion count.
 
-Obtain author review of all AI-assisted work, clarify acceptability with COMMTR and replace materials if necessary. Confirm authorship contributions, funding, competing interests, biographies, photographs and author approvals. Resolve all placeholders, provide the separate graphical abstract and cover letter, and check the final release against the journal's current requirements. The template's production fields remain for the publisher.
+Bibliographic enrichment and a small graph-assisted generation pilot are companion research. They do not alter search coverage or eligibility. AI-assisted work, artwork, author roles, funding, disclosure of interests, data release and submission still require author or editorial review.
+
+## Earlier material
+
+The 10 November protocol and the earlier, longer manuscript files remain for provenance. The short manuscript does not read the older `content.tex`, `declarations.tex`, `commtr-refs.tex`, `companion-resource.tex`, `references.bib` or template files. The four teaching illustrations and the two manuscript figures have different layouts. The current review was not submitted to a journal.

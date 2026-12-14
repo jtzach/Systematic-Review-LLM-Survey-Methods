@@ -5,3 +5,11 @@
 *.tfm binary
 manuscript/* -text
 manuscript/*.json text eol=lf
+# The study binds saved results to hashes of the exact source bytes.
+data/*.json text eol=lf
+site/*.mjs text eol=lf
+site/*.js text eol=lf
+site/*.css text eol=lf
+site/*.html text eol=lf
+site/*.svg text eol=lf
+scripts/*.mjs text eol=lf

@@ -29,7 +29,7 @@ def build(output: Path, require_manuscript: bool = False) -> dict:
     guide = ROOT/'docs'/'persona-atlas-visual-guide.pdf'
     required.append(guide)
     if require_manuscript:
-        required.append(ROOT/'manuscript/main.pdf')
+        required.append(ROOT/'docs/commtr-review.pdf')
     for path in required:
         if not path.is_file():
             raise FileNotFoundError(path)
@@ -45,14 +45,16 @@ def build(output: Path, require_manuscript: bool = False) -> dict:
             if path.name.endswith(('.test.js', '.test.mjs')) or 'tests' in path.relative_to(source).parts:
                 continue
             copy(path, path.relative_to(source))
-    for name in ('evidence.json', 'graph.json'):
+    for name in ('evidence.json', 'graph.json','catalogue_metadata.json','pilot.json'):
         copy(ROOT/'data'/name, Path('data')/name)
     for source_name, web_name in VISUALS.items():
         copy(ROOT/'manuscript'/source_name, Path('visuals')/web_name)
     copy(guide, Path('downloads')/guide.name)
-    manuscript = ROOT/'manuscript/main.pdf'
+    manuscript = ROOT/'docs/commtr-review.pdf'
     if manuscript.is_file():
         copy(manuscript, Path('downloads/manuscript.pdf'))
+    for name in ('search.pdf','retrieval.md','pilot.md','qualitative-study.md'):
+        copy(ROOT/'docs'/name,Path('downloads')/name)
     manifest = {
         'name': 'Persona Atlas',
         'targetJournal': 'Communications in Transportation Research',

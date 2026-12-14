@@ -1,5 +1,4 @@
 {
-  "checked_date": "2026-12-13",
   "target": "Communications in Transportation Research",
   "article_type": "Review",
   "scientific_status": "Author review. Search and assessment snapshot 2026-11-10. Human verification pending.",
@@ -7,50 +6,48 @@
   "eligibility_unresolved_title_groups": 683,
   "compiler": "Tectonic with XeTeX for the reading copy",
   "native_overleaf_compile_observed": false,
-  "reading_copy_pages": 15,
-  "word_draft_pages": 15,
   "word_template_sha256": "620ecae3b13c467e86fec2fc808f38695e8cd163e7d673f79d57ade660136894",
-  "local_word_draft_sha256": "27aea08790d26448ec68ad1185b6349c16e197c030fddd017341737b8cd876db",
-  "cited_references": 50,
   "abstract_words_whitespace": 205,
-  "figures": 4,
-  "tables": 2,
+  "policy": "Seek editorial clarification of AI-assisted screening, synthesis and conceptual artwork. Human scientific verification and declarations are pending.",
+  "checked_date": "2026-12-14",
+  "reading_copy_pages": 10,
+  "word_draft_pages": 10,
+  "local_word_draft_sha256": "e1593f2d13874b5182f79c343db7144230877f627cea453bc61b9f1c52298536",
+  "cited_references": 25,
+  "figures": 2,
+  "tables": 1,
   "graphical_abstract": true,
   "reading_copy_pages_by_label": {
-    "fig:1": "4",
-    "fig:2": "4",
-    "fig:3": "5",
-    "tab:1": "5",
-    "fig:4": "11",
-    "tab:2": "12"
+    "research_map": 3,
+    "worked_example": 6,
+    "graphical_abstract": 10,
+    "takeaways": [
+      1,
+      5,
+      7
+    ]
   },
-  "log_checks": "No overfull boxes, undefined references or missing characters. Some underfull line warnings.",
-  "layout_checks": "Assistant checked renders of all pages of Word and LaTeX drafts and the four-page guide. Publisher pagination may change.",
-  "files": [
+  "sources": [
     {
-      "file": "graphical_abstract.pdf",
-      "sha256": "fb3ed48330d42b7ae7d370fb702458a8c88f110171709475c325abaf880dce8c"
+      "file": "main.tex",
+      "sha256": "106b6799e79d8be5fea1c8d5becc05d601a68a2e3119e4f11092ea4fd546fac2"
     },
     {
-      "file": "figure1_research_map.pdf",
-      "sha256": "75ba0ccac70b0433d6f25e205b41e5b730ed4ceff6bced6f30222833f05dbaf0"
+      "file": "research-map.pdf",
+      "sha256": "caa17934ba7581a293e36813b2b567642a66105d1de9c3bbb58ef2faa313120d"
     },
     {
-      "file": "figure2_pipeline_panels.pdf",
-      "sha256": "c58ab6f3deb72319d8b121f2bd7a4dd2532e5b6c21a1411628f3339b59c0bf2f"
+      "file": "validation-example.pdf",
+      "sha256": "fe61c83389ca6352a5ab1a39d6810db4da44afeff518cd7d3a2412e8f1f2ab49"
     },
     {
-      "file": "figure3_conditioning_panels.pdf",
-      "sha256": "b29ea511e5582316609dee31a9244a4a064a693d71749cab58bb0f5e4e47aaee"
-    },
-    {
-      "file": "figure4_validation_example.pdf",
-      "sha256": "de472e5777a825077560149aa43214585b69d6939d633688cdf640a18f74604b"
+      "file": "graphical-abstract.pdf",
+      "sha256": "0e22fd78bc9a30640dbc4c4a14035738cfa0fe8c8eb0822aa7e342f4b09ee3be"
     },
     {
       "file": "main.pdf",
-      "sha256": "b15d60fdd1a0cbb55933368d940f5e5104f0b65d280e8f2ea2f9552609c34f9a"
+      "sha256": "923506a2afa1f1ceb465ae295123f6aee60493fc4aadc63dbb55ebada5072bfd"
     }
   ],
-  "policy": "Seek editorial clarification of AI-assisted screening, synthesis and conceptual artwork. Human scientific verification and declarations are pending."
+  "scopus_searched": false
 }

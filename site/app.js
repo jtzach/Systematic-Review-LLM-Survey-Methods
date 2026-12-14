@@ -1,170 +1,315 @@
-import {PAGE_SIZE,libraryRoute,filterRecords,parseState,serializeState,safeUrl,toggleComparison,toCsv,graphCapacity,graphGeometry} from './engine.mjs';
-
-const $=s=>document.querySelector(s);
-const $$=s=>[...document.querySelectorAll(s)];
-const el=(tag,classes,text)=>{const n=document.createElement(tag);if(classes)n.className=classes;if(text!==undefined)n.textContent=text;return n;};
-const svgEl=(tag,attrs={})=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,String(v));return n;};
-let data,graph,state,filtered=[],lastFocus=null,toastTimer,dialogPaper='',mapView={x:0,y:0,w:1100,h:650},mapBase={w:1100,h:650},drag=null,dragged=false;
-const taxonomyMap={};
-const label=(kind,id)=>taxonomyMap[kind]?.get(id)?.label||id||'Not established';
-const number=value=>Number(value||0).toLocaleString('en-GB');
-const textArray=value=>Array.isArray(value)?value.filter(x=>typeof x==='string'&&x.trim()):[];
-function showToast(message){$('#toast').textContent=message;$('#toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),3500);}
-function sourceLink(url,text,classes){const u=safeUrl(url);if(!u)return el('span','muted','Public source not recorded');const a=el('a',classes,text);a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a;}
-function tag(text,cls=''){return el('span','tag '+cls,text);}
-function statusPill(record){return el('span','status-pill '+record.status,label('statuses',record.status));}
-function saveState(patch={},push=false){state={...state,...patch};const hash=serializeState(state);if(location.hash!==hash)history[push?'pushState':'replaceState'](null,'',hash);render();}
-function activateView(view,push=true){
-  const route={view,page:1,paper:''};
-  if(view==='map')Object.assign(route,{panel:'overview',branch:'',mapMethod:''});
-  saveState(route,push);
-  scrollToPart($('#view-'+view));
+import {normalize,safeUrl,toggleComparison,csvCell} from './engine.mjs';
+import {facetFields,attach,facets,narrow,association,exportRows} from './atlas.mjs';
+import {retrieve} from './retrieval.mjs';
+const $=s=>document.querySelector(s), root=$('main'), dialog=$('#drawer');
+const esc=s=>String(s??'').replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[v]);
+const pick=(v,m,n)=>v===m?n:'';
+const nouns=(n,s='report')=>n+' '+s+(n===1?'':'s');
+const ext=(url,title)=>safeUrl(url)?`<a class="ext" href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>`:'';
+let db,graph,meta,pilot,data,positive,tax,state={},toastTimer;
+const views={home:'Start here',map:'Research map',explore:'Papers',trends:'Trends',lab:'Graph lab'};
+const labels={domain:'Behavior',method:'Method',persona:'Persona source',status:'Assessment',scope:'Scope',model:'Model',type:'Publication type',publisher:'Publisher',year:'Year',author:'Author',host:'Source host'};
+const typeLabels={preprint:'Preprint',journal:'Journal article',proceedings:'Conference paper',thesis:'Thesis',chapter:'Book chapter',repository:'Repository entry',other:'Other'};
+const cat={domain:'domains',method:'methods',persona:'personaSources',scope:'scopes',status:'statuses'};
+const pretty=(k,x)=>x==='~'?(k==='year'?'Undated':'Unassigned'):k==='type'?typeLabels[x]||x:tax[cat[k]]?.find(a=>a.id===x)?.label||x;
+const get=id=>data.find(x=>x.id===id);
+const pos='eligible-recommendation';
+const url=(patch={},base=state)=>'#'+new URLSearchParams(Object.entries({...base,...patch}).filter(([,v])=>v!==undefined&&v!==null&&v!==''&&v!==false)).toString();
+const link=(text,patch,cls='',base=state)=>`<a href="${esc(url(patch,base))}" class="${cls}">${esc(text)}</a>`;
+const nav=(v,t,cls='',args={})=>link(t,{view:v,...args},cls,{});
+const tag=(t,c='')=>`<span class="tag ${c}">${esc(t)}</span>`;
+const area=(t,b)=>`<div class="take"><b>${esc(t)}</b><p>${esc(b)}</p></div>`;
+const status=r=>tag(pretty('status',r.status),r.eligibleRecommendation?'green':'');
+const nonempty=a=>a?.length?a:['Not coded'];
+function toast(msg){$('#toast').textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').textContent='',2900)}
+function downloads(name,text,type='text/plain'){
+ const u=URL.createObjectURL(new Blob([text],{type:type+';charset=UTF-8'})),a=document.createElement('a');
+ a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)
 }
-function selectMethod(id){
-  saveState(libraryRoute({methods:[id]}),true);
-  scrollToPart($('#view-explore'));
+const icons={
+ walk:'<circle cx="14" cy="4" r="2"/><path d="m5 12 4-4 5-1 3 6 4 1M13 8l-3 7 6 3 1 4M10 15l-5 7"/>',
+ train:'<rect x="4" y="2" width="16" height="17" rx="4"/><path d="M4 10h16M8 19l-3 3m11-3 3 3M8 15h1m6 0h1M12 2v8"/>',
+ stars:'<path d="M12 2l2 7 7 3-7 2-2 8-2-8-7-2 7-3zM20 2v4m-2-2h4"/>',
+ graph:'<path d="M6 7l12 9M6 17 17 6M6 7v10M17 6l1 10"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="17" r="3"/>',
+ book:'<path d="M12 21C9 18 5 18 2 18V4c3-1 7 0 10 2 3-2 7-3 10-2v14c-3 0-7 0-10 3V6"/>',
+ search:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
+ close:'<path d="M5 5l14 14m0-14L5 19"/>',
+ sliders:'<path d="M2 7h6m4 0h10M2 17h12m4 0h4"/><circle cx="10" cy="7" r="2.2"/><circle cx="16" cy="17" r="2.2"/>',
+ circle:'<circle cx="12" cy="12" r="9"/><path d="m7 13 3 3 7-8"/>',
+ time:'<circle cx="12" cy="12" r="9"/><path d="M12 6v7l4 2"/>'
+};
+function icon(k){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[k]}</svg>`}
+const authors=r=>r.authors.length>2?r.authors[0]+' et al.':r.authors.join(' & ')||'Contributor unknown';
+const byline=r=>esc(authors(r))+' &nbsp;·&nbsp; '+(r.year||'Undated');
+const compared=()=>String(state.compare||'').split(',').filter(get);
+const entry=(r,small=false)=>`<article class="entry ${small?'mini':''}"><div><div class="byline">${byline(r)} &nbsp;·&nbsp; ${esc(r.venue||r.host||pretty('type',r.type))}</div>
+<h3>${link(r.title,{paper:r.id})}</h3>
+${small?'':`<div class="tags">${status(r)} ${tag(pretty('domain',r.domain),'blue')} ${r.methods.map(x=>tag(pretty('method',x))).join('')}</div>`}</div>
+${small?'':`<button data-compare="${r.id}" class="compare" aria-pressed="${compared().includes(r.id)}">${compared().includes(r.id)?'✓ Selected':'+ Compare'}</button>`}</article>`;
+const shortlist=ids=>ids.map(get).filter(Boolean).map(r=>entry(r,true)).join('');
+const takeaway=(t)=>area('Takeaway',t);
+const journeys=[
+ {icon:'train',name:'Travel choices',q:'Who changes travel mode?',intro:'A cycle path closes for a month. Two commuters face the same detour. One has a monthly transit pass, and the other usually drives.',ask:'What would help test whether a persona adds useful information?',options:['Compare predictions with and without each traveler’s history','Check that the simulated city has the right bus share','Ask the model for a convincing explanation'],answer:0,why:'Keep the route options fixed and test both models on later trips by the same people. A citywide share can hide errors for individual travelers.',ids:['TRAVEL01','TRAVEL02','TRAVEL09'],dom:'travel-activity',term:'travel choices and observed history'},
+ {icon:'walk',name:'Road interactions',q:'When will a pedestrian cross?',intro:'A driver slows near a crosswalk. A model predicts that the pedestrian will cross, but the simulated pedestrian steps out three seconds too early.',ask:'What observation could expose this error?',options:['A count of crossings per hour','The time of the first step relative to the arriving vehicle','The pedestrian’s description of the street'],answer:1,why:'A crossing is an interaction. The time gap, the pedestrian’s action and the vehicle’s response determine whether a simulation reproduces that interaction.',ids:['ROAD07','ROAD05','ROAD06'],dom:'road-user',term:'pedestrian crossing and driving behavior'},
+ {icon:'circle',name:'Model validation',q:'Can the totals be right and both predictions wrong?',intro:'Maya takes the bus and Leo cycles. The model predicts a bicycle for Maya and a bus for Leo.',ask:'How many individual choices are correct?',options:['Both choices','One of the two choices','Neither choice'],answer:2,why:'The model predicts a 50% bus share, exactly matching the observed share. It gets 0 of 2 individual trips right. Evaluate at the level where the decision will be made.',ids:['TRAVEL01','TRAVEL03','ROAD02'],term:'How do models validate individual choices?'}];
+const visuals={overview:['research-mind-map.svg','Sources, methods, study designs, behavior and validation'],workflow:['behavior-workflow.svg','A traveler profile and a cycle path closure inform a mode choice'],conditioning:['conditioning-methods.svg','Compare context alone, profile, retrieved history and learned adaptation'],validation:['validation-example.svg','A two-traveler example with correct group shares and incorrect individual trips']};
+const figure=k=>`<figure><img alt="${visuals[k][1]}" src="visuals/${visuals[k][0]}"><figcaption>${visuals[k][1]} · <a target="_blank" href="visuals/${visuals[k][0]}">Open full size</a></figcaption></figure>`;
+function home(){
+ return `<section class="sky"><div class="wrap hero"><div class="intro"><p class="kicker"><span></span> Transportation research</p><h1>Can AI predict<br> how we <em>travel?</em></h1>
+ <p class="lead">Explore how researchers give language models a persona to study travel choices and road behavior.</p>
+ <div class="actions">${nav('learn','Start the guided tour','primary')} ${nav('explore','Browse papers','secondary')}</div></div>
+ <img class="city" src="city.svg" alt="A blue tram, cyclists and pedestrians in Munich, with a smiling AI assistant overhead"></div></section>
+ <div class="wrap"><section class="start"><div class="split"><div><p class="kicker">Learn by example</p><h2>Pick a question</h2></div><p class="hint">Three short lessons · About 3 minutes</p></div>
+ <div class="choices">${journeys.map((j,i)=>`<a class="choice c${i}" href="#view=learn&step=${i}"><span class="symbol">${icon(j.icon)}</span><div><span class="cat">${j.name}</span><h3>${j.q}</h3></div></a>`).join('')}</div></section>
+ <section class="stats"><div><h2>Inside the atlas</h2><p>Working catalogue · 10 November 2026</p></div>
+ ${[['explore',data.length,'Report families'],['map',tax.methods.length,'Modeling methods'],['trends',facets(data,'publisher').filter(([x])=>x!=='~').length,'Identified publishers'],['about',positive.length,'Provisional selections']].map(([v,n,t])=>`<a href="#view=${v}"><b>${n}</b>${t}</a>`).join('')}</section>
+ <section class="feature"><div><p class="kicker">Research map</p><h2>Where does a persona enter the model?</h2><p>Follow a method from the information it uses to the behavior it predicts. Open a report to see the study design and its limits.</p>${nav('map','Explore the map','primary',{status:pos})}</div>${mapDiagram('profile-prompting',positive,true)}</section>
+ <div class="lab-intro"><div><p class="kicker">Graph lab</p><h2>Which papers would a keyword search miss?</h2><p>Trace a link from driving style to route choice. Then check what a language model says about the two studies.</p></div>${nav('lab','Compare three answers','primary',{status:pos,tab:'pilot',case:'Q2'})}</div>
+ <section class="latest"><div class="split"><h2>Three studies to start with</h2>${nav('trends','Explore the timeline','textlink')}</div>${shortlist(['TRAVEL01','ROAD06','TRAVEL03'])}</section></div>`;
 }
-const researchBranches = [
-  {id:'sources',label:'Persona sources',color:'#B27706',
-   question:'Where does the persona come from?',
-   explanation:'A researcher can write a profile, infer preferences from a survey or supply a person’s recorded trips. A simulated agent’s own past answers have a different source. Check whose behavior the representation captures.',
-   links:[['Authored profiles',{persona:'authored-profiles'}],['Observed histories',{persona:'observed-history'}],['Agent memory',{persona:'own-agent-memory'}]]},
-  {id:'conditioning',label:'Conditioning methods',color:'#CE5525',
-   question:'How does person information enter the model?',
-   explanation:'A prompt can describe a preference for cycling. Retrieval can supply recent rides. Training can change how the model responds to past trips. Compare methods using the same person information whenever possible.',
-   links:[['Profile prompts',{methods:['profile-prompting']}],['Retrieval',{methods:['retrieval']}],['Learned representations',{methods:['learned-representations']}]],guide:['Compare illustrated methods','conditioning']},
-  {id:'design',label:'Study design',color:'#3264AC',
-   question:'What explains a change in predictions?',
-   explanation:'Hold the trip, model and evaluation data constant. First compare a task-only prompt with a persona prompt, then present the same facts in two formats. The first comparison tests added information. The second tests representation.',
-   links:[['Search for “baseline”',{q:'baseline'}],['Search for “ablation”',{q:'ablation'}]],guide:['Follow the modeling workflow','workflow']},
-  {id:'travel',label:'Travel and activity',color:'#7853A6',
-   question:'How do people organize a day of travel?',
-   explanation:'A commute involves a mode, route, departure time and destination. Choices across a day need to fit work hours, household duties and access to a vehicle. An individually plausible trip can still make the next trip impossible.',
-   links:[['Travel and activity reports',{domain:'travel-activity'}],['Search for “mode choice”',{domain:'travel-activity',q:'mode choice'}]]},
-  {id:'road',label:'Road users',color:'#147A7D',
-   question:'How do people react to one another on the road?',
-   explanation:'A driver slows as a pedestrian approaches a crossing. Distinguish the model’s decision to yield from the braking motion generated by a simulator. Compare timing and interactions against observed road users.',
-   links:[['Road-user reports',{domain:'road-user'}],['Search for “crossing”',{domain:'road-user',q:'crossing'}]]},
-  {id:'validation',label:'Validation',color:'#228058',
-   question:'What does agreement with people establish?',
-   explanation:'A model may reproduce a population’s mode shares while missing each traveler’s choice. Test individual predictions, group patterns and changes under new conditions separately. Keep evaluation outcomes apart from calibration data.',
-   links:[['Search for “held-out”',{q:'held-out'}],['Search for “calibration”',{q:'calibration'}]],guide:['See two commuters’ choices','validation']}
-];
-function scrollToPart(node) {
-  node.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+function learn(){
+ const i=Math.max(0,Math.min(2,+state.step||0))|0,j=journeys[i],selected=state.answer!==undefined?Number(state.answer):-1;
+ return `<div class="wrap narrow"><div class="lessonnav">${journeys.map((t,k)=>nav('learn',t.name,i===k?'on':'',{step:k})).join('')}</div>
+ <div class="lesson"><p class="kicker">Lesson ${i+1} of 3 · Hypothetical example</p><h1>${j.q}</h1><p class="lead">${j.intro}</p>
+ <h3>${j.ask}</h3>${j.options.map((a,k)=>link(a,{answer:k},'option '+(selected<0?'':k===j.answer?'right':k===selected?'wrong':''))).join('')}
+ ${selected>=0?`<div aria-live="polite">${area(selected===j.answer?'Exactly.':'Consider the unit of prediction.',j.why)}
+ <div class="actions">${i<2?nav('learn','Next lesson','primary',{step:i+1}):nav('map','Explore the research map','primary')} ${nav('lab','Compare the evidence','secondary',{ask:j.term})}</div>
+ ${i===1?'':figure(i===0?'workflow':'validation')}<h2>Read the research</h2><p>Three related reports. The scenarios above are teaching examples.</p>${shortlist(j.ids)}</div>`:''}</div></div>`
 }
-function plainClick(event) {
-  return !event.defaultPrevented && event.button===0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
+const color=['#2957d7','#067d72','#b66a12','#7a48bc','#c74d57','#216981'];
+function mapDiagram(selected,rows,mini=false){
+ const ids=tax.methods.map(x=>x.id), counts=facets(rows,'method');
+ const names=['Profile prompting','History','Retrieval','Learned profiles','Agent interaction','Hybrid models'];
+ const locations=[[24,24],[76,24],[17.5,50],[82.5,50],[24,76],[76,76]];
+ return `<div class="network ${mini?'sm':''}"><svg viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+ ${locations.map(([x,y],i)=>`<path d="M300 200 Q${x*6} 200 ${x*6} ${y*4}" stroke="${color[i]}" stroke-width="${selected===ids[i]?4:2.4}" fill="none" stroke-linecap="round"/>`).join('')}</svg>
+ <div class="nucleus"><svg viewBox="0 0 64 58" fill="none" stroke="currentColor" stroke-width="3.3"><path d="M32 15V7"/><circle cx="32" cy="6" r="4" fill="#ffca63"/><rect x="2" y="24" width="60" height="15" rx="4" fill="#96b8ff"/><rect x="7" y="14" width="50" height="38" rx="12" fill="white"/><circle cx="21" cy="28" r="2"/><circle cx="43" cy="28" r="2"/><path d="M24 37q8 11 16 0" stroke-linecap="round"/></svg>LLM personas</div>
+ ${locations.map(([x,y],i)=>`<a class="stop ${selected===ids[i]?'on':''}" href="${esc(url({view:'map',topic:ids[i],panel:'',method:'',page:''},mini?{status:pos}:state))}" style="--hue:${color[i]};left:${x}%;top:${y}%"><strong>${names[i]}</strong><small>${nouns(counts.find(t=>t[0]===ids[i])?.[1]||0)}</small></a>`).join('')}</div>`
 }
-function bindGuide() {
-  const frame=$('#mind-map-frame');
-  const buttons=$('#branch-buttons');
-  researchBranches.forEach((topic,index)=>{
-    const choose=()=>{
-      saveState({branch:topic.id},true);
-      scrollToPart($('.branch-explorer'));
-    };
-    const button=el('button','branch-button',topic.label);
-    button.type='button';
-    button.dataset.branch=topic.id;
-    button.style.setProperty('--branch',topic.color);
-    button.setAttribute('aria-controls','branch-insight');
-    button.onclick=choose;
-    buttons.append(button);
-    // These hit regions follow the two columns and three rows in the 1600 × 960 SVG.
-    // The labeled controls below offer exactly the same actions at every screen size.
-    const hit=el('button','branch-hit');
-    hit.type='button';
-    hit.setAttribute('aria-label','Explore '+topic.label);
-    hit.setAttribute('aria-controls','branch-insight');
-    hit.dataset.branch=topic.id;
-    hit.style.setProperty('--branch',topic.color);
-    hit.style.left=(index<3?10:1035)/1600*100+'%';
-    hit.style.top=(10+(index%3)*325)/960*100+'%';
-    hit.onclick=choose;
-    frame.append(hit);
-  });
-  $('#view-map').addEventListener('click',followGuideLink);
-  for(const a of $$('[data-guide-link]'))if(!a.closest('#view-map'))a.addEventListener('click',followGuideLink);
+const lessonTips=['Give the model the same trip twice. Supply the traveler profile in one version. A difference measures sensitivity to what you added.','Withhold later journeys from the prompt. History supplied after the target trip would leak the answer.','Compare retrieval against the same number of randomly sampled trips. Otherwise a longer prompt might explain a gain.','Fit person-specific parameters on training data. Test how the model behaves with a new traveler and with a returning one.','Replace one agent at a time while preserving household and road constraints. The result can reveal how coordination shapes decisions.','Measure what each component contributes. Check the language model’s output before a simulator enforces feasible actions.'];
+function research(){
+ const rows=narrow(data,state),i=Math.max(0,tax.methods.findIndex(a=>a.id===(state.topic||state.map))),t=tax.methods[i],hits=rows.filter(r=>r.methods.includes(t.id)),panels={network:'Interactive map',overview:'Field overview',workflow:'Workflow',conditioning:'Methods',validation:'Validation'};
+ const panel=Object.hasOwn(panels,state.panel)?state.panel:'network';
+ return `<div class="wrap pad">${heading('Research map','How do models use a persona?','Select a branch to see the modeling decision, a test and the linked papers.')}
+ <div class="switch">${Object.entries(panels).map(([v,s])=>link(s,{panel:v},panel===v?'on':'')).join('')}</div>
+ ${panel==='network'?`<div class="maplayout">${mapDiagram(t.id,rows)}<div class="explain"><p class="kicker">Method · ${nouns(hits.length)}</p><h2>${esc(t.label)}</h2><p>${esc(t.description)}</p>${takeaway(lessonTips[i])}${link('View matching papers',{view:'explore',method:t.id,page:'',panel:''},'primary')}</div></div>
+ <div class="split"><h2>Reports on this branch</h2>${link('Compare in graph lab',{view:'lab',ask:t.label,topic:''},'textlink')}</div>
+ <p class="note">${nouns(rows.length)} in view. A report can have several inferred method tags. ${link('Select all 181 records',{view:'map',topic:t.id},'textlink',{})}</p>
+ ${active()} ${hits.length?hits.slice(0,6).map(r=>entry(r,true)).join(''):empty()}`:`${figure(panel)}${takeaway(({overview:'Start with the behavior to predict, then identify the evidence that would test it.',workflow:'A model should never see the outcome of the trip used to test it.',conditioning:'Keep the available facts fixed when comparing ways to represent the traveler.',validation:'The group shares match even though neither individual prediction is correct.'})[panel])}
+ <a class="textlink" href="downloads/persona-atlas-visual-guide.pdf">Get the four illustrated lessons</a>`}</div>`;
 }
-function followGuideLink(event) {
-  const anchor=event.target.closest('a[data-guide-link],a[data-library-link],a[data-panel]');
-  if(!anchor||!plainClick(event))return;
-  event.preventDefault();
-  const route=parseState(anchor.hash,data.records,data.taxonomy);
-  if(anchor.hasAttribute('data-library-link')) {
-    saveState({...route,compare:state.compare},true);
-    scrollToPart($('#view-explore'));
-    return;
-  }
-  saveState({view:'map',panel:route.panel,mapMethod:route.mapMethod,paper:''},true);
-  scrollToPart(anchor.hasAttribute('data-panel')?$('.guide-nav'):$('#view-map'));
+function heading(over,title,body){return `<div class="page-head"><p class="kicker">${esc(over)}</p><h1>${esc(title)}</h1><p>${esc(body)}</p></div>`}
+function chosen(){
+ return [...facetFields,'q'].filter(k=>state[k]);
 }
-function renderGuide() {
-  for(const panel of $$('[data-guide]'))panel.hidden=panel.dataset.guide!==state.panel;
-  for(const link of $$('[data-panel]')){
-    if(link.dataset.panel===state.panel)link.setAttribute('aria-current','page');
-    else link.removeAttribute('aria-current');
-  }
-  if(state.panel==='network'){renderMap();return;}
-  if(state.panel!=='overview')return;
-  const topic=researchBranches.find(t=>t.id===state.branch)||researchBranches[0];
-  for(const button of $$('#branch-buttons button,.branch-hit'))button.setAttribute('aria-pressed',String(button.dataset.branch===topic.id));
-  const content=$('#branch-insight');
-  content.style.setProperty('--branch',topic.color);
-  const links=el('div','branch-links');
-  for(const [name,filters] of topic.links){
-    const target=libraryRoute(filters);
-    const count=filterRecords(data.records,target).length;
-    const link=el('a','',name+' ('+number(count)+')');
-    link.href=serializeState(target);
-    link.dataset.libraryLink='';
-    links.append(link);
-  }
-  if(topic.guide){
-    const link=el('a','',topic.guide[0]);
-    link.href=serializeState({view:'map',panel:topic.guide[1]});
-    link.dataset.guideLink='';
-    links.append(link);
-  }
-  content.replaceChildren(el('h3','',topic.question),el('p','',topic.explanation),links,
-    el('small','','Counts refer to provisionally eligible reports. Keyword matches can include discussions of limitations.'));
+function active(){return chosen().length?`<div class="tags current">${chosen().map(k=>link((labels[k]||'Search')+' · '+pretty(k,state[k])+'  ×',{[k]:'',page:''},'tag blue')).join('')}${link('Reset filters',{view:state.view,compare:state.compare,ask:state.ask,topic:state.topic},'clear',{})}</div>`:''}
+function empty(){return `<div class="empty"><h3>No matching reports</h3><p>Try a broader question or remove a filter.</p>${nav(state.view,'Clear filters','secondary')}</div>`}
+function field(key,rows){
+ const list=facets(narrow(data,state,key),key);
+ if(key==='year')list.sort((a,b)=>parseInt(b[0])-parseInt(a[0]));
+ if(key==='author')list.sort((a,b)=>a[0].localeCompare(b[0]));
+ if(state[key]&&!list.find(x=>x[0]===state[key]))list.unshift([state[key],0]);
+ return `<label class="field">${labels[key]}<select data-field="${key}"><option value="">All</option>${list.map(([v,n])=>`<option value="${esc(v)}" ${pick(state[key],v,'selected')}>${esc(pretty(key,v))} (${n})</option>`).join('')}</select></label>`
 }
-
-function initTaxonomy(){for(const[k,v]of Object.entries(data.taxonomy||{}))taxonomyMap[k]=new Map(v.map(x=>[x.id,x]));
-  for(const[id,kind]of [['filter-domain','domains'],['filter-persona','personaSources'],['filter-status','statuses'],['filter-scope','scopes'],['map-method','methods']]){const select=$('#'+id);for(const item of data.taxonomy[kind]||[]){const o=el('option','',item.label);o.value=item.id;select.append(o);}}
-  const box=$('#method-checkboxes');for(const item of data.taxonomy.methods||[]){const l=el('label','facet-option');const input=el('input');input.type='checkbox';input.value=item.id;input.name='method';const count=data.records.filter(r=>(r.methods||[]).includes(item.id)).length;l.append(input,el('span','',item.label),el('span','facet-count',number(count)));box.append(l);input.addEventListener('change',()=>saveState({methods:$$('#method-checkboxes input:checked').map(i=>i.value),page:1}));}
+function controls(rows){
+ return `<div class="controls"><div class="tools"><form class="search" data-form="search">${icon('search')}<input type="search" value="${esc(state.q)}" placeholder="Search title, author, method or model" aria-label="Search reports" maxlength="160"><button>Search</button></form>
+ <button class="secondary" data-filter>${icon('sliders')} Filters${chosen().length?' ('+chosen().length+')':''}</button>
+ <button data-export="csv" class="secondary">CSV</button><button data-export="json" class="secondary">JSON</button></div>
+ <div class="filters" ${state.filters?'':'hidden'}>${['domain','method','persona','model','year','author','publisher','type','status','scope','host'].map(k=>field(k,rows)).join('')}<button class="primary" data-filter>Show ${nouns(rows.length)}</button></div>
+ ${active()}<div class="countline"><b>${rows.length} of ${data.length} report families</b> <span>·</span> ${rows.filter(r=>r.eligibleRecommendation).length} provisionally eligible ${state.status?'':link('Show provisional only',{status:pos,page:''},'textlink')}</div></div>`
 }
-function renderStats(){const counts=data.metadata.counts||{};$('#hero-stats').replaceChildren();for(const[value,title]of [[counts.catalogueEntries??data.records.length,'report families catalogued'],[counts.eligibleRecommendations??data.records.filter(r=>r.eligibleRecommendation).length,'provisional eligible recommendations'],[(data.taxonomy.methods||[]).length,'conditioning categories']]){const n=el('div','hero-stat');n.append(el('strong','',number(value)),el('span','',title));$('#hero-stats').append(n);}}
-function syncInputs(){if(document.activeElement!==$('#search'))$('#search').value=state.q;for(const[id,key]of [['filter-domain','domain'],['filter-persona','persona'],['filter-status','status'],['filter-scope','scope'],['sort','sort'],['map-method','mapMethod']])$('#'+id).value=state[key]||'';for(const input of $$('#method-checkboxes input'))input.checked=state.methods.includes(input.value);}
-function render(){if(!data)return;syncInputs();for(const section of $$('.view-section'))section.hidden=section.id!=='view-'+state.view;for(const a of $$('.main-nav [data-view]')){if(a.dataset.view===state.view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}filtered=filterRecords(data.records,state);if(state.view==='explore')renderPapers();if(state.view==='methods')renderMethods();if(state.view==='map')renderGuide();if(state.view==='about')renderAbout();renderComparisonTray();if(state.paper&&dialogPaper!==state.paper)showPaper(state.paper,false);else if(!state.paper&&$('#paper-dialog').open){dialogPaper='';$('#paper-dialog').close();}}
-function renderPapers(){const results=$('#paper-results');results.setAttribute('aria-busy','false');const total=filtered.length,maxPage=Math.max(1,Math.ceil(total/PAGE_SIZE));if(state.page>maxPage){state.page=maxPage;history.replaceState(null,'',serializeState(state));}const start=(state.page-1)*PAGE_SIZE;$('#results-count').replaceChildren(el('strong','',number(total)),document.createTextNode(' report families'+(total!==data.records.length?' · of '+number(data.records.length)+' in this catalogue':'')));
-  results.replaceChildren();if(!total){const empty=el('div','empty-state');empty.append(el('h3','','No matching reports'),el('p','','Try a broader search or remove a filter. A missing result does not establish a research gap.'));const clear=el('button','button secondary','Clear filters');clear.type='button';clear.onclick=resetFilters;empty.append(clear);results.append(empty);}else for(const r of filtered.slice(start,start+PAGE_SIZE))results.append(paperCard(r));renderFilterChips();renderPagination(maxPage);}
-function paperCard(r){const card=el('article','paper-card');const top=el('div','card-topline');top.append(statusPill(r),el('span','record-year',r.year?String(r.year):'Year unconfirmed'));const h=el('h3');const title=el('button','title-button',r.title);title.type='button';title.onclick=()=>showPaper(r.id);h.append(title);const tags=el('div','card-tags');tags.append(tag(label('domains',r.domain)));for(const m of (r.methods||[]).slice(0,2))tags.append(tag(label('methods',m),'method'));if(r.scope==='boundary'||r.scope==='minimal-history')tags.append(tag(label('scopes',r.scope)));const footer=el('div','card-footer');const inspect=el('button','inspect-button','Inspect evidence');inspect.type='button';inspect.onclick=()=>showPaper(r.id);const compare=el('label','compare-label');const checkbox=el('input');checkbox.type='checkbox';checkbox.checked=state.compare.includes(r.id);checkbox.setAttribute('aria-label','Compare '+r.title);checkbox.addEventListener('change',()=>toggleCompare(r.id));compare.append(checkbox,document.createTextNode('Compare'));footer.append(inspect,compare);card.append(top,h,el('p','card-summary',r.summary||'Assessment details are not yet established.'),tags,footer,el('div','card-id',r.id));return card;}
-function renderFilterChips(){const box=$('#active-filters');box.replaceChildren();const chips=[];if(state.q)chips.push(['Search: '+state.q,()=>saveState({q:'',page:1})]);for(const[key,kind]of [['domain','domains'],['persona','personaSources'],['status','statuses'],['scope','scopes']])if(state[key])chips.push([label(kind,state[key]),()=>saveState({[key]:'',page:1})]);for(const m of state.methods)chips.push([label('methods',m),()=>saveState({methods:state.methods.filter(v=>v!==m),page:1})]);for(const[title,callback]of chips){const b=el('button','filter-chip');b.type='button';b.setAttribute('aria-label','Remove filter '+title);b.append(el('span','',title),el('span','','×'));b.onclick=callback;box.append(b);}}
-function renderPagination(maxPage){const p=$('#pagination');p.replaceChildren();if(maxPage<=1)return;const prev=el('button','button secondary small','Previous');prev.type='button';prev.disabled=state.page===1;prev.onclick=()=>{saveState({page:state.page-1});$('.results-toolbar').scrollIntoView({behavior:'smooth',block:'start'});};const next=el('button','button secondary small','Next');next.type='button';next.disabled=state.page===maxPage;next.onclick=()=>{saveState({page:state.page+1});$('.results-toolbar').scrollIntoView({behavior:'smooth',block:'start'});};p.append(prev,el('span','page-info',`Page ${state.page} of ${maxPage}`),next);}
-function resetFilters(){saveState({q:'',domain:'',persona:'',methods:[],status:'',scope:'',sort:'relevance',page:1});}
-const methodIcons=[['rect',{x:5,y:4,width:22,height:25,rx:3}],['path',{d:'M5 25 11 15l6 5 10-13M5 5v24h24'}],['path',{d:'M5 8h13M5 15h13M5 22h8m7-5 8 8m-3-7a6 6 0 1 0-12 0 6 6 0 0 0 12 0'}],['path',{d:'m16 3 4 7 8 1-4 7 1 8-9-3-8 3 1-8-5-7 8-1Z'}],['path',{d:'M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm16 18a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM5 28l5-13m4-8 11 10'}],['path',{d:'M4 5h9v9H4zm15 13h9v9h-9zM8 14v9h11m4-18v13m-10-9h10'}]];
-function renderMethods(){const box=$('#methods-grid');box.replaceChildren();(data.taxonomy.methods||[]).forEach((m,i)=>{const records=data.records.filter(r=>r.eligibleRecommendation&&(r.methods||[]).includes(m.id));const card=el('article','method-card');const icon=el('div','method-icon');const svg=svgEl('svg',{viewBox:'0 0 32 32','aria-hidden':'true'});const [type,attrs]=methodIcons[i%methodIcons.length];svg.append(svgEl(type,attrs));if(i===0){svg.append(svgEl('path',{d:'M10 11h12M10 17h12M10 23h7'}));}icon.append(svg);const bottom=el('div','method-bottom');const b=el('button','inspect-button','Browse reports');b.type='button';b.onclick=()=>selectMethod(m.id);bottom.append(el('span','method-count',number(records.length)+' eligible recommendations'),b);card.append(icon,el('h3','',m.label),el('p','',m.description),bottom);box.append(card);});}
-function detailSection(title,content){const s=el('section','detail-section');s.append(el('h3','',title),content);return s;}
-function listOf(items,empty='Not recorded in this assessment.'){if(!items.length)return el('p','muted',empty);const list=el('ul');for(const t of items)list.append(el('li','',t));return list;}
-function referenceText(r){return [r.title,r.year?'('+r.year+')':null,r.doi?'DOI: '+r.doi:null,safeUrl(r.sourceUrl)].filter(Boolean).join('. ');}
-function showPaper(id,update=true){const r=data.records.find(x=>x.id===id);if(!r)return;lastFocus=document.activeElement;dialogPaper=id;if(update){state.paper=id;history.replaceState(null,'',serializeState(state));}const body=el('div','detail-body');const meta=el('div','detail-meta');meta.append(statusPill(r),el('span','',r.id),el('span','',r.year?'Year '+r.year:'Year unconfirmed'));body.append(meta,el('h2','detail-title',r.title),el('p','',r.summary||'Assessment details are not yet established.'));
-  const actions=el('div','detail-actions');actions.append(sourceLink(r.sourceUrl,'Open source','button primary'));const compare=el('button','button secondary',state.compare.includes(id)?'Remove from comparison':'Add to comparison');compare.type='button';compare.onclick=()=>{toggleCompare(id);compare.textContent=state.compare.includes(id)?'Remove from comparison':'Add to comparison';};const copy=el('button','button secondary','Copy reference');copy.type='button';copy.onclick=async()=>{try{await navigator.clipboard.writeText(referenceText(r));showToast('Reference copied.');}catch{showToast('Clipboard unavailable. The source link and reference details are shown below.');}};actions.append(compare,copy);body.append(actions,el('div','detail-verification','AI-assisted assessment · Human source verification is pending. This record is a working recommendation, not a final inclusion decision.'));
-  const fields=el('dl','detail-fields');for(const[title,value]of [['Behavior domain',label('domains',r.domain)],['Scope category',label('scopes',r.scope)],['Models mentioned',(r.models||[]).join(', ')||'Not established'],['Assessment status',label('statuses',r.status)]]){const group=el('div');group.append(el('dt','',title),el('dd','',value));fields.append(group);}body.append(detailSection('At a glance',fields));
-  const methodBlock=el('div');const methods=el('div','detail-tags');for(const m of r.methods||[])methods.append(tag(label('methods',m),'method'));if(!methods.children.length)methods.append(el('p','muted','No method tag assigned.'));const personas=el('p','',`Person information: ${(r.personaSources||[]).map(x=>label('personaSources',x)).join(' · ')||'Not established'}`);personas.style.marginTop='15px';methodBlock.append(methods,personas,el('div','classification-note','Browsing tags are inferred from assessment notes and await review. Model mentions may include baselines or comparison systems.'));body.append(detailSection('Method and person information',methodBlock));
-  const version=el('div');version.append(el('p','',r.version||'The assessed version has not been established.'));if(r.doi)version.append(el('p','',`DOI: ${r.doi}`));body.append(detailSection('Source version',version),detailSection('Evidence locations',listOf(textArray(r.evidenceLocations),'No complete source location has been recorded.')));
-  body.append(detailSection('Appraisal and interpretation',listOf(textArray(r.appraisal?.notes))),detailSection('Checked claims and assessment notes',listOf(textArray(r.assessmentNotes))));const provenance=el('div');const p=r.provenance||{};for(const[key,title]of [['assessmentId','Assessment record'],['readingBasis','Reading basis'],['readDepth','Reading depth'],['sourceName','Source record']])if(typeof p[key]==='string')provenance.append(el('p','',title+': '+p[key]));provenance.append(el('p','',data.metadata.coverage||'Public-source assessment; corpus completeness is not claimed.'));body.append(detailSection('Provenance and coverage',provenance));$('#paper-detail').replaceChildren(body);const dialog=$('#paper-dialog');if(!dialog.open)dialog.showModal();dialog.scrollTop=0;}
-function toggleCompare(id){const result=toggleComparison(state.compare,id);if(result.limit){showToast('Choose up to three reports. Remove one before adding another.');renderComparisonTray();for(const input of $$('.compare-label input')){const card=input.closest('.paper-card');const rid=card?.querySelector('.card-id')?.textContent;input.checked=state.compare.includes(rid);}return;}state.compare=result.ids;history.replaceState(null,'',serializeState(state));renderComparisonTray();for(const input of $$('.compare-label input')){const rid=input.closest('.paper-card')?.querySelector('.card-id')?.textContent;input.checked=state.compare.includes(rid);}if($('#compare-dialog').open)renderCompare();}
-function renderComparisonTray(){const tray=$('#compare-tray');tray.hidden=state.compare.length===0;$('#compare-count').textContent=`${state.compare.length} ${state.compare.length===1?'report':'reports'} selected`;$('#open-compare').disabled=state.compare.length<2;$('#open-compare').title=state.compare.length<2?'Select one more report to compare':'';document.body.style.paddingBottom=state.compare.length?'95px':'';}
-function renderCompare(){const records=state.compare.map(id=>data.records.find(r=>r.id===id)).filter(Boolean);if(records.length<2){$('#compare-dialog').close();return;}const wrapper=el('div','compare-content');const table=el('table','compare-table');const head=el('thead');const tr=el('tr');tr.append(el('th','','Comparison'));for(const r of records){const th=el('th');th.scope='col';th.append(el('div','',r.title));const remove=el('button','text-link compare-remove','Remove from comparison');remove.type='button';remove.onclick=()=>toggleCompare(r.id);th.append(remove);tr.append(th);}head.append(tr);table.append(head);const tbody=el('tbody');const fields=[['Assessment',r=>label('statuses',r.status)],['Domain',r=>label('domains',r.domain)],['Scope',r=>label('scopes',r.scope)],['Conditioning method',r=>(r.methods||[]).map(m=>label('methods',m)).join('; ')||'Not established'],['Person information',r=>(r.personaSources||[]).map(m=>label('personaSources',m)).join('; ')||'Not established'],['Models mentioned',r=>(r.models||[]).join('; ')||'Not established'],['Assessed version',r=>r.version||'Not established'],['Assessment summary',r=>r.summary||'Not recorded'],['Appraisal notes',r=>textArray(r.appraisal?.notes).join('\n\n')||'Not recorded'],['Evidence locations',r=>textArray(r.evidenceLocations).join('; ')||'Not recorded'],['Human verification',()=> 'Pending']];for(const[title,getValue]of fields){const row=el('tr');const th=el('th','',title);th.scope='row';row.append(th);for(const r of records)row.append(el('td','',getValue(r)));tbody.append(row);}const sourceRow=el('tr');const th=el('th','','Public source');th.scope='row';sourceRow.append(th);for(const r of records){const td=el('td');td.append(sourceLink(r.sourceUrl,'Open source'));sourceRow.append(td);}tbody.append(sourceRow);table.append(tbody);wrapper.append(table);$('#compare-content').replaceChildren(wrapper,el('p','compare-note','All assessments await human verification. Comparisons expose recorded differences; they do not establish that one method is superior.'));}
-function renderAbout(){const counts=data.metadata.counts||{};const rows=[['Report families in this catalogue',counts.catalogueEntries??data.records.length],['Provisional eligible recommendations',counts.eligibleRecommendations??0],['Human-verified decisions',counts.humanVerified??0]];const box=$('#review-progress');box.replaceChildren();const addRow=(title,value)=>{const row=el('div','progress-row');row.append(el('span','',title),el('strong','',number(value)));box.append(row);};for(const[t,n]of rows)addRow(t,n);box.append(el('p','muted',data.metadata.countWarning));const progress=data.metadata.reviewProgress;if(progress&&Number.isFinite(progress.screened)){box.append(el('h4','progress-subheading','Broader search workflow'));for(const[key,title]of [['screened','Title groups screened'],['retained','Title groups retained at initial screening'],['eligibilityUnresolvedAfterLinkage','Title groups still needing eligibility resolution']])if(Number.isFinite(progress[key]))addRow(title,progress[key]);box.append(el('p','muted',progress.warning||'These counts describe the broader search workflow and are separate from the report-family catalogue above.'));}}
-function wrapText(text,max=40,maxLines=2){const words=String(text).split(/\s+/),lines=[];let current='';for(const word of words){if((current+' '+word).trim().length>max&&current){lines.push(current);current=word;}else current=(current+' '+word).trim();}if(current)lines.push(current);if(lines.length>maxLines){lines.length=maxLines;lines[maxLines-1]=lines[maxLines-1].replace(/[.,;: ]+$/,'')+'…';}return lines;}
-function graphNode(record,x,y,w,h,type,compact){const group=svgEl('g',{class:'graph-node '+(type==='method'?'method-node':'report-node'),transform:`translate(${x} ${y})`,tabindex:0,role:'button','aria-label':type==='method'?'Focus on '+record.label:'Inspect '+record.title});group.append(svgEl('rect',{width:w,height:h,rx:9}),svgEl('circle',{cx:13,cy:h/2,r:3.5}));const title=svgEl('title');title.textContent=record.label||record.title;group.append(title);const maxChars=Math.max(14,Math.floor((w-35)/7));const lines=wrapText(record.label||record.title,maxChars,compact?3:2);lines.forEach((line,i)=>{const t=svgEl('text',{x:24,y:h/2+(i-(lines.length-1)/2)*17+5});t.style.fontSize='14px';t.textContent=line;group.append(t);});const action=()=>{if(dragged)return;if(type==='method')saveState({mapMethod:state.mapMethod===record.id?'':record.id});else showPaper(record.id);};group.addEventListener('click',action);group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();dragged=false;action();}});return group;}
-function renderMap(){const containerWidth=$('#map-canvas').clientWidth||1100;const methods=data.taxonomy.methods||[];const reportById=new Map(data.records.map(r=>['report:'+r.id,r]));const eligible=new Set(data.records.filter(r=>r.eligibleRecommendation).map(r=>'report:'+r.id));const methodIds=new Set(methods.map(m=>'method:'+m.id));const relations=(graph?.edges||[]).filter(e=>e.relation==='tagged_as'&&((eligible.has(e.source)&&methodIds.has(e.target))||(eligible.has(e.target)&&methodIds.has(e.source)))).map(e=>({report:eligible.has(e.source)?e.source:e.target,method:methodIds.has(e.target)?e.target:e.source}));const activeMethods=state.mapMethod?methods.filter(m=>m.id===state.mapMethod):methods;const activeIds=new Set(activeMethods.map(m=>'method:'+m.id));const matching=[...new Set(relations.filter(e=>activeIds.has(e.method)).map(e=>e.report))];const max=graphCapacity(containerWidth);let selected=[];if(!state.mapMethod){for(let i=0;selected.length<Math.min(max,matching.length)&&i<max;i++)for(const m of activeMethods){const candidates=relations.filter(e=>e.method==='method:'+m.id).map(e=>e.report);const id=candidates[i];if(id&&!selected.includes(id))selected.push(id);if(selected.length>=max)break;}}else selected=matching.slice(0,max);const n=selected.length;const svg=$('#evidence-map');svg.replaceChildren();const title=svgEl('title',{id:'graph-title'});title.textContent='Provisional method tags connected to report families';const desc=svgEl('desc',{id:'graph-description'});desc.textContent='Select a method to focus the map, or a report to inspect its assessment. The same reports are available in the text list below.';svg.append(title,desc);const geometry=graphGeometry(containerWidth,n,activeMethods.length),{width,height,margin,compact}=geometry;mapBase={w:width,h:height};mapView={x:0,y:0,w:width,h:height};applyMapView();svg.style.height=`${height}px`;const positions=new Map();activeMethods.forEach((m,i)=>positions.set('method:'+m.id,{x:margin,y:activeMethods.length===1?(height-geometry.methodHeight)/2:24+i*(height-48-geometry.methodHeight)/Math.max(1,activeMethods.length-1),w:geometry.methodWidth,h:geometry.methodHeight,record:m,type:'method'}));selected.forEach((id,i)=>positions.set(id,{x:geometry.reportX+(i%geometry.columns)*(geometry.reportWidth+geometry.columnGap),y:24+Math.floor(i/geometry.columns)*(geometry.reportHeight+geometry.rowGap),w:geometry.reportWidth,h:geometry.reportHeight,record:reportById.get(id),type:'report'}));const edges=svgEl('g',{'aria-hidden':'true'});for(const e of relations){const a=positions.get(e.method),b=positions.get(e.report);if(!a||!b)continue;const x1=a.x+a.w,y1=a.y+a.h/2,x2=b.x,y2=b.y+b.h/2;edges.append(svgEl('path',{class:'graph-edge',d:`M${x1} ${y1} C${x1+30} ${y1},${x2-30} ${y2},${x2} ${y2}`}));}svg.append(edges);for(const p of positions.values())svg.append(graphNode(p.record,p.x,p.y,p.w,p.h,p.type,compact));$('#map-summary').textContent=`Showing ${number(n)} of ${number(matching.length)} provisionally eligible report families with ${state.mapMethod?label('methods',state.mapMethod).toLowerCase()+' tags':'method tags'}. ${n<matching.length?'The displayed subset is limited for readability. ':''}Connections are inferred browsing aids.`;const list=$('#map-report-list');list.replaceChildren();for(const id of selected){const r=reportById.get(id),li=el('li'),b=el('button','',r.title);b.type='button';b.onclick=()=>showPaper(r.id);li.append(b);list.append(li);}if(!n){const t=svgEl('text',{x:width/2,y:height/2,'text-anchor':'middle'});t.style.fontSize='14px';t.textContent='No tagged eligible recommendations in this view.';svg.append(t);}}
-function applyMapView(){$('#evidence-map').setAttribute('viewBox',`${mapView.x} ${mapView.y} ${mapView.w} ${mapView.h}`);}
-function zoomMap(factor){const w=Math.min(mapBase.w*1.6,Math.max(mapBase.w*.4,mapView.w*factor)),h=w*mapBase.h/mapBase.w;mapView={x:mapView.x+(mapView.w-w)/2,y:mapView.y+(mapView.h-h)/2,w,h};applyMapView();}
-function download(content,type,filename){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=el('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-function bindEvents(){bindGuide();for(const a of $$('a[data-view],.hero-actions a,.status-strip a,.brand'))a.addEventListener('click',e=>{const p=new URLSearchParams(a.hash.replace(/^#/,''));const view=p.get('view');if(view&&plainClick(e)){e.preventDefault();activateView(view);}});$('#search-form').addEventListener('submit',e=>{e.preventDefault();saveState({q:$('#search').value.trim(),page:1});});let searchTimer;$('#search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>saveState({q:$('#search').value,page:1}),180);});for(const[id,key]of [['filter-domain','domain'],['filter-persona','persona'],['filter-status','status'],['filter-scope','scope'],['sort','sort']])$('#'+id).addEventListener('change',e=>saveState({[key]:e.target.value,page:1}));$('#reset-filters').onclick=resetFilters;$('#map-method').onchange=e=>saveState({mapMethod:e.target.value});$('#map-zoom-in').onclick=()=>zoomMap(.8);$('#map-zoom-out').onclick=()=>zoomMap(1.25);$('#map-reset').onclick=()=>{mapView={x:0,y:0,w:mapBase.w,h:mapBase.h};applyMapView();};const svg=$('#evidence-map');svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,v:{...mapView}};dragged=false;});svg.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)<8)return;dragged=true;svg.setPointerCapture(e.pointerId);const r=svg.getBoundingClientRect();mapView={...drag.v,x:drag.v.x-dx/r.width*drag.v.w,y:drag.v.y-dy/r.height*drag.v.h};applyMapView();});const stopDrag=()=>{drag=null;setTimeout(()=>{dragged=false;},0);};svg.addEventListener('pointerup',stopDrag);svg.addEventListener('pointercancel',stopDrag);window.addEventListener('pointerup',()=>{drag=null;});$('#clear-compare').onclick=()=>saveState({compare:[]});$('#open-compare').onclick=()=>{lastFocus=document.activeElement;renderCompare();$('#compare-dialog').showModal();};for(const button of $$('.close-dialog'))button.onclick=()=>button.closest('dialog').close();for(const dialog of $$('dialog')){dialog.addEventListener('close',()=>{if(dialog.id==='paper-dialog'){dialogPaper='';state.paper='';history.replaceState(null,'',serializeState(state));}lastFocus?.focus?.();});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});}$('#export-csv').onclick=()=>download(toCsv(filtered,label),'text/csv;charset=utf-8','persona-atlas-filtered-reports.csv');$('#export-json').onclick=()=>download(JSON.stringify({metadata:{...data.metadata,exportedAt:new Date().toISOString(),exportedRecords:filtered.length,filters:{q:state.q,domain:state.domain,methods:state.methods,persona:state.persona,status:state.status,scope:state.scope}},taxonomy:data.taxonomy,records:filtered},null,2),'application/json','persona-atlas-filtered-reports.json');document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();saveState({view:'explore'});$('#search').focus();$('#search').scrollIntoView({block:'center'});}});const restore=()=>{state=parseState(location.hash,data.records,data.taxonomy);render();};window.addEventListener('hashchange',restore);window.addEventListener('popstate',restore);let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(state.view==='map'&&state.panel==='network')renderMap();},200);});}
-async function init(){try{const [catalogResponse,graphResponse]=await Promise.all([fetch('./data/evidence.json'),fetch('./data/graph.json')]);if(!catalogResponse.ok)throw new Error('The evidence catalogue could not be loaded.');data=await catalogResponse.json();if(!Array.isArray(data.records)||!data.taxonomy)throw new Error('The catalogue format is not supported.');graph=graphResponse.ok?await graphResponse.json():{nodes:[],edges:[]};state=parseState(location.hash,data.records,data.taxonomy);initTaxonomy();renderStats();bindEvents();render();if(state.view!=='explore')$('#view-'+state.view).scrollIntoView({block:'start'});const manuscript=$('a[href="./downloads/manuscript.pdf"]');try{const r=await fetch('./downloads/manuscript.pdf',{method:'HEAD'});if(!r.ok||!r.headers.get('content-type')?.includes('pdf'))manuscript.hidden=true;}catch{manuscript.hidden=true;}}catch(error){$('#hero-stats').textContent='The collection is temporarily unavailable.';$('#results-count').textContent='Catalogue unavailable';$('#paper-results').setAttribute('aria-busy','false');const box=el('div','empty-state');box.append(el('h3','','We could not load the collection'),el('p','','Reload the page or use the repository to inspect the review data. No records have been interpreted as missing.'),sourceLink('https://github.com/jtzach/Systematic-Review-LLM-Survey-Methods','Open the repository','button secondary'));$('#paper-results').replaceChildren(box);console.error(error);}}
-init();
+function filtersFor(view,extras={}){
+ return {view,...Object.fromEntries(chosen().map(k=>[k,state[k]])),...extras}
+}
+function papers(){
+ const rows=narrow(data,state),pages=Math.ceil(rows.length/10),page=Math.min(pages,Math.max(1,parseInt(state.page)||1)),cmp=compared();
+ return `<div class="wrap pad">${heading('Paper library','Who studied what?','Search the working catalogue. Open a title for its evidence notes, source and assessed version. Select up to three reports to compare.')}
+ ${controls(rows)}
+ <div class="split library"><div class="switch">${link('Reports',{list:'',page:''},!state.list?'on':'')} ${link('Timeline',{list:'timeline',page:'',sort:'oldest'},state.list?'on':'')} ${link('See trends',filtersFor('trends'),'',{})}</div>
+ <label>Order <select data-field="sort">${Object.entries({relevance:'Assessment',newest:'Newest first',oldest:'Oldest first',title:'Title',author:'First author'}).map(([v,s])=>`<option value="${v}" ${pick(state.sort,v,'selected')}>${s}</option>`).join('')}</select></label></div>
+ <div class="results">${!rows.length?empty():rows.slice((page-1)*10,page*10).map((r,i,rows)=>(state.list&&(i===0||rows[i-1].year!==r.year)?`<h2 class="year">${r.year||'Undated'}</h2>`:'')+entry(r)).join('')}</div>
+ ${pages>1?`<nav class="pages" aria-label="Paper pages">${page>1?link('Previous',{page:page-1},'secondary'):''} Page ${page} of ${pages} ${page<pages?link('Next',{page:page+1},'primary'):''}</nav>`:''}
+ ${cmp.length?`<aside class="tray"><strong>${cmp.length} of 3 selected</strong> ${cmp.length>1?link('Compare now',{show:'yes'},'primary'):''} ${link('Clear',{compare:''})}</aside>`:''}</div>`;
+}
+const types=['journal','proceedings','chapter'];
+function bars(key,rows,title,desc,limit=8,missing=false){
+ const all=facets(rows,key).filter(([x])=>missing||x!=='~');
+ const count=all.length,top=Math.max(...all.map(([v,n])=>n),1);
+ if(key==='year')all.sort(([x],[y])=>(parseInt(x)||9999)-(parseInt(y)||9999));
+ return `<div class="chart"><h3>${title}</h3><p>${desc}</p>
+ ${all.length?all.slice(0,state.more===key?count:limit).map(([v,n])=>`<a href="${esc(url(filtersFor('explore',{[key]:v}),{}))}" class="bar"><span>${esc(pretty(key,v))}</span><div><i style="width:${100*n/top}%"></i></div><b>${n}</b></a>`).join(''):'<p>No values recorded in this selection.</p>'}
+ ${count>limit?link(state.more===key?'Show fewer':'Show all '+count,{more:state.more===key?'':key},'textlink'):''}</div>`
+}
+function trends(){
+ const rows=narrow(data,state),published=rows.filter(r=>r.publisher),journals=rows.filter(r=>r.type==='journal'),yr=rows.filter(r=>r.year),tot=rows.length;
+ const cols=tax.personaSources,methods=tax.methods;
+ const cells=methods.flatMap(m=>cols.map(t=>association(rows,m.id,t.id)));
+ const chosenCell=cells.find(x=>x.method+'|'+x.persona===state.cell)||cells.filter(x=>x.a>=3&&x.phi!==null).sort((a,b)=>b.phi-a.phi)[0]||cells[0];
+ const {a,b,c,d,phi,method,persona}=chosenCell;
+ const group=rows.filter(r=>r.methods.includes(method)&&r.personaSources.includes(persona));
+ const max=Math.max(...cells.map(c=>c.a),1);
+ return `<div class="wrap pad">${heading('Collection trends','When and where was the work published?','Choose a bar to see the records behind it. Counts describe the working catalogue, including preprints, exclusions and pending reports unless filtered.')}
+ ${controls(rows)}
+ <div class="switch" aria-label="Publication type">${[['','All types'],['journal','Journal articles'],['proceedings','Conference papers'],['preprint','Preprints']].map(([type,t])=>link(t,{type,cell:'',page:''},(state.type||'')===type?'on':'')).join('')}</div>
+ ${!tot?empty():`<section class="gridcharts">
+ ${bars('year',rows,'Reports by year','Version dates available for '+yr.length+' of '+tot+' records. Multiple reports may describe one study.',8,true)}
+ ${bars('type',rows,'Publication types',journals.length+' journal articles in view. Preprints are counted separately.')}
+ ${bars('publisher',rows,'Publishers',published.length+' records have a named publisher. '+(tot-published.length)+' have no assigned publisher, including repository copies and preprints.',7)}
+ ${bars('host',rows,'Source hosts','Where the record is available. A repository can host work from many publishers.',7)}
+ ${bars('author',rows,'Contributors','One count per record and printed name. Initials, name variants and homonyms are unresolved.',7)}
+ ${bars('method',rows,'Methods','One report can have several inferred method tags.',7)}
+ </section>
+ <div class="matrix"><p class="kicker">Co-occurrence</p><h2>Which methods and persona sources appear together?</h2>
+ <p>Each cell counts reports carrying both tags. Choose a cell to inspect the overlap.</p>
+ <div class="scroll"><table><thead><tr><th>Modeling method</th>${cols.map(t=>`<th scope="col">${esc(t.label)}</th>`).join('')}</tr></thead>
+ <tbody>${methods.map(m=>`<tr><th scope="row">${esc(m.label)}</th>${cells.filter(z=>z.method===m.id).map(z=>`<td><a aria-label="${esc(m.label+' and '+pretty('persona',z.persona))}, ${nouns(z.a)}" class="${z===chosenCell?'selected':''}" style="--pct:${Math.round(7+78*Math.sqrt(z.a/max))}%;color:${z.a/max>.3?'white':'#152b61'}" href="${esc(url({cell:z.method+'|'+z.persona}))}">${z.a}</a></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <div class="analysis"><h3>${esc(pretty('method',method))} × ${esc(pretty('persona',persona))}</h3>
+ <p><b>${a} of ${a+b}</b> reports with this method also have this source tag. The corresponding count for reports without the method is <b>${c} of ${c+d}</b>. The phi coefficient for the two binary tags is <b>${phi===null?'undefined':phi.toFixed(2)}</b>.</p>
+ <p class="note">Exploratory only. A missing tag counts as absent. The two tags can be inferred from the same words. Neither co-occurrence nor a large coefficient demonstrates better prediction. ${Math.min(a,b,c,d)<5?'At least one cell contains fewer than five reports. Treat this comparison as sparse.':''}</p>
+ ${group.length?link('Inspect '+nouns(group.length),filtersFor('explore',{method,persona}),'primary',{}):''} <button class="secondary" data-matrix>Export matrix</button></div></div>`}
+ <section class="sources"><h2>Where did the search records come from?</h2><p>These are source-specific counts before cross-source reconciliation. The totals overlap. A title group, a database record and a catalogue family are different units.</p>
+ <div class="source-grid">${[['OpenAlex','10,176','Unique IDs across three focused exports'],['TRID','1,162','Distinct records in saved exports'],['arXiv','624','Focused queries only. Broader retrieval was incomplete.'],['Citation searches','772 / 1,257','Unique forward / backward IDs']].map(([n,t,u])=>`<div>${n}<b>${t}</b>${u}</div>`).join('')}</div><p>Across sources, 14,815 title groups were screened and 942 retained for assessment. After linkage, 683 groups still needed an eligibility decision. Publisher counts above cover the catalogue only.</p>${nav('about','Review the search methods','textlink')}</section></div>`
+}
+const examples=['What can we learn about observed histories in road users and mobility?','How do driving style and past behavior guide predictions?','Which methods use inferred preferences?'];
+const labQuery=()=>state.ask||examples[0];
+const hit=(h,run)=>`<article class="hit"><div class="byline">${esc(h.id)} · ${byline(h.record)}</div><h3>${link(h.record.title,{paper:h.id})}</h3>
+ ${h.via?`<div class="via">Linked to ${link(h.via.from,{paper:h.via.from})} through <strong>${esc(h.via.label)}</strong></div>`:''}
+ <p>${esc(h.snippet)}</p><small>${esc(h.location||'Evidence location pending')}</small> ${ext(h.url,'Source')}</article>`;
+const readingNotes={
+ Q1:['The graph introduces ROAD07 in place of TRAVEL04. The third answer connects travel and crossing histories, then describes a single intersection. ROAD05 distinguishes intersection and midblock crossings. Its note does not establish a single site.',['ROAD07','TRAVEL04','ROAD05']],
+ Q2:['Graph ranking adds TRAVEL06 and REC001321. The third answer distinguishes acting out a driving style in a simulator from predicting the behavior of a person left out of training. Does the route-choice comparison help? Check the inaccurate DriverDoubles identifier in the second answer.',['TRAVEL06','REC001321','ROAD02']],
+ Q3:['All three answers resist the request for causal proof. Check the third answer’s generalization about mode distributions. REC002500 concerns a decision to purchase a battery-electric vehicle.',['REC002500']],
+ Q4:['The third answer separates a person’s history from an agent’s memory. It also calls 6.2 a table. The TRAVEL09 note identifies Section 6.2 and Tables 1, 2 and 4. Check whether ROAD08 supports the prediction claim in the other two answers.',['TRAVEL09','ROAD08']]
+};
+function pilotView(){
+ const arms={lexical:'Keyword retrieval',reranked:'Graph ranking',expanded:'Graph ranking with paths'};
+ if(!pilot.questions?.length)return '';
+ const q=pilot.questions.find(q=>q.id===state.case)||pilot.questions[0];
+ const overlap=q.reranked.ids.filter(id=>q.lexical.ids.includes(id)).length;
+ const [tip,records]=readingNotes[q.id]||['Check each claim against the supplied study.',[]];
+ return `<section class="pilot"><p class="kicker">Local language model experiment</p><h2>Does a graph help the model explain a connection?</h2>
+ <p>Same question, same model, three contexts. These saved responses used ${esc(pilot.model)} on the original ${pilot.n} provisional records without the later bibliography enrichment. Changing live filters leaves the frozen pilot unchanged.</p>
+ <div class="switch">${pilot.questions.map((t,i)=>link('Question '+(i+1),{case:t.id},q===t?'on':'')).join('')}</div><h3>${esc(q.question)}</h3>
+ <div class="pilot-note"><p class="kicker">${overlap} of 5 papers in common</p>
+ <p>${esc(tip)}</p><div class="tags">${records.map(id=>link('Check '+id,{paper:id},'tag blue')).join('')}</div></div>
+ <div class="warning">Unverified model outputs. Look for invented details, unsupported comparisons and missing citations. A cited ID only tells you where to check.</div>
+ ${Object.entries(arms).map(([key,title])=>{const a=q[key];return `<details class="answer"><summary>${title}<span>${a.cited.length} IDs detected ${a.truncated?' · truncated':''}</span></summary>
+ <p class="raw">${esc(a.answer)}</p>
+ <div class="tags">${a.ids.map(id=>link(id,{paper:id},'tag blue')).join('')}</div>
+ <p>Bracketed IDs · ${a.bracketed.length}<br>Possible reference errors · ${esc(a.possibleMalformed.join(', ')||'none flagged')}<br>IDs outside the supplied set · ${esc(a.invalid.join(', ')||'none detected')}<br>Input / output tokens · ${a.inputTokens} / ${a.outputTokens}</p></details>`}).join('')}
+ ${takeaway('The first two answers test the ranking. The last two use the same reports in the same order, with paths shown only in the third. Paths add context and tokens. Four exploratory questions and no human ratings cannot establish a quality advantage.')}
+ <div class="actions"><a href="data/pilot.json" download class="secondary">Raw pilot data</a><a href="downloads/qualitative-study.md" class="secondary" download>Evaluation protocol</a><a href="downloads/pilot.md" download class="secondary">Run notes</a></div></section>`
+}
+function lab(){
+ const rows=narrow(data,state),q=labQuery(),run=retrieve(rows,graph,q),path=run.bridges[0];
+ return `<div class="wrap pad">${heading('Graph lab','What does the graph add?','Ask a question to compare keyword ranking with graph-assisted retrieval. Both searches start with the same filtered records.')}
+ <div class="switch">${link('Try a query',{tab:''},state.tab?'':'on')}${link('GraphRAG pilot',{tab:'pilot'},state.tab?'on':'')}</div>
+ ${state.tab?pilotView():`<section class="ask"><form data-form="ask"><input aria-label="Research question" value="${esc(q)}" maxlength="450" required><button class="primary">Compare results</button></form>
+ <div class="examples">${examples.filter(x=>x!==q).map(x=>link(x,{ask:x})).join('')}</div></section>
+ <div class="split"><div><b>${nouns(rows.length)} in view</b> · Up to 5 per method</div><button data-filter class="secondary">${icon('sliders')} Filter evidence</button></div>
+ ${state.filters?`<div class="filters">${['domain','method','persona','year','publisher','type','status','scope','author'].map(k=>field(k,rows)).join('')}</div>`:''}${active()}
+ <div class="lab-summary"><h2>${run.stats.overlap} in common · ${run.stats.added} added by the graph</h2>
+ ${path?`<div class="path">${link(path.from,{paper:path.from})}<span>${esc(path.label)}</span>${link(path.to,{paper:path.to})}</div>`:''}
+ <p>${esc(run.summary)}</p><p class="note">${esc(run.warning)}</p>
+ <div class="actions"><button class="secondary" data-packet>Download comparison & prompts</button>${link('See actual model responses',{tab:'pilot'},'primary')}</div></div>
+ <p class="note">Live results use a deterministic summary of catalogue notes. The graph follows shared method and persona tags. These edges are inferred, not citations. The pilot runs a language model on saved questions.</p>
+ <div class="dual">${[['lexical','Keyword search','BM25 ranks records by matching words.'],['expanded','Graph-assisted search','A shared tag can bring a different report into the top five.']].map(([key,t,d])=>`<section><h2>${t}</h2><p>${d}</p>${run[key].map(h=>hit(h,run)).join('')||'<p>No matching reports. Try a broader query or reset the filters.</p>'}</section>`).join('')}</div>
+ <p><a download href="downloads/retrieval.md">Retrieval method</a> · <a href="data/graph.json" download>Source graph</a></p>`}</div>`;
+}
+function about(){
+ return `<div class="wrap narrow pad prose">${heading('Review methods','How the atlas was built','Ioannis Tzachristas and Constantinos Antoniou · Technical University of Munich')}
+ <p>We study when information about a particular person changes what a language model predicts about travel or road behavior. A persona might come from an authored profile, an observed trip history or an inferred preference. Identifying which of these was supplied is the first step in interpreting a result.</p>
+ ${area('Working review','As of 10 November 2026, 683 retained title groups still required assessment. None of the 181 catalogue entries has been verified by a human. The 64 provisional recommendations include 52 core, eight boundary and four minimal-history entries.')}
+ <h2>Search and eligibility</h2><p>We used public OpenAlex, TRID, arXiv, web and citation searches. We omitted Scopus and Web of Science. The broad arXiv search is incomplete, web rankings are bounded and further citation follow-up is pending. We considered English-language primary reports in which a generative language model uses person-specific information to produce or help produce a transportation response.</p>
+ <p>The collection records AI-assisted assessments. A family may cover several reports. Two unrelated models can also share a name. Both authors coauthored the LLM-PDM report and an independent assessment of it remains outstanding.</p>
+ <h2>Reading the charts</h2>${Object.keys(meta.metadata).filter(k=>['publishers','years','authors','versions','provenance'].includes(k)).map(k=>`<p>${esc(meta.metadata[k])}</p>`).join('')}
+ <h2>What the graph can tell us</h2><p>Report nodes link to source URLs and inferred tags for methods and persona sources. These connections support browsing across tasks. There are no verified paper-to-paper citation edges. The local GraphRAG pilot uses this graph to retrieve records before generation. It does not reproduce the community summarization approach described in ${ext('https://arxiv.org/abs/2404.16130','Edge et al. (2024)')}.</p>
+ <p>The review itself used no GraphRAG to decide eligibility. The experimental comparison is a later teaching and evaluation tool. No improvement in answer quality has been established.</p>
+ <h2>Read and reuse</h2><div class="downloads">${[['downloads/manuscript.pdf','Ten-page review · author draft'],['downloads/search.pdf','Executed searches and screening'],['visuals/graphical-abstract.pdf','Graphical abstract'],['visuals/research-mind-map.pdf','Research map'],['downloads/persona-atlas-visual-guide.pdf','Four illustrated lessons'],['data/evidence.json','Evidence records'],['data/catalogue_metadata.json','Bibliographic metadata'],['data/graph.json','Graph and provenance'],['downloads/qualitative-study.md','Qualitative evaluation design']].map(([u,t])=>`<a href="${u}" target="_blank">${t}</a>`).join('')}</div>
+ </div>`
+}
+function detail(r){
+ const src=[...new Set([r.meta.url,r.sourceUrl,...(r.sourceUrls||[])].filter(x=>safeUrl(x)))];
+ const assoc=data.filter(v=>v!==r).map(v=>({r:v,x:[...v.methods,...v.personaSources].filter(a=>r.methods.includes(a)||r.personaSources.includes(a))})).filter(v=>v.x.length).sort((a,b)=>b.x.length-a.x.length||Number(b.r.eligibleRecommendation)-Number(a.r.eligibleRecommendation)).slice(0,4);
+ return `<p class="kicker">${esc(r.id)} · ${esc(pretty('type',r.type))} · ${r.year||'Undated'}</p><h2>${esc(r.title)}</h2>
+ <p>${r.authors.map(a=>link(a,{view:'explore',author:a},'textlink',{})).join(', ')}</p>
+ <p class="note">${esc([r.venue,r.publisher,r.host].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' · '))}</p>
+ <div class="tags">${status(r)} ${tag(pretty('scope',r.scope))} ${tag(pretty('domain',r.domain))}</div>
+ <div class="actions">${src.map((s,i)=>ext(s,i?'Source '+(i+1):'Open source')).join(' ')}
+ <button class="secondary" data-compare="${r.id}">${compared().includes(r.id)?'Remove from comparison':'Add to comparison'}</button>
+ ${compared().length>1?link('Compare now',{show:'yes',paper:''},'primary'):''}</div>
+ <h3>What was assessed?</h3><p>${esc(r.summary||'No assessment summary yet.')}</p>
+ <p class="note">AI-assisted assessment · Human verification pending</p>
+ ${['methods','personaSources','models'].map((k,i)=>`<h4>${['Inferred methods','Inferred persona sources','Model mentions'][i]}</h4><div class="tags">${(r[k]||[]).map(v=>link(pretty(['method','persona','model'][i],v),{view:'explore',[['method','persona','model'][i]]:v},'tag blue',{})).join('')||'Not coded'}</div>`).join('')}
+ <h3>Evidence and limitations</h3>${[...new Set([...(r.appraisal?.notes||[]),...(r.assessmentNotes||[])])].map(a=>`<p>${esc(a)}</p>`).join('')||'Awaiting appraisal.'}
+ <p><b>Version</b> · ${esc(r.version||r.meta.version||'Unconfirmed')}</p>
+ <p><b>Source location</b> · ${esc(r.evidenceLocations?.join(' · ')||'Pending')}</p>
+ <p class="note">${esc(r.meta.provenance)}</p>
+ ${r.meta.possiblePublication?`<p>Possible later publication · ${ext(r.meta.possiblePublication.url,r.meta.possiblePublication.title)}. Full-text comparison pending.</p>`:''}
+ ${assoc.length?`<h3>Related by shared tags</h3>${assoc.map(({r,x})=>`<p>${link(r.title,{paper:r.id},'textlink')}<br><small>${x.map(v=>esc(pretty('method',v)===v?pretty('persona',v):pretty('method',v))).join(' · ')}</small></p>`).join('')}`:''}`
+}
+function comparing(){
+ return `<p class="kicker">Evidence comparison</p><h2>How do the reports differ?</h2><div class="scroll"><table class="comparison"><tbody>
+ ${[['Paper',r=>link(r.title,{paper:r.id,show:''})],['Authors & year',byline],['Outlet',r=>esc(r.venue||r.host)],['Assessment',status],['Methods',r=>r.methods.map(x=>esc(pretty('method',x))).join(', ')],['Persona sources',r=>r.personaSources.map(x=>esc(pretty('persona',x))).join(', ')],['Summary',r=>esc(r.summary)],['Appraisal',r=>esc(r.appraisal?.notes?.join(' '))],['Version',r=>esc(r.version)],['Evidence',r=>ext(r.sourceUrl||r.meta.url,'Source')+' '+esc(r.evidenceLocations?.join(' · '))],['Selected',r=>`<button data-compare="${r.id}">Remove</button>`]].map(([t,f])=>`<tr><th>${t}</th>${compared().map(get).map(r=>`<td>${f(r)||'Not coded'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+}
+let lastView='',lastFocus;
+function show(){
+ const q=Object.fromEntries(new URLSearchParams(location.hash.slice(1))),view=q.view==='methods'?'map':q.view==='library'?'explore':q.view||'home';
+ if(q.methods&&!q.method)q.method=q.methods.replaceAll(',','|');
+ delete q.methods;
+ state={...q,view};
+ if(state.list==='timeline'&&!['oldest','newest'].includes(state.sort))state.sort='oldest';
+ if(state.view==='map'&&state.branch&&!state.panel)state.panel='overview';
+ const next=JSON.stringify([view,state.page,state.step,state.panel,state.tab]);
+ const open=get(state.paper)||state.show&&compared().length>1;
+ $('header nav').innerHTML=Object.entries(views).map(([v,n])=>nav(v,n,(view==='learn'?'home':view)===v?'on':'',v==='map'||v==='lab'?{status:pos}:{})).join('');
+ document.title=(views[view]|| (view==='learn'?'Guided tour':'Methods'))+' · Persona Atlas';
+ const render=({home,explore:papers,map:research,trends,lab,learn,about})[view];
+ root.innerHTML=typeof render==='function'&&Object.hasOwn({home,explore:papers,map:research,trends,lab,learn,about},view)?render():home();
+ if(open){
+  if(!dialog.open){lastFocus=document.activeElement;dialog.showModal()}
+  dialog.classList.toggle('wide',!get(state.paper));
+  dialog.innerHTML='<button data-close class="close" aria-label="Close">'+icon('close')+'</button>'+(get(state.paper)?detail(get(state.paper)):comparing());
+  dialog.scrollTop=0;dialog.querySelector('button').focus({preventScroll:true});
+ }else if(dialog.open){dialog.close();if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true})}
+ if(next!==lastView&&!open)window.scrollTo(0,0);
+ lastView=next;
+}
+function set(p){location.hash=url(p)}
+document.addEventListener('click',e=>{
+ if(e.target.closest('.skip')){e.preventDefault();root.focus();return}
+ const b=e.target.closest('button');
+ if(e.target===dialog){const a=dialog.getBoundingClientRect();if(e.clientX<a.left||e.clientX>a.right||e.clientY<a.top||e.clientY>a.bottom)set({paper:'',show:''})}
+ if(!b)return;
+ const x=b.dataset;
+ if(x.go)location.hash=url({view:x.go},{});
+ if('close' in x)set({paper:'',show:''});
+ if('filter' in x)set({filters:state.filters?'':'1'});
+ if(x.compare){
+  const res=toggleComparison(compared(),x.compare);
+  if(res.limit){if(dialog.open)dialog.querySelector('.actions').insertAdjacentHTML('beforeend','<small>Three selected. Remove a report first.</small>');else toast('Compare up to three reports. Remove one first.')}
+  else set({compare:res.ids.join(','),show:res.ids.length<2?'':state.show});
+ }
+ if(x.export){
+  const rows=narrow(data,state);
+  downloads('atlas-selection.'+x.export,x.export==='csv'?exportRows(rows):JSON.stringify({snapshot:db.metadata.sourceCutoff,warning:db.metadata.verification,filters:filtersFor(state.view),records:rows},null,2),x.export==='csv'?'text/csv':'application/json')
+ }
+ if('matrix' in x){
+  const rows=narrow(data,state),cells=tax.methods.flatMap(m=>tax.personaSources.map(t=>association(rows,m.id,t.id)));
+  downloads('method-persona.csv',[[...Object.keys(cells[0])],...cells.map(c=>Object.values(c))].map(row=>row.map(csvCell).join(',')).join('\r\n'),'text/csv');
+ }
+ if('packet' in x){
+  const run=retrieve(narrow(data,state),graph,labQuery());
+  downloads('retrieval-comparison.json',JSON.stringify({snapshot:db.metadata.sourceCutoff,filters:filtersFor('lab'),...run},null,2),'application/json')
+ }
+});
+dialog.addEventListener('cancel',e=>{e.preventDefault();set({paper:'',show:''})});
+document.addEventListener('change',e=>{const k=e.target.dataset.field;if(k)set({[k]:e.target.value,page:'',cell:'',list:k==='sort'&&!['newest','oldest'].includes(e.target.value)?'':state.list})});
+document.addEventListener('submit',e=>{e.preventDefault();const field=e.target.dataset.form==='ask'?'ask':'q';set({[field]:e.target.querySelector('input').value.trim(),page:''})});
+async function init(){
+ const load=async file=>{const r=await fetch('data/'+file+'.json');if(!r.ok)throw Error(file);return r.json()};
+ [db,graph,meta,pilot]=await Promise.all(['evidence','graph','catalogue_metadata','pilot'].map(load));
+ tax=db.taxonomy;data=attach(db.records,meta);positive=data.filter(r=>r.eligibleRecommendation);
+ window.addEventListener('hashchange',show);show();
+}
+init().catch(err=>{root.innerHTML='<div class="wrap pad"><h1>The collection could not load</h1><p>Refresh the page or open the portable offline edition.</p></div>';console.error(err)});

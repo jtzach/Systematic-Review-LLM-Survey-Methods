@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "destination": "Shared author project",
   "target": "Communications in Transportation Research",
   "article_type": "Review",
   "status": "Fast-forward push verified remotely",
-  "previous_commit": "352a9eba269397f95a91fac3c20886ac8ea65101",
-  "commit": "570ac77123f9e89dfd14948cf74242c30af650c7",
-  "verified_remote_commit": "570ac77123f9e89dfd14948cf74242c30af650c7",
+  "previous_commit": "570ac77123f9e89dfd14948cf74242c30af650c7",
+  "commit": "2d66c2bbd5bebf003038b61e9c7f8a4f56b52537",
+  "verified_remote_commit": "2d66c2bbd5bebf003038b61e9c7f8a4f56b52537",
   "existing_history_preserved": true,
   "legacy_files_deleted": false,
   "requested_overleaf_main_file": "main.tex",
@@ -17,82 +17,33 @@
   "active_source_files": [
     {
       "file": "main.tex",
-      "sha256": "56f1bd91f4bb44bb38c89f673f5c53b98c1265ac696da4be0710b7d274c10aa8"
+      "sha256": "578b72d0214f608fe89fb9af835635152b03c18b32031b24f1bc1d81cbfa07b6"
     },
     {
-      "file": "commtr-refs.tex",
-      "sha256": "cde5067adc03fa8560861b387d3314e36bc60fc2986f71fbe295fce137476572"
+      "file": "research-map.pdf",
+      "sha256": "caa17934ba7581a293e36813b2b567642a66105d1de9c3bbb58ef2faa313120d"
     },
     {
-      "file": "content.tex",
-      "sha256": "7c31a4fad8672b3b28ec818e2ca2bb8c7e64f2dfb314678d9a60f7db29c622d2"
+      "file": "validation-example.pdf",
+      "sha256": "fe61c83389ca6352a5ab1a39d6810db4da44afeff518cd7d3a2412e8f1f2ab49"
     },
     {
-      "file": "authors.tex",
-      "sha256": "dc2ac1539d4ca3ecaf26b80a6b6d68b912aae92d35005eeedccfc9bda366a0ae"
-    },
-    {
-      "file": "declarations.tex",
-      "sha256": "312c387ffddee0eda3969bf26e5e265332475ae36dd9422f78270dc2cdf8afc6"
-    },
-    {
-      "file": "biographies.tex",
-      "sha256": "633c90981e8be6dc812cced7607e5b68e3d8ad9440ea106fe1de9499a5c14b6b"
-    },
-    {
-      "file": "graphical_abstract.pdf",
-      "sha256": "fb3ed48330d42b7ae7d370fb702458a8c88f110171709475c325abaf880dce8c"
-    },
-    {
-      "file": "README.md",
-      "sha256": "25a0618f14d913558dc9fa8c50b6cc877b4415cbf8d51df4e8263f2892120a8d"
-    },
-    {
-      "file": "references.bib",
-      "sha256": "e46bd168a59befc03c8d01279ba7a854486a10096a72f7e26a875d1937c58b91"
-    },
-    {
-      "file": "review_protocol.tex",
-      "sha256": "df2bd80cb37cc5da04385851a10213e6c83d81bba703c9fa359d796dd628eaee"
-    },
-    {
-      "file": "companion-resource.tex",
-      "sha256": "bcb62e1bcbf8d712001ea1a442707faed76f68c041ebe08299650d6ddbe3b77b"
-    },
-    {
-      "file": "figure1_research_map.pdf",
-      "sha256": "75ba0ccac70b0433d6f25e205b41e5b730ed4ceff6bced6f30222833f05dbaf0"
-    },
-    {
-      "file": "figure2_pipeline_panels.pdf",
-      "sha256": "c58ab6f3deb72319d8b121f2bd7a4dd2532e5b6c21a1411628f3339b59c0bf2f"
-    },
-    {
-      "file": "figure3_conditioning_panels.pdf",
-      "sha256": "b29ea511e5582316609dee31a9244a4a064a693d71749cab58bb0f5e4e47aaee"
-    },
-    {
-      "file": "figure4_validation_example.pdf",
-      "sha256": "de472e5777a825077560149aa43214585b69d6939d633688cdf640a18f74604b"
+      "file": "graphical-abstract.pdf",
+      "sha256": "0e22fd78bc9a30640dbc4c4a14035738cfa0fe8c8eb0822aa7e342f4b09ee3be"
     }
   ],
   "updated_files": [
+    "main.tex",
+    "research-map.pdf",
+    "validation-example.pdf",
+    "graphical-abstract.pdf",
     "README.md",
-    "authors.tex",
-    "biographies.tex",
-    "commtr-refs.tex",
-    "content.tex",
-    "declarations.tex",
-    "figure1_research_map.pdf",
-    "figure2_pipeline_panels.pdf",
-    "figure3_conditioning_panels.pdf",
-    "figure4_validation_example.pdf",
-    "graphical_abstract.pdf",
-    "main.tex"
+    "graphical_abstract.pdf"
   ],
   "asset_integrity": {
-    "checked_files": 15,
+    "checked_files": 6,
     "mismatches": 0,
-    "method": "Compared each active source, vector figure and README with the verified remote Git tree."
-  }
+    "method": "The remote branch tip was confirmed by Git. All updated files match the Git objects at that commit."
+  },
+  "edition_note": "The shared author copy contains six pending checks and the correspondence address. The repository reading edition uses brief status notices. Both compile locally to ten pages."
 }

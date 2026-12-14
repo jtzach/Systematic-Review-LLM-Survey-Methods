@@ -19,20 +19,37 @@ class Plate:
     def __init__(self, filename, height, title, description, width=1600):
         self.out = OUT / filename
         self.h = height
+        self.is_abstract = filename == 'graphical_abstract'
+        size_attr = f'width="{width}" height="{height}"'
+        self.scale = 1
+        if self.is_abstract:
+            from reportlab.pdfbase import pdfmetrics
+            from reportlab.pdfbase.ttfonts import TTFont
+            import os
+            pdfmetrics.registerFont(TTFont("TNR",os.environ.get("TIMES_TTF","C:/Windows/Fonts/times.ttf")))
+            self.scale = 15.85*72/2.54/width
+            size_attr = f'width="15.85cm" height="{15.85*height/width}cm"'
         self.svg = [
-            f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+            f'<svg xmlns="http://www.w3.org/2000/svg" {size_attr} '
             f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title description">',
             f'<title id="title">{escape(title)}</title><desc id="description">{escape(description)}</desc>'
         ]
-        self.c = Canvas(str(self.out.with_suffix('.pdf')), pagesize=(width, height), invariant=1)
+        self.c = Canvas(str(self.out.with_suffix('.pdf')), pagesize=(width*self.scale, height*self.scale), invariant=1)
         self.c.setTitle(title)
         self.c.setSubject(description)
-        self.c.setAuthor('Persona Atlas')
+        if self.is_abstract:
+            self.c.setAuthor('Ioannis Tzachristas and Constantinos Antoniou')
+            self.c.scale(self.scale,self.scale)
+        else:
+            self.c.setAuthor('Persona Atlas')
         self.c.setLineCap(1)
         self.c.setLineJoin(1)
 
 
     def style(self, fill, stroke, weight):
+        if self.is_abstract:
+            if fill in (INK, MUTED): fill = "#000000"
+            if stroke in (INK, MUTED): stroke = "#000000"
         if fill:
             self.c.setFillColor(HexColor(fill))
         if stroke:
@@ -70,11 +87,16 @@ class Plate:
 
     def label(self, x, y, words, size, color=INK, bold=False, align='start', limit=None):
         face = 'Times-Bold' if bold else 'Times-Roman'
+        if self.is_abstract:
+            face, bold = 'TNR', False
+            if color in (INK, MUTED): color = '#000000'
+            if size < 36: size = 9/self.scale
+        display_size = f'{size:.4f}' if self.is_abstract else str(size)
         width = stringWidth(words, face, size)
         if limit is not None and width > limit:
             raise ValueError(f'{words} needs {width:.1f} units, only {limit} allocated')
         self.svg.append(f'<text x="{x}" y="{y}" font-family="Times New Roman, Times, serif" '
-                        f'font-size="{size}" font-weight="{700 if bold else 400}" text-anchor="{align}" '
+                        f'font-size="{display_size}" font-weight="{700 if bold else 400}" text-anchor="{align}" '
                         f'fill="{color}">{escape(words)}</text>')
         self.c.setFillColor(HexColor(color))
         self.c.setFont(face, size)
@@ -404,45 +426,59 @@ def example():
 
 
 def graphical_abstract():
-    p=Plate('graphical_abstract',2656,'Testing a transportation persona',
-            'A traveler profile and the current situation feed the model. Compare predicted trips and '
-            'crossings with human observations. Equal group shares can hide two incorrect predictions.',1062)
-    center(p,531,85,'When do personas help predict',70,True,1036)
-    center(p,531,170,'transportation behavior?',70,True)
-    p.line(38,221,1024,221,INK,3)
-    tag(p,263,315,'Person profile',390,CREAM,53)
-    tag(p,799,315,'Trip context',370,MIST,53)
-    profile(p,264,478)
-    travels(p,799,481,1.54)
-    center(p,264,633,'Usually cycles',50)
-    center(p,798,633,'Cycle path closed',50)
-    arrow(p,263,679,448,840,INK,6,25)
-    arrow(p,799,679,616,840,INK,6,25)
-    smile(p,531,978,2.08)
-    center(p,531,1157,'Large language model',59,True)
-    arrow(p,487,1206,302,1355,INK,6,25)
-    arrow(p,575,1206,760,1355,INK,6,25)
-    tag(p,266,1430,'Travel choices',411,CREAM,53)
-    tag(p,796,1430,'Road interactions',425,MIST,51)
-    travels(p,264,1610,1.62)
-    crossing(p,799,1610)
-    center(p,264,1756,'Who switches mode?',48)
-    center(p,798,1756,'Who crosses, when?',48)
-    p.line(38,1844,1024,1844,INK,3)
-    center(p,531,1950,'A two-traveler example',63,True)
+    INK = "#000000"
+    p=Plate('graphical_abstract',640,'Testing persona-conditioned transportation predictions',
+            'A persona and a travel setting inform a large language model. '
+            'Validation can test travel choices or crossing times. In a hypothetical example, '
+            'the model swaps the two travelers’ modes. Both group shares match, but neither prediction is correct.')
+    slate,sea,coral='#182F40','#1F6660','#AD3E31'
+    def head(x,w,words,tint):
+        p.box(x,9,w,65,6,tint,INK,2.4)
+        center(p,x+w/2,53,words,38,False,w-20,slate)
+    head(9,986,'How do personas shape transportation predictions?',MIST)
+    head(1031,560,'Two hypothetical travelers',CREAM)
+    for y in range(13,553,22):p.line(1013,y,1013,y+11,slate,2.2)
+    # A person and a setting enter the same model.
+    center(p,160,130,'Traveler profile',32,color=sea)
+    portrait(p,160,205,False)
+    center(p,160,299,'Usually cycles',32)
+    center(p,160,373,'Current setting',32,color=sea)
+    bike(p,104,453,1.21)
+    # A temporary closure sign next to the bicycle.
+    p.line(188,479,253,479,INK,3)
+    p.line(220,465,220,479,INK,4)
+    p.dot(220,437,31,coral,INK,2.7)
+    p.box(197,431,46,12,1,PAPER)
+    center(p,160,542,'Cycle path closed',32)
+    arrow(p,264,210,363,271,slate,4.2,17)
+    arrow(p,264,448,363,362,slate,4.2,17)
+    smile(p,485,316,1.36)
+    center(p,485,438,'Large language',32,color=slate)
+    center(p,485,474,'model',32,color=slate)
+    # The two kinds of transport response require distinct validation.
+    arrow(p,606,271,697,210,slate,4.2,17)
+    arrow(p,606,362,687,448,slate,4.2,17)
+    center(p,835,130,'Travel choices',32,color=sea)
+    travels(p,835,205,1.01)
+    center(p,835,299,'Who changes mode?',32)
+    center(p,835,373,'Road interactions',32,color=sea)
+    crossing(p,833,446)
+    center(p,835,542,'Who crosses when?',32)
+    # A paired comparison retains both individual outcomes.
+    for x,s in [(1110,'Traveler'),(1291,'Observed'),(1507,'Predicted')]:
+        center(p,x,130,s,32,color=sea)
     for i,(name,actual,pred) in enumerate([('Maya',bus,bike),('Leo',bike,bus)]):
-        y=2158+158*i
-        portrait(p,88,y,i)
-        p.label(169,y+17,name,54)
-        actual(p,508,y,1.58)
-        pred(p,870,y,1.58)
-        p.line(667,y-18,703,y+18,ROSE,7)
-        p.line(667,y+18,703,y-18,ROSE,7)
-    center(p,508,2051,'Observed',50)
-    center(p,870,2051,'Predicted',50)
-    p.box(21,2430,1020,204,21,PAPER,INK,3.5)
-    center(p,531,2511,'Both mode shares match.',57,True)
-    center(p,531,2592,'Neither person is predicted correctly.',54,True,994)
+        y=207+i*194
+        portrait(p,1110,y,i)
+        center(p,1110,y+94,name,32)
+        for x,m in [(1291,actual),(1507,pred)]:
+            m(p,x,y,1.31)
+            center(p,x,y+94,'Bus' if m==bus else 'Bicycle',32)
+        p.line(1387,y-14,1415,y+14,coral,6)
+        p.line(1387,y+14,1415,y-14,coral,6)
+    p.line(1052,333,1573,333,'#B9C9C9',2.4)
+    p.box(9,564,1582,67,6,'#E7F2EB',INK,2.4)
+    center(p,800,609,'Both mode shares are correct (50% each), yet both individual predictions are wrong.',38,False,1552,slate)
     p.finish()
 
 
