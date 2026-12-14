@@ -1,0 +1,16 @@
+IEEE Access official LaTeX template dependencies
+
+Source landing page: https://ieeeaccess.ieee.org/authors/submission-guidelines/
+Source archive: https://ieeeaccess.ieee.org/wp-content/uploads/2026/05/ACCESS_latex_template_20260513-1-1.zip
+Template date: 13 May 2026
+Retrieved for manuscript preparation: 12 December 2026
+
+The files listed under official_template.assets in migration.json were copied
+unchanged from that official archive. They are third-party template materials.
+No project license is intended to override their original notices or rights.
+In particular, the template's font assets are not represented as newly authored
+project assets or assigned a new open-source license here.
+
+The official template class remains unmodified. Draft-only adjustments are
+separate in draft-format.tex. The example paper, example author photographs
+and example paper PDF are excluded from this public manuscript source.

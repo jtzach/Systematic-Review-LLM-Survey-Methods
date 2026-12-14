@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-10",
+  "unit": "normalized-title groups",
+  "screened": 14815,
+  "excluded": 13873,
+  "advanced": 274,
+  "uncertain": 668,
+  "retained": 942,
+  "eligibilityUnresolvedAfterLinkage": 683,
+  "status": "Completed title and available-abstract AI assessment; full-text retrieval and assessment still ongoing; no human adjudication",
+  "countsAreNotCatalogueEntries": true,
+  "warning": "These counts describe the larger search and assessment workflow. They are normalized-title groups, not the 181 report-family entries displayed in this catalogue and not final included studies. Advanced and uncertain are initial screening decisions; unresolved is a later linkage status. Unresolved does not imply exclusion or that full-text retrieval was attempted.",
+  "humanReview": "AI-assisted decisions; human adjudication remains pending.",
+  "provenance": {
+    "recordCountsVerified": true,
+    "retainedGroupIdentitiesVerified": true,
+    "sources": [
+      {
+        "name": "screening_progress.json",
+        "sha256": "e391c70fea426d6177e0943b15a8d082dfe62cdfa6661d3a5f945f9fc9108897"
+      },
+      {
+        "name": "consolidated_current_decisions.json",
+        "sha256": "e941cfce0fbcc0aa2a16ae5e4621382289d3a6a0dbe7a2c1ae0c53212bbf3396"
+      },
+      {
+        "name": "assessment_progress.json",
+        "sha256": "17ec54c6f1636146608d51da100c81e6ee1c687aa0ab90f3af18318b33d01ad5"
+      }
+    ]
+  }
+}

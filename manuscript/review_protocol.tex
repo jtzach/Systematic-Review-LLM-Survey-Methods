@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,longtable,hyperref}
+\usepackage[margin=25mm]{geometry}
+\title{Review protocol and execution amendments\\Version 0.3: public-source review}
+\author{Ioannis Tzachristas and Constantinos Antoniou\\Technical University of Munich}
+\date{10 November 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Working protocol with dated amendments, not a prospectively registered protocol. The manuscript is prepared for author review. AI-assisted decisions require author verification. The corresponding author is Ioannis Tzachristas, \texttt{ioannis.tzachristas@tum.de}.
+
+\section{Question and scope}
+How do persona, profile and individual-history representations condition generative large language models of human transportation behavior, and what evidence establishes their incremental behavioral value? The comparison covers travel/activity decisions and road-user behavior. It distinguishes individual prediction, synthetic population behavior, subjective responses, sequential interaction and transport-related policy responses.
+
+Primary questions concern the provenance of person information, the point at which it enters the model, the response generated, and the validation contrast. Secondary questions concern temporal consistency, transfer, subgroup performance, reproducibility and the dependence of conclusions on publication status and evidence grounding. The manuscript target of approximately 8,500 words is an author preference, not a verified journal limit.
+
+\section{Eligibility}
+Include complete English-language primary reports implementing a generative LLM component that directly produces, or substantively contributes to, a human transportation response. Person conditioning must supply attributes, preferences, goals, traits, person-linked observations or individual behavioral history beyond a generic task instruction. Eligible outcomes include choices, intentions, subjective experiences, activity sequences, movement and road-user actions. Preprints, complete conference/work-in-progress reports and theses are identified explicitly; peer review is not inferred from repository hosting. The absence of human validation is an appraisal issue, not an eligibility exclusion.
+
+Exclude secondary reviews from the primary synthesis, encoder-only models without an eligible generative component, generic scene description, simulator-command translation, autonomous control without a separable human-response model, and personalized assistance that recommends what a user should do without modeling what a person would do. Bibliographies of relevant reviews remain discovery sources. A missing abstract does not justify exclusion of a potentially relevant title. A failed retrieval is not an eligibility exclusion.
+
+\subsection*{Operational clarifications retained in this version}
+\begin{itemize}
+\item Real individual mobility histories belong to the empirical history-conditioned core. A synthetic agent's own prior generated responses constitute a separate minimal-history stratum. These sources of history must not be combined.
+\item Hybrid systems qualify when a generative LLM produces person-specific behavioral representations, intentions, attitudes or synthetic responses that enter a downstream predictor. Generic descriptions of vehicle sensor codes do not qualify merely because a separate non-LLM predictor is personalized.
+\item A pretrained decoder used only for hidden representations passed to a conventional prediction head is not an eligible generative-response component. A short observed trajectory used only to describe the current kinematic state is not automatically a persona; person-linked behavioral tendencies or histories can qualify without an arbitrary duration threshold. Ambiguous mechanisms remain pending.
+\item Next-POI methods qualify when they predict held-out individual movements from person-linked histories. A recommendation label alone does not determine eligibility.
+\item Urban/outdoor evacuation decisions and movement qualify; office-only indoor evacuation is contextual. Hotel amenity willingness to pay and context-free monetary lotteries are outside the transport-response scope, even when their samples or framing mention travel.
+\item Transport-service dialogue studies that preserve booking goals and assess only communication style are retained in an explicit contextual boundary stratum. They are not pooled with evidence on transport choices or movement. Preference-inference and simulated subjective-experience studies remain identified as boundary subcategories within eligible responses.
+\item Transport-service usability, preference-elicitation responses and transport-specific normative attitudes are labeled boundary evidence. Their assistant-performance or attitude metrics do not validate observed travel choices. Fictional daily-activity simulations are identified separately from empirically grounded mobility models.
+\item Infrastructure expert judgments and population-attribute generation without a behavioral response are adjacent methods, not core human transportation-behavior evidence.
+\end{itemize}
+These clarify application of the existing mechanism-and-outcome criteria; they were not preregistered. Borderline decisions and their consequences remain available for human review.
+
+\section{Information sources and reproducibility}
+Public sources replace the initially envisaged authenticated bibliographic databases, following the author's instruction. Primary sources are OpenAlex, arXiv and TRID, supplemented by bounded web expressions, publisher-domain searches and backward/forward citation discovery. Scopus, Web of Science and authenticated IEEE/ACM exports were not used. Search families combine language-model terms, transport terms and person-conditioning terms; a behavior-specific family and named-model family improve coverage. Broader searches omitting conditioning terms serve as diagnostics.
+
+The exact executed strings, fields, dates, pagination, returned identifiers and response hashes are retained in \texttt{search\_strategy.json} and the execution archive. Do not reconstruct a query from prose or substitute a planned query for an executed one. Source dates are reported separately, rather than implying that every source was refreshed to the same day.
+
+On 10 November, OpenAlex's three formal exports completed with 8,273, 811 and 2,209 records before query overlap, comprising 10,176 unique OpenAlex identifiers. The accepted legacy 200-record batch size was used for S1; this pagination amendment changed neither query vocabulary nor eligibility. Stable totals and unique identifiers were checked. The earlier partial exports remain in the provenance archive.
+
+TRID's completed 30 October exports contain 1,162 unique records, including 783 broader diagnostic additions. The two completed focused arXiv families from 30 October contain 299 and 330 identifiers, with a union of 624. Broad arXiv retrieval remains partial: server errors and a later HTTP 429 response prevented completion. Requests were stopped after the rate limit. Partial results are retained and labeled; they are not treated as a complete export or as zero results. The 10 November broad attempt yielded 1,194 identifiers. No assumption of full arXiv coverage follows from OpenAlex completion.
+
+The original supplementary web plan comprised 24 expressions, plus 12 domain-restricted expressions for each of IEEE and ACM. The interface exposes bounded results and cannot establish exhaustive web coverage. Citation retrieval is seed- and version-specific. The current seed set contains 27 seeds resolved to 29 OpenAlex versions, yielding 841 forward occurrences (772 unique IDs) and 1,301 backward metadata occurrences (1,257 unique IDs) in the fresh export. These figures precede reconciliation with database records. Newly eligible reports may generate further seeds; no saturation claim is made.
+
+\section{Screening, linkage and retrieval}
+Maintain an immutable source record and a separate decision record. Exact identifiers, DOI links and arXiv links support report matching; normalized title groups assist workload allocation and require report-family review. They are not automatically unique studies. Different versions may have different models, samples and results. Extract from the version actually inspected and retain the final publication's identity separately until its contents have been compared.
+
+All titles are read semantically. Abstracts are inspected where relevance remains plausible or unclear. Automated expressions can route records into queues, but absence of a keyword is not an exclusion decision. Record the reading basis, decision, reason and reviewer type. Human decisions remain null until performed. Multiple AI agents do not constitute independent human duplicate screening.
+
+For advanced or uncertain records, seek primary publisher text, arXiv, proceedings repositories or lawful institutional/author copies. Record each attempted URL, outcome, version and checksum when downloaded. Distinguish not yet attempted, retrieved but not assessed, assessed eligible, assessed excluded, and not retrieved after attempts. Link related reports without counting a thesis and its conference version as separate independent studies. Do not infer the contents of an inaccessible final article from its abstract or earlier preprint.
+
+\section{Extraction and appraisal}
+Extract person provenance; model/version and generation settings; conditioning mechanism; target response; human population and context; sample unit; training/evaluation separation; comparator; ablation; outcome definition; uncertainty; code, prompts and data availability; and limitations. Each substantive claim requires a section/table/page locator. Numerical values retain their denominator, experimental unit and assessed version. Inconsistent model names, sample sizes or metric definitions are recorded without silently choosing a favorable interpretation.
+
+Appraisal distinguishes internal persona consistency, human plausibility ratings, population resemblance, individual prediction, sequential dynamics and intervention/transfer validity. Calibration against a target distribution is not independent validation against that same target. Synthetic repetitions are not independent human participants. Generic retrieved knowledge is not a personal history. A component comparison must identify all changes in information, prompt, compute and non-LLM modules.
+
+Use structured narrative synthesis, not a pooled effect size across incompatible tasks. Report negative and null contrasts alongside positive results. Sensitivity interpretation separates empirical from designed personas, own-agent memory from observed histories, and inspected published reports from preprints/theses. No unvalidated summed quality score is assigned.
+
+\section{Reporting and closure}
+Generate screening and retrieval counts from the final linked ledger. Keep source records, title groups, reports, study families and experiments distinct. A working progress diagram must not masquerade as a completed PRISMA selection flow. Report remaining access limitations, protocol amendments and source dates. Human verification of eligibility, evidence and interpretation, agreed funding/interest/contribution declarations, author approval and journal-specific submission checks remain necessary before submission. Coauthorship of LLM-PDM by both review authors is disclosed; that report receives the same criteria and requires independent human scrutiny.
+
+\end{document}

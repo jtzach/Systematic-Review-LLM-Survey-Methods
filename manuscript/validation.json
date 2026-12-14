@@ -1,0 +1,53 @@
+{
+  "target": "Communications in Transportation Research",
+  "article_type": "Review",
+  "scientific_status": "Author review. Search and assessment snapshot 2026-11-10. Human verification pending.",
+  "journal_submitted": false,
+  "eligibility_unresolved_title_groups": 683,
+  "compiler": "Tectonic with XeTeX for the reading copy",
+  "native_overleaf_compile_observed": false,
+  "word_template_sha256": "620ecae3b13c467e86fec2fc808f38695e8cd163e7d673f79d57ade660136894",
+  "abstract_words_whitespace": 205,
+  "policy": "Seek editorial clarification of AI-assisted screening, synthesis and conceptual artwork. Human scientific verification and declarations are pending.",
+  "checked_date": "2026-12-14",
+  "reading_copy_pages": 10,
+  "word_draft_pages": 10,
+  "local_word_draft_sha256": "e1593f2d13874b5182f79c343db7144230877f627cea453bc61b9f1c52298536",
+  "cited_references": 25,
+  "figures": 2,
+  "tables": 1,
+  "graphical_abstract": true,
+  "reading_copy_pages_by_label": {
+    "research_map": 3,
+    "worked_example": 6,
+    "graphical_abstract": 10,
+    "takeaways": [
+      1,
+      5,
+      7
+    ]
+  },
+  "sources": [
+    {
+      "file": "main.tex",
+      "sha256": "106b6799e79d8be5fea1c8d5becc05d601a68a2e3119e4f11092ea4fd546fac2"
+    },
+    {
+      "file": "research-map.pdf",
+      "sha256": "caa17934ba7581a293e36813b2b567642a66105d1de9c3bbb58ef2faa313120d"
+    },
+    {
+      "file": "validation-example.pdf",
+      "sha256": "fe61c83389ca6352a5ab1a39d6810db4da44afeff518cd7d3a2412e8f1f2ab49"
+    },
+    {
+      "file": "graphical-abstract.pdf",
+      "sha256": "0e22fd78bc9a30640dbc4c4a14035738cfa0fe8c8eb0822aa7e342f4b09ee3be"
+    },
+    {
+      "file": "main.pdf",
+      "sha256": "923506a2afa1f1ceb465ae295123f6aee60493fc4aadc63dbb55ebada5072bfd"
+    }
+  ],
+  "scopus_searched": false
+}

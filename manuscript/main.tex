@@ -1,0 +1,333 @@
+% Editable author draft. The three vector PDFs belong beside this file.
+% Compile main.tex with pdfLaTeX or XeLaTeX (two passes). No BibTeX step.
+% Reading edition. Author declarations, verification and deposit remain pending.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}\usepackage{mathptmx}\usepackage{graphicx,xcolor,array,booktabs,xurl,hyperref}
+\definecolor{ink}{HTML}{12344D}
+\definecolor{sea}{HTML}{125964}
+\definecolor{gold}{HTML}{81500A}
+\definecolor{pine}{HTML}{18513B}
+\definecolor{link}{HTML}{164E92}
+\definecolor{body}{HTML}{22272B}
+\definecolor{check}{HTML}{81480F}
+\hypersetup{colorlinks=true,linkcolor=link,urlcolor=link,
+ pdftitle={When do personas help large language models predict transportation behavior?},
+ pdfauthor={Ioannis Tzachristas and Constantinos Antoniou},
+ pdfsubject={Working draft, 14 December 2026}}
+\urlstyle{same}
+\raggedbottom
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\setlength{\intextsep}{10pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{1pt}
+\renewcommand{\figurename}{Fig.}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-11pt}{4pt}{\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-8pt}{3pt}{\normalsize\bfseries\color{sea}}}
+\renewcommand\@makecaption[2]{\vskip\abovecaptionskip
+ \small\noindent\textbf{#1.}\enspace#2\par\vskip\belowcaptionskip}
+\def\@oddhead{\small\color{sea}LLM personas in transportation\hfil Working draft\enspace/\enspace14 December 2026}
+\def\@oddfoot{\small\color{ink}I. Tzachristas and C. Antoniou\hfil\thepage}
+\makeatother
+\newcommand{\pending}[1]{\textcolor{check}{\textit{#1}}}
+\newcommand{\takeaway}[3]{\par\medskip\noindent
+ \begingroup\setlength{\fboxsep}{9pt}%
+ \colorbox{#1!9}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+ \color{#1}\raggedright\textbf{Takeaway #2}\quad #3}}\endgroup\par\medskip}
+% The citation labels in the text link to these alphabetized inline entries.
+\newcommand{\sourceentry}[2]{\par\noindent\hangindent=1.2em\hangafter=1%
+ \hypertarget{#1}{}#2\par}
+\begin{document}
+\color{body}
+\noindent{\color{sea}\rule{\linewidth}{1pt}}\par
+\noindent{\small\bfseries\color{sea}SYSTEMATIC REVIEW}\par
+{\raggedright\fontsize{19}{22}\selectfont\bfseries\color{ink}\noindent When do personas help large language models predict transportation behavior? A systematic review of travel choices and road-user interactions\par}
+\medskip
+\noindent{\large Ioannis Tzachristas\textsuperscript{*} and Constantinos Antoniou}\par
+{\small\noindent Chair of Transportation Systems Engineering, School of Engineering and Design,\\
+Technical University of Munich, Arcisstra\ss e 21, 80333 Munich, Germany\par
+\noindent\textsuperscript{*}Corresponding author. Working draft awaiting author review.\par
+\noindent Author contributions. \pending{Pending author verification. This manuscript has not undergone peer review.}\par}
+\medskip
+{\small\noindent\textbf{\color{ink}Abstract.}\enspace A model can reproduce the share of commuters who take the bus while assigning the wrong mode to every traveler. What evidence would justify using that model to predict an individual's response to a fare change? We examine how researchers use personas to condition large language models and how they test the resulting predictions in travel and activity decisions and road-user interactions. Searches of public sources and citation links yielded 14,815 groups of records with distinct normalized titles. At the assessment cutoff, 683 groups still required eligibility decisions. This working synthesis reports provisional findings from inspected studies pending full-text assessment and human verification. Studies use written profiles, observed histories, retrieved examples, learned representations and interacting agents. Results vary with the task and comparator. Added information, calibration or a downstream simulator can account for apparent gains. We propose two comparisons to isolate these effects. The first measures the value of person information under a fixed travel scenario. The second keeps the information constant and varies its representation. For travel choices, tests should distinguish population shares, individual predictions and responses to interventions. For road users, tests should additionally examine action timing, physical feasibility and responses to other people. The intended transportation decision determines which evidence is needed.\par
+\noindent\textbf{\color{ink}Keywords.}\enspace large language models; personas; travel behavior; road-user interaction; behavioral validation; systematic review\par
+\noindent\textit{\color{sea}Working review for author assessment. Screening, evidence verification and declarations remain open.}\par}
+
+
+\section{Introduction}
+
+An estimate of transit ridership after a fare reduction may be obtained by aggregating the predicted mode choices of individual travelers. To assess the effect on traffic, however, it is necessary to distinguish former car users from passengers who would otherwise have walked or cycled. Similarly, in the evaluation of a pedestrian crossing, the distribution of accepted gaps may be of greater interest than the total number of crossings.
+
+In both applications the analyst specifies the alternatives available to the decision maker and a model of the response to these alternatives. A generative large language model (LLM) allows a description of the individual to enter this specification directly. We use the term persona for information representing a person or group, such as a mobility history, constraints on departure time or a set of observed driving maneuvers.
+
+Reviews of LLMs in transportation have classified applications by task and system component (\hyperlink{Ref11}{Maksoud et al., 2025}; \hyperlink{Ref12}{Nie et al., 2025}). Related work examines the construction and use of personas (\hyperlink{Ref2}{Amin et al., 2026}; \hyperlink{Ref20}{Tseng et al., 2024}). The objective of this review is to assess under which conditions person-specific information improves the prediction of human behavior. We consider two complementary applications. Travel demand models relate choices to the attributes of the traveler and the alternatives. In an interaction model, the action of one road user also modifies the alternatives available to others.
+
+\takeaway{sea}{1}{The same bus share can result from quite different changes in car use. Identify the behavioral quantity to be estimated before choosing a validation measure.}
+
+\clearpage
+
+\section{Review methods}
+
+\subsection{Eligibility and search}
+
+We adopted the reporting distinctions in PRISMA 2020 and PRISMA-S (\hyperlink{Ref13}{Page et al., 2021}; \hyperlink{Ref15}{Rethlefsen et al., 2021}). We amended the protocol during retrieval to distinguish observed histories from simulated memory and to classify service-related responses. The protocol was not prospectively registered.
+
+Eligible primary reports describe a generative LLM that produces a human transportation response or a person-specific representation used in predicting that response. Attributes, preferences, goals or behavioral observations must supply information beyond a generic instruction to act as a traveler. We consider complete English-language reports, including preprints and theses, and record the publication status of the version assessed. The availability of human observations informs appraisal.
+
+We exclude advice, scene descriptions and automated control without a distinct human response. An agent's memory of its own actions provides minimal conditioning and is treated separately from observed history. Service and usability judgments are boundary cases.
+
+We searched OpenAlex, TRID, arXiv, the public web and citation links through 10 November 2026. Searches combined language-model, transport and person-related terms, supplemented by broader and model-specific queries. Sections S1--S5 of the electronic supplementary material (ESM) record dates, expressions, coverage and citation seeds. No authenticated Scopus or Web of Science exports were used.
+
+The three focused OpenAlex searches yielded 10,176 distinct identifiers. Searches of TRID and the two focused arXiv query families yielded 1,162 and 624 identifiers, respectively. These counts overlap. We matched records using source identifiers, digital object identifiers, arXiv identifiers and normalized titles, retaining version information for assessment.
+
+\subsection{Selection and appraisal}
+
+Preliminary screening of titles and available abstracts excluded 13,873 of 14,815 groups, advanced 274 and left 668 uncertain. Of the 942 retained groups, 683 still awaited eligibility decisions after linkage (Table S1 in the ESM). The catalogue contains 181 report families, including 64 provisional recommendations for inclusion. Several titles can refer to one family. The final study count remains open.
+
+Of the 64 provisional recommendations, 52 concern the core scope, eight concern boundary cases and four use minimal history. In the 52 core entries, the working classification assigns 41 to travel and activity decisions, eight to road users and three to evacuation. These counts describe the current catalogue. We use selected comparisons to examine the assumptions underlying each method.
+
+OpenAI Codex assisted with searches and performed preliminary screening, extraction and appraisal. No catalogue assessment has yet been verified by a human reviewer. Both authors coauthored the LLM-PDM study (\hyperlink{Ref21}{Tzachristas et al., 2026}). It requires independent assessment.
+
+For each assessment we recorded the source and use of personal information, the model, prediction target, experimental unit, comparator, data split and outcome. We examined whether the evaluation used information supplied during calibration, whether participants contributed to both estimation and validation, and whether individual components could be evaluated separately. We retained the version inspected and flagged inconsistent reporting. Differences in outcomes and units precluded a pooled effect. We therefore organized the synthesis by transport application and validation design.
+
+\clearpage
+
+\section{From a person to a prediction}
+
+The research map in Fig.~\ref{fig1} connects the source of a persona to the decision being modeled. Source and format can vary independently. A detailed narrative may describe an invented driver, while a short list of trip times may come directly from one traveler's diary.
+
+A prompt supplies information directly. Retrieval selects earlier episodes for a new situation. Learned representations encode preferences in features or model parameters. Interacting agents exchange proposals, and a simulator may modify their actions. A comparable output, such as the mode chosen for the next trip, can thus be obtained from quite different combinations of data and models.
+
+\begin{figure}[!ht]
+ \centering
+ \includegraphics[width=.99\linewidth]{research-map.pdf}
+ \caption{Research map. Three design choices on the left connect a traveler profile and model to the transport decisions and validation questions on the right.}\label{fig1}
+\end{figure}
+
+The companion Persona Atlas links reports to sources, methods and persona types. For example, a search by model name alone would group the two PersonaDrive systems. Examining where the persona enters each system distinguishes demonstrations retrieved at prediction time from synthetic data generated during model development. The graph provides a means of locating such comparisons. Its inferred links require verification against the reports.
+
+\clearpage
+
+\section{Travel and activity choices}
+
+\subsection{What does calibration recover?}
+
+For a synthetic travel survey the analyst may wish to reproduce a distribution observed in the base year, whereas for policy analysis the quantity of interest is often a change in that distribution. A set of mode shares used to calibrate a model can provide a useful diagnostic of convergence. Its value for assessing the second application is limited.
+
+LLM-PDM generates survey responses using demographic profiles and guidance about target statistics (\hyperlink{Ref21}{Tzachristas et al., 2026}). The report describes precautions against supplying exact survey marginals, while its algorithm and appendix specify calibration against the dataset and German mode targets. Agreement with the latter measures reconstruction. The mode-share figure and tabulated errors require reconciliation before an overall error estimate can be reported. Forecasting the response to a fare change would require separate observations.
+
+MobAgent compares generated diaries with distributions of distances, intervals and locations (\hyperlink{Ref8}{X. Li et al., 2024}). Matching each distribution can conceal impossible sequences. A diary may assign plausible distances and durations to two trips while placing their traveler in different places at the same time. Joint schedules expose this error.
+
+\subsection{What does personal information add?}
+
+The Swissmetro study inferred preferences from repeated stated choices and learned how to select a persona for a new choice situation. Across 400 held-out records, it reported weighted F1 scores of 0.683 with learned persona selection, 0.606 with multinomial logit and 0.543 with zero-shot GPT-4o (\hyperlink{Ref10}{Liu et al., 2025b}). It is unclear whether respondents appear in both the general training and test samples. The evidence supports a comparison on new records, while transfer to new travelers and observed trips remains open.
+
+A dual-agent model of route choice was calibrated on the first half of a laboratory game and evaluated on the second half (\hyperlink{Ref9}{Liu et al., 2025a}). The reported proportion of correct choices was 0.655 for the calibrated model and 0.549 for the base LLM. The 1,200 decisions came from 15 participants. A forecast conditional on actual earlier choices differs from a simulation in which the model's own errors affect the travel times supplied in the next period.
+
+In LLMTraveler, agents assigned different profiles sometimes made similar route choices, particularly in one GPT-4o configuration (\hyperlink{Ref22}{L. Wang et al., 2024}). The resulting network flows can nevertheless be plausible. An informative comparison would retain the distribution of switching rates and the persistence of route choices across travelers, in addition to the evolution of link flows.
+
+In PEMAND, richer single-agent profiles improved household trip-count prediction for Llama but increased error for Gemma and GPT-5.4-mini against their respective demographic baselines (\hyperlink{Ref19}{Sun et al., 2026}). The full system also adds negotiation and training. Household totals alone cannot show whether the agents reproduced how families resolved competing demands for a vehicle.
+
+LLM-Mob uses prior stays and the time of a target visit to predict location (\hyperlink{Ref23}{X. Wang et al., 2024}). A Shenzhen study asked how much attributes add once six days of history are available. Across 1,000 people, top-one accuracy changed from 0.185 to 0.190. The reported interval for the difference included zero (\hyperlink{Ref24}{X. Wang et al., 2026}). A separate comparison among 800 people found a larger contrast between correctly matched and permuted attributes. The study covers a single city and week. The report also identifies the primary model inconsistently, complicating replication.
+
+\subsection{How much does each component contribute?}
+
+In the SAPA ridesourcing model, an LLM generates attitudes and propensities for a LightGBM classifier. The reported area under the precision--recall curve increased from 0.1346 for the same classifier without these features to 0.1464 with attitudes, 0.206 with propensities and 0.2479 with both (\hyperlink{Ref16}{Sameen et al., 2025}). Participants were separated in the evaluation. However, the construction of tract embeddings used adoption information before splitting. Whether estimation used training observations alone requires clarification.
+
+\clearpage
+
+CALM provides a complementary comparison. In the configuration with only the calibrated choice network, the reported divergence in mode shares was 0.00111, compared with 0.03838 for the system incorporating activity scheduling and memory (\hyperlink{Ref3}{Cheng, 2026}). Assigning the overall calibration improvement to the persona would overlook the contribution of the choice network.
+
+\takeaway{gold}{2}{First vary the information, holding the model and alternatives fixed. Then compare two representations of the same facts. These tests answer different questions.}
+
+\section{Road-user interactions}
+
+\subsection{What does a driving style represent?}
+
+In HDSim, an LLM generates scripts that change the traffic scene perceived by a driving controller (\hyperlink{Ref7}{W. Li et al., 2026}). A classifier distinguished simulated aggression and caution more readily than fatigue and distraction. This tests whether movements resemble labeled categories. Whether the drivers whose trajectories supplied the labels were actually fatigued remains unknown.
+
+Two studies use the name PersonaDrive. In one, eight licensed drivers enacted conservative, neutral and aggressive styles across 21 simulator scenarios (\hyperlink{Ref17}{Srewa et al., 2026}). Retrieving demonstrations from a different style changes the requested behavior while keeping model weights fixed. This tests control over simulated behavior. Independent observations are needed to identify a driver's habitual style.
+
+The other PersonaDrive uses a generative model offline to simulate nine driver profiles defined by urgency and comfort (\hyperlink{Ref6}{Lee et al., 2026}). Rules turn its maneuver and speed parameters into training trajectories. Some speed differences follow directly from the construction rules. Recovering them tests whether the predictor learned the design. Testing the psychological interpretation would require separately observed human trajectories.
+
+Driving Style Alignment selected examples from three risky and two cautious drivers among 24 participants. Examples and feedback from a coach produced particularly clear cautious behavior in the reported comparisons (\hyperlink{Ref25}{Yang et al., 2024}). Selection of extremes facilitates discrimination but provides limited information on intermediate behavior. SurrealDriver draws on the same Driving-Thinking resource (\hyperlink{Ref5}{Jin et al., 2024}). The two systems provide distinct comparisons based in part on shared human observations.
+
+\subsection{Where and when does someone cross?}
+
+PedX-LLM predicts whether a pedestrian crosses at an intersection or midblock (\hyperlink{Ref14}{Pu et al., 2026}). Reported balanced accuracy was 82.0\% across random splits of 687 crossings. At five held-out sites, balanced accuracy was 66.9\% without site examples and 72.2\% with five validation examples. These designs test different forms of transfer. The reported split accounts for 32 of 35 sites, and the independence of the regional priors requires clarification. Crossing location alone leaves the time of entry unobserved.
+
+Cross or Nah? compares model confidence scores with average human judgments of vehicle images. Adding a history and changing the instructions reduced Gemma3:27B's reported correlation from 0.85 to 0.23. GPT-4o remained at 0.80 (\hyperlink{Ref1}{Alam and Bazilinskyy, 2025}). The joint change prevents attribution to memory alone. The outcome is a judgment about crossing, distinct from observed action.
+
+Another study built personas from the questionnaires of 20 field participants (\hyperlink{Ref4}{Gui et al., 2026}). Mean crossing initiation times were similar for the synthetic and human groups, but the simulated responses varied less and expressed greater confidence. A test of the mean can therefore miss differences in the frequency of early or late crossings, precisely the outcomes that may govern the design decision.
+
+\clearpage
+
+\section{Choosing a validation test}
+
+For a given trip, compare the probability assigned to the observed mode using the travel alternatives alone, then using the same alternatives and the individual's trip history. The difference measures the contribution of additional information under that specification. Comparing the same history presented as a diary and as a narrative addresses representation, provided that the conversion introduces no new inferences about preferences.
+
+A further test is to reassign profiles among individuals facing comparable conditions. The procedure preserves the distribution of profiles while removing their correspondence with the people observed. It must preserve feasibility. Reassigning car access can change the choice set. Similarly, swapping driving demonstrations between scenes with different approach speeds can confound a difference in style with the traffic situation.
+
+Fig.~\ref{fig2} illustrates the distinction between individual and aggregate validation. Errors in opposite directions cancel in the modal split. Survey research on matched personas raises the same concern (\hyperlink{Ref18}{Stojanov, 2026}). For individual predictions, the observation must remain linked to the person throughout the evaluation.
+
+\begin{figure}[!ht]
+ \centering
+ \includegraphics[width=.99\linewidth]{validation-example.pdf}
+ \caption{Maya takes the bus and Leo cycles. The crosses mark the two incorrect predictions. Both aggregate shares remain correct in this hypothetical example.}\label{fig2}
+\end{figure}
+
+\subsection{Applications to changes in transport supply}
+
+For a fare cut, a planner could reserve post-change trips and compare predicted and observed switching among previous car users. Independent cross-sectional surveys can establish changes in shares, but identifying the travelers who switched requires linked observations. Comparable services with unchanged fares help separate the fare response from changes in supply.
+
+The corresponding quantities for a crossing redesign include waiting times, accepted gaps and driver yielding before and after the change at treated and comparable unchanged sites. In simulation, recording the intended action and the movement that the controller permits makes it possible to distinguish a behavioral response from a constraint imposed by the simulator.
+
+\clearpage
+
+\subsection{Transfer and reproducibility}
+
+Holding out the final weeks of a travel diary tests prediction for a known traveler. Holding out all observations of a traveler tests transfer to a new person. In road-user applications, drivers and sites can be held out separately. A study should specify which information is available at prediction time, including any observations used to adapt the model to the new site.
+
+Table~\ref{tab1} associates each claim with a test in the two applications. The principal difference is that evaluation of an interaction requires observations of the other participant as well. A pedestrian entering a gap can induce the approaching driver to brake. A model that reproduces the time of entry may still seriously underestimate the deceleration required of the driver.
+
+\begin{table}[!ht]
+\small
+\caption{Proposed validation tests for travel decisions and road-user interactions.}\label{tab1}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}>{\raggedright\arraybackslash}p{.365\linewidth}>{\raggedright\arraybackslash}p{.365\linewidth}@{}}
+\toprule
+\textbf{Claim to test} & \textbf{Travel and activity decisions} & \textbf{Road-user interactions} \\[2pt]
+\midrule
+Personal information adds value & Add a profile to the same trip history and choice set. Score later choices by the traveler. & Add style demonstrations to the same traffic scenes. Score the observed maneuvers. \\[2pt]
+Representation matters & Give the same travel facts as fields and prose. Compare predictions on identical trips. & Encode the same driving episodes in alternative formats. Keep the controller fixed. \\[2pt]
+The model transfers & Test new respondents separately from later observations of known travelers. & Hold out sites separately from drivers. Report any examples supplied at the new site. \\[2pt]
+Population patterns are credible & Test mode shares by household type and car access against an independent survey. & Compare crossing times and accepted gaps by site and pedestrian group with field observations. \\[2pt]
+Behavior remains plausible over time & Compare predictions using observed history with simulated days. Check missed activities and conflicting vehicle use. & Compare single actions with closed-loop encounters. Check yielding, braking and the other road user's response. \\[2pt]
+The model predicts change & Withhold observations after a fare change. Estimate switching by prior mode and compare with observed changes. & Withhold observations after a crossing redesign. Test changes in waiting times and yielding against comparable sites. \\[2pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+Reproducing these comparisons requires the model version, profile construction rules, exact prompts, retrieved episodes, sampling settings, data splits and treatment of infeasible outputs. Variability in the generated responses and uncertainty arising from sampling the human population require separate consideration.
+
+Holding the sample of travelers fixed and repeating the generation measures the sensitivity of the forecast to model sampling. Resampling travelers, keeping all trips of a given person together, measures how much the result depends on the observed population. Household-level resampling is appropriate when several members share vehicles or schedules.
+
+\takeaway{pine}{3}{To test the response to a policy change, reserve observations from the period after implementation before estimating profiles or calibrating the baseline.}
+
+\clearpage
+
+\section{Limitations}
+
+The broad arXiv retrieval and OpenAlex diagnostic search were incomplete. Ranked web results offered limited publisher coverage, and citation follow-up continues. Full texts, version matches and some reported sample counts remain unresolved. These gaps could change the comparisons. The examples cannot establish how common any method or validation practice is.
+
+There has been no independent duplicate screening by human reviewers. Repeated automated checks cannot supply that independence. Study families may also share underlying observations. Before completing the synthesis, we need to reconcile eligibility and exclusion reasons, check dependence and compare the findings of assessed preprints with those of subsequent publications.
+
+\section{Conclusions}
+
+A persona's predictive value depends on the information already available to the model. In the Shenzhen application, additional attributes contributed little once travel history was supplied. In the driving applications, demonstrations produced distinguishable styles, but correspondence with an individual's habitual driving remained largely untested. These findings are conditional on the studies assessed to date.
+
+For travel choices the analyst needs to establish which individuals switch as the alternatives change. For road-user interactions the timing of an action and the response of the other participant are integral to the prediction. Both applications call for comparisons that separate personal information from its representation and reserve independent observations at the scale of the intended decision.
+
+\section*{Declarations}
+
+\subsection*{Author contributions}
+
+Ioannis Tzachristas and Constantinos Antoniou. \pending{Individual roles are pending author verification.}
+
+\subsection*{Replication and data sharing}
+
+The working replication archive (COMMTR\_Replication.zip) contains the protocol, dated queries, source identifiers, automated screening decisions, linkage records, report assessments and code. To reproduce the counts and rebuild the catalogue and provenance graph offline, extract the archive and run python verify.py with Python 3.10 or later. The replication explanatory file describes the 10 November 2026 snapshot. The archive excludes third-party full texts and raw abstracts. Eligibility assessment and human verification remain incomplete. \pending{Public deposit status is pending author verification.}
+
+\subsection*{Acknowledgements and funding}
+
+\pending{Pending author verification.}
+
+\subsection*{Ethics and consent}
+
+This review examines published and publicly accessible reports. It involved no new participant recruitment, interventions or animal experiments.
+
+\subsection*{Declaration of competing interest}
+
+Constantinos Antoniou is an Editorial Board Member of Communications in Transportation Research. We request independent editorial handling and peer review without his participation in editorial decisions. Both authors coauthored the LLM-PDM study assessed in this review. \pending{Any additional disclosures are pending author verification.}
+
+\clearpage
+
+\subsection*{Declaration of generative AI and AI-assisted technologies in the writing process}
+
+OpenAI Codex assisted with searching public sources, preliminary screening and eligibility assessment, data extraction and appraisal, coding, reference management, drafting and revision. It also helped write the code for the conceptual diagrams in Figs. 1 and 2 and the graphical abstract. Earlier generated illustrations were removed. The two-traveler example is hypothetical. \pending{The evidence, artwork and text remain subject to author verification.}
+
+\subsection*{Electronic supplementary material}
+
+The supplementary PDF documents the search strategy, retrieval limits, screening counts and citation searches in Sections S1--S5 and Table S1.
+
+\section*{References}
+
+\begingroup\fontsize{9.5}{11.7}\selectfont\raggedright\setlength{\parskip}{3pt}\interlinepenalty=10000
+
+\sourceentry{Ref1}{Alam, M.S., Bazilinskyy, P., 2025. Cross or Nah? LLMs Get in the Mindset of a Pedestrian in front of Automated Car with an eHMI. In: AutomotiveUI Adjunct 2025, 19--34. \url{https://doi.org/10.1145/3744335.3758477}}
+
+\sourceentry{Ref2}{Amin, D., Salminen, J., Ahmed, F., Tervola, S.M.H., Sethi, S., Jansen, B.J., 2026. Creating and Evaluating Personas Using Generative AI: A Scoping Review of 81 Articles. In: CHI '26: Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems, 1--23. \url{https://doi.org/10.1145/3772318.3790608}}
+
+\sourceentry{Ref3}{Cheng, Y., 2026. CALM: A Calibrated LLM--Choice--Network Framework for Activity-Based Traveler Simulation. arXiv preprint, v1. \url{https://doi.org/10.48550/arXiv.2609.22252}}
+
+\sourceentry{Ref4}{Gui, X., Xia, D., Colley, M., Li, Y., Chauhan, V., Anubhav, A., et al., 2026. Peeking Ahead of the Field Study: Exploring VLM Personas as Support Tools for Embodied Studies in HCI. arXiv preprint, v1. \url{https://doi.org/10.48550/arXiv.2602.16157}}
+
+\sourceentry{Ref5}{Jin, Y., Yang, R., Yi, Z., Shen, X., Peng, H., Liu, X., et al., 2024. SurrealDriver: Designing LLM-powered Generative Driver Agent Framework based on Human Drivers' Driving-thinking Data. arXiv preprint, v2. \url{https://doi.org/10.48550/arXiv.2309.13193}}
+
+\sourceentry{Ref6}{Lee, C., Yun, K., Bae, Y., Kim, S.T., Kim, J.U., 2026. PersonaDrive: Controllable Trajectory Prediction with Multi-Dimensional Driving Personas. arXiv preprint, v1. \url{https://doi.org/10.48550/arXiv.2608.15230}}
+
+\sourceentry{Ref7}{Li, W., Wu, H., Gao, H., Mao, B., Xu, F., Zhong, S., 2026. Diverse Human Driving Vehicle Simulation in Background Traffic for Autonomous Driving Tests. Proceedings of the AAAI Conference on Artificial Intelligence 40(43), 36307--36315. \url{https://doi.org/10.1609/aaai.v40i43.40950}}
+
+\sourceentry{Ref8}{Li, X., Huang, F., Lv, J., Xiao, Z., Li, G., Yue, Y., 2024. Be More Real: Travel Diary Generation Using LLM Agents and Individual Profiles. arXiv preprint, v2. \url{https://doi.org/10.48550/arXiv.2407.18932}}
+
+\sourceentry{Ref9}{Liu, T., Yang, J., Yin, Y., Li, M., Wang, L., Zhu, Z., 2025a. Aligning LLM agents with human learning and adjustment behavior: a dual agent approach. arXiv preprint, v1. \url{https://doi.org/10.48550/arXiv.2511.00993}}
+
+\sourceentry{Ref10}{Liu, T., Li, M., Yin, Y., 2025b. Aligning LLM with human travel choices: a persona-based embedding learning approach. arXiv preprint, v1. \url{https://doi.org/10.48550/arXiv.2505.19003}}
+
+\sourceentry{Ref11}{Maksoud, N., AlJassmi, H., Ali, L., Masoud, A.R., 2025. Applications of large language models and generative AI in transportation: A systematic review and bibliometric analysis. Transportation Research Interdisciplinary Perspectives 34, 101699. \url{https://doi.org/10.1016/j.trip.2025.101699}}
+
+\sourceentry{Ref12}{Nie, T., Sun, J., Ma, W., 2025. Exploring the roles of large language models in reshaping transportation systems: A survey, framework, and roadmap. Artificial Intelligence for Transportation 1, 100003. \url{https://doi.org/10.1016/j.ait.2025.100003}}
+
+\sourceentry{Ref13}{Page, M.J., McKenzie, J.E., Bossuyt, P.M., Boutron, I., Hoffmann, T.C., Mulrow, C.D., et al., 2021. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. BMJ 372, n71. \url{https://doi.org/10.1136/bmj.n71}}
+
+\sourceentry{Ref14}{Pu, Q., Xie, K., Yang, H., Zhai, G., 2026. A Vision-and-Knowledge Enhanced Large Language Model for Generalizable Pedestrian Crossing Behavior Inference. arXiv preprint, v1. \url{https://doi.org/10.48550/arXiv.2601.00694}}
+
+\sourceentry{Ref15}{Rethlefsen, M.L., Kirtley, S., Waffenschmidt, S., Ayala, A.P., Moher, D., Page, M.J., et al., 2021. PRISMA-S: an extension to the PRISMA Statement for Reporting Literature Searches in Systematic Reviews. Systematic Reviews 10, 39. \url{https://doi.org/10.1186/s13643-020-01542-z}}
+
+\sourceentry{Ref16}{Sameen, M., Zhang, X., Zhao, X., 2025. Synthesizing Attitudes, Predicting Actions (SAPA): Behavioral Theory-Guided LLMs for Ridesourcing Mode Choice Modeling. arXiv preprint, v1. \url{https://doi.org/10.48550/arXiv.2509.18181}}
+
+\sourceentry{Ref17}{Srewa, M., Iddamsetty, P., Al Faruque, M.A., Elmalaki, S., 2026. PersonaDrive: Human-Style Retrieval-Augmented VLA Agents for Closed-Loop Driving Simulation. arXiv preprint, v1. \url{https://doi.org/10.48550/arXiv.2606.12616}}
+
+\sourceentry{Ref18}{Stojanov, A., 2026. Do participant-matched LLM personas approximate human survey data? Personality and Individual Differences 261, 113915. \url{https://doi.org/10.1016/j.paid.2026.113915}}
+
+\sourceentry{Ref19}{Sun, Y., Sameen, M., Zhang, Y., Gu, R., Vibhute, M., Wu, C.-Y., et al., 2026. PEMAND: Persona-Enriched Multi-Agent Negotiation for Household Decision-Making. arXiv preprint, v2. \url{https://doi.org/10.48550/arXiv.2604.10475}}
+
+\sourceentry{Ref20}{Tseng, Y.-M., Huang, Y.-C., Hsiao, T.-Y., Chen, W.-L., Huang, C.-W., Meng, Y., et al., 2024. Two Tales of Persona in LLMs: A Survey of Role-Playing and Personalization. In: Findings of the Association for Computational Linguistics: EMNLP 2024, 16612--16631. \url{https://doi.org/10.18653/v1/2024.findings-emnlp.969}}
+
+\sourceentry{Ref21}{Tzachristas, I., Narayanan, S., Antoniou, C., 2026. LLM-PDM: An LLM Persona-Driven Method for replicating personal mobility preferences at scale. Communications in Transportation Research 6(1), 9640004. \url{https://doi.org/10.26599/COMMTR.2026.9640004}}
+
+\sourceentry{Ref22}{Wang, L., Duan, P., He, Z., Lyu, C., Chen, X., Zheng, N., et al., 2024. AI-Driven Day-to-Day Route Choice. arXiv preprint, v2. \url{https://doi.org/10.48550/arXiv.2412.03338}}
+
+\sourceentry{Ref23}{Wang, X., Fang, M., Zeng, Z., Cheng, T., 2024. Where Would I Go Next? Large Language Models as Human Mobility Predictors. arXiv preprint, v2. \url{https://doi.org/10.48550/arXiv.2308.15197}}
+
+\sourceentry{Ref24}{Wang, X., Carroll, P., Nice, K., Seneviratne, S., Zhang, L., 2026. What Personal Information Improves LLM-Based Next-Location Prediction? arXiv preprint, v2. \url{https://doi.org/10.48550/arXiv.2609.09609}}
+
+\sourceentry{Ref25}{Yang, R., Zhang, X., Fernandez-Laaksonen, A., Ding, X., Gong, J., 2024. Driving Style Alignment for LLM-powered Driver Agent. arXiv preprint, v1. \url{https://doi.org/10.48550/arXiv.2403.11368}}
+
+\endgroup
+
+\section*{Author biographies}
+
+\noindent\textbf{Ioannis Tzachristas} holds a diploma in electrical and computer engineering from the National Technical University of Athens, Greece. He is a doctoral candidate at the Technical University of Munich, Germany. His research explores the use of large language models to simulate transportation behavior.
+
+\noindent\textbf{Constantinos Antoniou} holds the Chair of Transportation Systems Engineering at the Technical University of Munich, Germany. He received his PhD in transportation systems from the Massachusetts Institute of Technology, USA, in 2004. His research covers transport policy, simulation, data analysis and human factors.
+
+\section*{Graphical abstract}
+
+\noindent\includegraphics[width=\linewidth]{graphical-abstract.pdf}
+
+\end{document}

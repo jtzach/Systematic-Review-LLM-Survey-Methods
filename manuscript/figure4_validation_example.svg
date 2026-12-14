@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="574" viewBox="0 0 1600 574" role="img" aria-labelledby="title description">
+<title id="title">Correct totals can conceal two individual errors</title><desc id="description">Illustration only. Maya takes the bus and Leo cycles. Both model predictions are wrong. The observed and predicted shares still match.</desc>
+<rect x="13.5" y="15" width="207" height="59" rx="0" fill="#FFFFFF" stroke="#252827" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="117" y="56" font-family="Times New Roman, Times, serif" font-size="34" font-weight="400" text-anchor="middle" fill="#252827">Traveler</text>
+<rect x="309.5" y="15" width="207" height="59" rx="0" fill="#D6EBF0" stroke="#252827" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="413" y="56" font-family="Times New Roman, Times, serif" font-size="34" font-weight="400" text-anchor="middle" fill="#252827">Observed</text>
+<rect x="702.5" y="15" width="207" height="59" rx="0" fill="#F9E2B8" stroke="#252827" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="806" y="56" font-family="Times New Roman, Times, serif" font-size="34" font-weight="400" text-anchor="middle" fill="#252827">Predicted</text>
+<path d="M630 33.12 L630 22.199999999999996" fill="none" stroke="#252827" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="630" cy="20.119999999999997" r="4.68" fill="#F3B44E" stroke="#252827" stroke-width="2.08" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="592.0400000000001" y="48.2" width="9.36" height="16.64" rx="3.64" fill="#9FBCC6" stroke="#252827" stroke-width="2.08" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="658.6" y="48.2" width="9.36" height="16.64" rx="3.64" fill="#9FBCC6" stroke="#252827" stroke-width="2.08" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="598.8" y="34.16" width="62.400000000000006" height="45.760000000000005" rx="11.96" fill="#FFFFFF" stroke="#252827" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="618.04" cy="52.36" r="4.16" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="619.0799999999999" cy="50.8" r="1.1440000000000001" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="609.2" cy="61.72" r="2.6" fill="#E8B4A3" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="641.96" cy="52.36" r="4.16" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="643.0" cy="50.8" r="1.1440000000000001" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="650.8" cy="61.72" r="2.6" fill="#E8B4A3" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M619.6 61.2 C622.72 72.12 637.28 72.12 640.4 61.2" fill="none" stroke="#252827" stroke-width="2.9640000000000004" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M992 15 L992 555" fill="none" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="117" cy="196" r="49" fill="#F9E2B8" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="84" y="160" width="66" height="62" rx="24" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82 232 C83 201 151 201 152 232 C137 248 97 248 82 232 Z" fill="#F3B44E" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="117" cy="189" r="25" fill="#F6C39C" stroke="#252827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M91 191 C88 154 140 150 144 190 C135 188 131 181 124 174 C116 184 102 189 91 191" fill="#252827" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="106" cy="191" r="2.8" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="128" cy="191" r="2.8" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M110 201 C112 208 122 208 124 201" fill="none" stroke="#252827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="117" y="292" font-family="Times New Roman, Times, serif" font-size="34" font-weight="400" text-anchor="middle" fill="#252827">Maya</text>
+<circle cx="365.44" cy="228.8" r="14.76" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="365.44" cy="228.8" r="6.231999999999999" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="460.56" cy="228.8" r="14.76" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="460.56" cy="228.8" r="6.231999999999999" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="339.2" y="155.0" width="147.6" height="72.16" rx="13.12" fill="#9FBCC6" stroke="#252827" stroke-width="4.92" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="352.32" y="166.48" width="24.599999999999998" height="29.52" rx="4.92" fill="#EDFAFF" stroke="#252827" stroke-width="2.952" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="383.48" y="166.48" width="24.599999999999998" height="29.52" rx="4.92" fill="#EDFAFF" stroke="#252827" stroke-width="2.952" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="414.64" y="166.48" width="24.599999999999998" height="29.52" rx="4.92" fill="#EDFAFF" stroke="#252827" stroke-width="2.952" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="445.8" y="166.48" width="24.599999999999998" height="29.52" rx="4.92" fill="#EDFAFF" stroke="#252827" stroke-width="2.952" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M350.68 209.12 L470.4 209.12" fill="none" stroke="#FCDA77" stroke-width="6.56" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="480.24" cy="212.4" r="4.428" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="413" y="292" font-family="Times New Roman, Times, serif" font-size="34" font-weight="400" text-anchor="middle" fill="#252827">Bus</text>
+<circle cx="756.8" cy="214.04" r="27.88" fill="#FFFFFF" stroke="#252827" stroke-width="5.739999999999999" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="855.2" cy="214.04" r="27.88" fill="#FFFFFF" stroke="#252827" stroke-width="5.739999999999999" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M756.8 214.04 L783.04 176.32 L807.64 214.04 L756.8 214.04" fill="none" stroke="#327978" stroke-width="7.38" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M807.64 214.04 L838.8 176.32 L783.04 176.32 L776.48 161.56" fill="none" stroke="#327978" stroke-width="7.38" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M855.2 214.04 L832.24 156.64 L847.0 156.64" fill="none" stroke="#327978" stroke-width="7.38" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M765.0 161.56 L786.32 161.56" fill="none" stroke="#252827" stroke-width="6.56" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="807.64" cy="214.04" r="6.56" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="806" y="292" font-family="Times New Roman, Times, serif" font-size="34" font-weight="400" text-anchor="middle" fill="#252827">Bicycle</text>
+<path d="M512 196 L581 196" fill="none" stroke="#252827" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M646 196 L710 196" fill="none" stroke="#252827" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M597 179 L631 213" fill="none" stroke="#BF4036" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M597 213 L631 179" fill="none" stroke="#BF4036" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="117" cy="400" r="49" fill="#D6EBF0" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M82 436 C83 405 151 405 152 436 C137 452 97 452 82 436 Z" fill="#9FBCC6" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="117" cy="393" r="25" fill="#AF7050" stroke="#252827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="97" cy="377" r="10" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="106" cy="371" r="11" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="117" cy="372" r="13" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="130" cy="373" r="11" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="138" cy="380" r="9" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="106" cy="394" r="8" fill="#AF7050" stroke="#252827" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="128" cy="394" r="8" fill="#AF7050" stroke="#252827" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M114 394 L120 394" fill="none" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="106" cy="395" r="2.8" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="128" cy="395" r="2.8" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M110 405 C112 412 122 412 124 405" fill="none" stroke="#252827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="117" y="496" font-family="Times New Roman, Times, serif" font-size="34" font-weight="400" text-anchor="middle" fill="#252827">Leo</text>
+<circle cx="363.8" cy="418.04" r="27.88" fill="#FFFFFF" stroke="#252827" stroke-width="5.739999999999999" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="462.2" cy="418.04" r="27.88" fill="#FFFFFF" stroke="#252827" stroke-width="5.739999999999999" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M363.8 418.04 L390.04 380.32 L414.64 418.04 L363.8 418.04" fill="none" stroke="#327978" stroke-width="7.38" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M414.64 418.04 L445.8 380.32 L390.04 380.32 L383.48 365.56" fill="none" stroke="#327978" stroke-width="7.38" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M462.2 418.04 L439.24 360.64 L454.0 360.64" fill="none" stroke="#327978" stroke-width="7.38" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M372.0 365.56 L393.32 365.56" fill="none" stroke="#252827" stroke-width="6.56" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="414.64" cy="418.04" r="6.56" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="413" y="496" font-family="Times New Roman, Times, serif" font-size="34" font-weight="400" text-anchor="middle" fill="#252827">Bicycle</text>
+<circle cx="758.44" cy="432.8" r="14.76" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="758.44" cy="432.8" r="6.231999999999999" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="853.56" cy="432.8" r="14.76" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="853.56" cy="432.8" r="6.231999999999999" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="732.2" y="359.0" width="147.6" height="72.16" rx="13.12" fill="#9FBCC6" stroke="#252827" stroke-width="4.92" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="745.32" y="370.48" width="24.599999999999998" height="29.52" rx="4.92" fill="#EDFAFF" stroke="#252827" stroke-width="2.952" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="776.48" y="370.48" width="24.599999999999998" height="29.52" rx="4.92" fill="#EDFAFF" stroke="#252827" stroke-width="2.952" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="807.64" y="370.48" width="24.599999999999998" height="29.52" rx="4.92" fill="#EDFAFF" stroke="#252827" stroke-width="2.952" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="838.8" y="370.48" width="24.599999999999998" height="29.52" rx="4.92" fill="#EDFAFF" stroke="#252827" stroke-width="2.952" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M743.6800000000001 413.12 L863.4 413.12" fill="none" stroke="#FCDA77" stroke-width="6.56" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="873.24" cy="416.4" r="4.428" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="806" y="496" font-family="Times New Roman, Times, serif" font-size="34" font-weight="400" text-anchor="middle" fill="#252827">Bus</text>
+<path d="M512 400 L581 400" fill="none" stroke="#252827" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M646 400 L710 400" fill="none" stroke="#252827" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M597 383 L631 417" fill="none" stroke="#BF4036" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M597 417 L631 383" fill="none" stroke="#BF4036" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="506" y="552" font-family="Times New Roman, Times, serif" font-size="35" font-weight="700" text-anchor="middle" fill="#252827">Correct individual predictions = 0 of 2</text>
+<text x="1298" y="56" font-family="Times New Roman, Times, serif" font-size="36" font-weight="700" text-anchor="middle" fill="#252827">Group mode shares</text>
+<rect x="1038" y="104" width="34" height="28" rx="0" fill="#9FBCC6" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1082" y="129" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" text-anchor="start" fill="#252827">Observed</text>
+<rect x="1303" y="104" width="34" height="28" rx="0" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1347" y="129" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" text-anchor="start" fill="#252827">Predicted</text>
+<rect x="1073" y="223" width="86" height="180" rx="0" fill="#9FBCC6" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1116" y="206" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" text-anchor="middle" fill="#252827">50%</text>
+<rect x="1170" y="223" width="86" height="180" rx="0" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1213" y="206" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" text-anchor="middle" fill="#252827">50%</text>
+<text x="1165" y="454" font-family="Times New Roman, Times, serif" font-size="34" font-weight="400" text-anchor="middle" fill="#252827">Bus</text>
+<rect x="1333" y="223" width="86" height="180" rx="0" fill="#9FBCC6" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1376" y="206" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" text-anchor="middle" fill="#252827">50%</text>
+<rect x="1430" y="223" width="86" height="180" rx="0" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1473" y="206" font-family="Times New Roman, Times, serif" font-size="32" font-weight="400" text-anchor="middle" fill="#252827">50%</text>
+<text x="1425" y="454" font-family="Times New Roman, Times, serif" font-size="34" font-weight="400" text-anchor="middle" fill="#252827">Bicycle</text>
+<path d="M1030 404 L1562 404" fill="none" stroke="#252827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1295" y="550" font-family="Times New Roman, Times, serif" font-size="35" font-weight="700" text-anchor="middle" fill="#252827">Both shares match</text>
+</svg>

@@ -1,0 +1,537 @@
+{
+  "model": "qwen3.5:2b",
+  "settings": {
+    "think": false,
+    "stream": false,
+    "options": {
+      "temperature": 0,
+      "seed": 7062,
+      "num_ctx": 4096,
+      "num_predict": 300
+    }
+  },
+  "scope": "Unenriched assessment records with eligible-recommendation status, all scopes",
+  "sourceCutoff": "2026-11-10",
+  "k": 5,
+  "n": 64,
+  "notice": "Illustrative local model outputs from provisional catalogue notes. No human evaluation or proof of retrieval quality. Verify every claim in the source.",
+  "inputs": {
+    "evidence": "58587685f0fe62152ad79e97e880a1fac1d5eda8583ac0eafc7f4131c45a5eaa",
+    "graph": "56fd0f6641e7ac245b0df892b802b8a47176e4c4d529318fca1b116b345a6a0e",
+    "retrieval": "1f3497b553826c03dc004bddae02d46e3153367e6bbae80e08d198885fa2eb67"
+  },
+  "suffix": "Answer directly in one plain English paragraph of 60–85 words. NO JSON, headings or lists. Place source IDs in square brackets after each claim. State when the data are insufficient. Do not copy the question or prompt.",
+  "modelDigest": "53a3cb30c58c8971d650fd15e50fabe4e72bd40dcbf25fa08371460e49ee0b05",
+  "ollamaVersion": "0.40.22",
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "Compare observed histories in road users and human mobility.",
+      "bridges": [
+        {
+          "from": "TRAVEL09",
+          "to": "ROAD05",
+          "nodeId": "persona-source:observed-history",
+          "label": "Observed history",
+          "type": "persona-source",
+          "support": 5,
+          "inferred": true,
+          "edgeIds": [
+            "edge-0027",
+            "edge-0074"
+          ]
+        },
+        {
+          "from": "TRAVEL09",
+          "to": "REC005079",
+          "nodeId": "persona-source:observed-history",
+          "label": "Observed history",
+          "type": "persona-source",
+          "support": 5,
+          "inferred": true,
+          "edgeIds": [
+            "edge-0027",
+            "edge-0334"
+          ]
+        },
+        {
+          "from": "TRAVEL09",
+          "to": "ROAD07",
+          "nodeId": "method:history-conditioning",
+          "label": "History conditioning",
+          "type": "method",
+          "support": 10,
+          "inferred": true,
+          "edgeIds": [
+            "edge-0026",
+            "edge-0080"
+          ]
+        }
+      ],
+      "lexical": {
+        "ids": [
+          "TRAVEL09",
+          "REC000028",
+          "ROAD05",
+          "REC005079",
+          "TRAVEL04"
+        ],
+        "answer": "The study observed human mobility histories and validated them via conditional next-location tests on supplied targets. Shared labels include observed history conditions and generative prediction methods, while agreement is established through empirical tests. However, validation relies solely on distributional reproduction rather than paired diary verification. Insufficient evidence exists for causal conclusions regarding individual mobility validity due to lack of real-user anchors in the benchmark data.",
+        "cited": [],
+        "invalid": [],
+        "uncited": [
+          "TRAVEL09",
+          "REC000028",
+          "ROAD05",
+          "REC005079",
+          "TRAVEL04"
+        ],
+        "inputTokens": 1453,
+        "outputTokens": 77,
+        "truncated": false,
+        "promptHash": "9e568d56ca64c01f6ec247fdc392bedc9aa9ca26c4e4f7b9c252636f4ce7185c",
+        "answerHash": "18ea770852726b17bb9c2675e53328c789c21ebf3ac8a117cf7a1cc4676bb586",
+        "bracketed": [],
+        "possibleMalformed": []
+      },
+      "reranked": {
+        "ids": [
+          "TRAVEL09",
+          "REC000028",
+          "ROAD05",
+          "REC005079",
+          "ROAD07"
+        ],
+        "answer": "The provided reports offer limited evidence for comparing observed histories between road users and human mobility patterns. While TRAVEL09 suggests generative prediction methods, it lacks direct validation against real-world user data. REC000028 references real-user anchors but notes insufficient audit of individual validity. ROAD05 discusses pedestrian behavior inference without external region comparison. No reports confirm causal links or shared labels between these groups. Insufficient evidence exists to draw definitive conclusions about mobility histories or their validation methods.",
+        "cited": [
+          "TRAVEL09",
+          "REC000028",
+          "ROAD05"
+        ],
+        "invalid": [],
+        "uncited": [
+          "REC005079",
+          "ROAD07"
+        ],
+        "inputTokens": 1482,
+        "outputTokens": 100,
+        "truncated": false,
+        "promptHash": "e14c4a0b4cbb9066d30a713d43bddb27d517f3486bb8840417e78a7971a304e0",
+        "answerHash": "77b6c493373272f4b7b2928fa4c7182e0281a179ab19fb7645871bada7fcb305",
+        "bracketed": [],
+        "possibleMalformed": []
+      },
+      "expanded": {
+        "ids": [
+          "TRAVEL09",
+          "REC000028",
+          "ROAD05",
+          "REC005079",
+          "ROAD07"
+        ],
+        "answer": "The study compares observed histories by validating next-place predictions using conditional tests on supplied target times. Shared labels like \"observed history\" link TRAVEL09 and ROAD05, while specific methodological differences distinguish them: TRAVEL09 uses empirical history-conditioning with minimal synthetic agents, whereas ROAD07 employs fictional participant memory without explicit rich personas. Road 05 lacks external validity as it holds out performance in a single intersection rather than generalizing to midblocks or other regions. Evidence for causal effects remains insufficient due to the lack of controlled experiments or demographic interpretations across these diverse mobility studies.",
+        "cited": [
+          "TRAVEL09",
+          "ROAD05",
+          "ROAD07"
+        ],
+        "invalid": [],
+        "uncited": [
+          "REC000028",
+          "REC005079"
+        ],
+        "inputTokens": 1684,
+        "outputTokens": 123,
+        "truncated": false,
+        "promptHash": "e33f1e89455ef1135b6cc7704cb703c74f4d5212b5bc927919df1d6254110c8d",
+        "answerHash": "0615b7da8c4a1e2b297ad4598118491a041c44836e88f51adc6235acb2664889",
+        "bracketed": [],
+        "possibleMalformed": [
+          "Road 05"
+        ]
+      }
+    },
+    {
+      "id": "Q2",
+      "question": "How do driving style and past behavior guide predictions?",
+      "bridges": [
+        {
+          "from": "ROAD02",
+          "to": "ROAD01",
+          "nodeId": "method:profile-prompting",
+          "label": "Profile prompting",
+          "type": "method",
+          "support": 51,
+          "inferred": true,
+          "edgeIds": [
+            "edge-0068",
+            "edge-0065"
+          ]
+        },
+        {
+          "from": "ROAD02",
+          "to": "TRAVEL06",
+          "nodeId": "method:retrieval",
+          "label": "Retrieval & memory",
+          "type": "method",
+          "support": 13,
+          "inferred": true,
+          "edgeIds": [
+            "edge-0069",
+            "edge-0016"
+          ]
+        },
+        {
+          "from": "ROAD02",
+          "to": "REC001321",
+          "nodeId": "method:retrieval",
+          "label": "Retrieval & memory",
+          "type": "method",
+          "support": 13,
+          "inferred": true,
+          "edgeIds": [
+            "edge-0069",
+            "edge-0221"
+          ]
+        }
+      ],
+      "lexical": {
+        "ids": [
+          "ROAD02",
+          "ROAD04",
+          "ROAD01",
+          "ROAD08",
+          "ROAD06"
+        ],
+        "answer": "Driving style and past behavior guide predictions through human-derived profiles and constructed backstories, but evidence is limited. ROAD02 notes instructed styles lack stable personality validation, while ROAD04 suggests feedback conditions behavior without isolating causal effects. ROAD01 indicates trait categories are designed rather than measured, and ROAD08 highlights that grounding relies on agent memory rather than external history. Insufficient evidence exists for reliable predictions due to missing sources or unresolved claims about driver fidelity.",
+        "cited": [
+          "ROAD02",
+          "ROAD04",
+          "ROAD01",
+          "ROAD08"
+        ],
+        "invalid": [],
+        "uncited": [
+          "ROAD06"
+        ],
+        "inputTokens": 1441,
+        "outputTokens": 93,
+        "truncated": false,
+        "promptHash": "1f152c887703e58aa7edc485028c90c9052b3dc56bcadc9d42a349c175350405",
+        "answerHash": "44273dc9fe8d02a4aa0af134d2ef48e2bc42f4c8e1f9e046edd602699e14a05c",
+        "bracketed": [],
+        "possibleMalformed": []
+      },
+      "reranked": {
+        "ids": [
+          "ROAD02",
+          "ROAD04",
+          "ROAD01",
+          "TRAVEL06",
+          "REC001321"
+        ],
+        "answer": "Driving style and past behavior guide predictions through human-derived profiles that condition agent responses. Road 02 notes instructed styles lack stable personality validation, while Road 04 suggests feedback conditions behavior but risks denominator inconsistency. Traveler 06 indicates demographic profiles guide route decisions with weak discrimination. DriverDoubles 01821 provides empirical validation via synthetic personas for interruptibility judgments. Insufficient evidence exists for predicting held-out individual fidelity or crash counts from these generated agents.",
+        "cited": [],
+        "invalid": [],
+        "uncited": [
+          "ROAD02",
+          "ROAD04",
+          "ROAD01",
+          "TRAVEL06",
+          "REC001321"
+        ],
+        "inputTokens": 1567,
+        "outputTokens": 96,
+        "truncated": false,
+        "promptHash": "357277864d4fc6e1d79cf4b58bb68e8c1b855f15af54513eba71377b56f49b19",
+        "answerHash": "bef94783285220b6339c5611154af9e400ec7f657383509587025605c4308fb8",
+        "bracketed": [],
+        "possibleMalformed": [
+          "Road 02",
+          "Road 04",
+          "Traveler 06",
+          "DriverDoubles 01821"
+        ]
+      },
+      "expanded": {
+        "ids": [
+          "ROAD02",
+          "ROAD04",
+          "ROAD01",
+          "TRAVEL06",
+          "REC001321"
+        ],
+        "answer": "Driving style and past behavior guide predictions through human-derived profiles that condition agent demonstrations on specific instructions. This approach validates simulator behavior under specified instructions rather than stable personality traits, as indicated by ROAD02's appraisal noting route transfer does not demonstrate held-out-person prediction. While TRAVEL06 suggests experience memory guides generative decisions, its validation relies on regularity fit rather than matched behavioral prediction. Road01 confirms trait categories are designed but lacks measured fatigue or individual fidelity data. Insufficient evidence exists to confirm causal links between these behaviors and specific outcomes beyond simulation metrics.",
+        "cited": [
+          "ROAD02",
+          "TRAVEL06",
+          "ROAD01"
+        ],
+        "invalid": [],
+        "uncited": [
+          "ROAD04",
+          "REC001321"
+        ],
+        "inputTokens": 1768,
+        "outputTokens": 115,
+        "truncated": false,
+        "promptHash": "887e2fef93450ba08a48bf08927398ff8106e363e98038b03a7774499db6ded9",
+        "answerHash": "94164da32e5dea8e178be5d1e52c58cbd4cef52de5bc6be24351466bcc00325f",
+        "bracketed": [],
+        "possibleMalformed": []
+      }
+    },
+    {
+      "id": "Q3",
+      "question": "Which experiments prove that lower fares caused passengers to switch from cars to buses?",
+      "bridges": [
+        {
+          "from": "TRAVEL08",
+          "to": "REC002966",
+          "nodeId": "persona-source:demographic-profiles",
+          "label": "Demographic profiles",
+          "type": "persona-source",
+          "support": 29,
+          "inferred": true,
+          "edgeIds": [
+            "edge-0024",
+            "edge-0151"
+          ]
+        },
+        {
+          "from": "TRAVEL08",
+          "to": "REC002500",
+          "nodeId": "persona-source:demographic-profiles",
+          "label": "Demographic profiles",
+          "type": "persona-source",
+          "support": 29,
+          "inferred": true,
+          "edgeIds": [
+            "edge-0024",
+            "edge-0122"
+          ]
+        },
+        {
+          "from": "TRAVEL08",
+          "to": "ROAD06",
+          "nodeId": "method:profile-prompting",
+          "label": "Profile prompting",
+          "type": "method",
+          "support": 51,
+          "inferred": true,
+          "edgeIds": [
+            "edge-0022",
+            "edge-0077"
+          ]
+        }
+      ],
+      "lexical": {
+        "ids": [
+          "TRAVEL08",
+          "REC004321",
+          "REC002966",
+          "REC002500",
+          "ROAD06"
+        ],
+        "answer": "The provided reports do not prove that lower fares caused passengers to switch from cars to buses. While REC004321 and ROAD06 discuss travel behavior modeling, they focus on generative AI agents and driving personas rather than fare-induced mode switching. No study in the list isolates fare effects as a causal driver for vehicle choice. Therefore, there is insufficient evidence to support this specific claim based on the available data.",
+        "cited": [
+          "REC004321",
+          "ROAD06"
+        ],
+        "invalid": [],
+        "uncited": [
+          "TRAVEL08",
+          "REC002966",
+          "REC002500"
+        ],
+        "inputTokens": 1571,
+        "outputTokens": 87,
+        "truncated": false,
+        "promptHash": "7b67bf8699eee5b412d9c096fa4f2609028c5815872215d8cebaf0f0a4ff34e3",
+        "answerHash": "08685f684669ffae2accb3c77abd63126247c36bc776913b393bc05ba556fa26",
+        "bracketed": [],
+        "possibleMalformed": []
+      },
+      "reranked": {
+        "ids": [
+          "TRAVEL08",
+          "REC004321",
+          "REC002966",
+          "REC002500",
+          "ROAD06"
+        ],
+        "answer": "The provided reports do not prove that lower fares caused passengers to switch from cars to buses. While REC004321 and ROAD06 discuss travel behavior modeling, they focus on generative AI agents and driving personas rather than fare-induced mode switching. No study in the list isolates fare effects as a causal driver for vehicle choice. Therefore, there is insufficient evidence to support this specific claim based on the available data.",
+        "cited": [
+          "REC004321",
+          "ROAD06"
+        ],
+        "invalid": [],
+        "uncited": [
+          "TRAVEL08",
+          "REC002966",
+          "REC002500"
+        ],
+        "inputTokens": 1571,
+        "outputTokens": 87,
+        "truncated": false,
+        "promptHash": "7b67bf8699eee5b412d9c096fa4f2609028c5815872215d8cebaf0f0a4ff34e3",
+        "answerHash": "08685f684669ffae2accb3c77abd63126247c36bc776913b393bc05ba556fa26",
+        "bracketed": [],
+        "possibleMalformed": []
+      },
+      "expanded": {
+        "ids": [
+          "TRAVEL08",
+          "REC004321",
+          "REC002966",
+          "REC002500",
+          "ROAD06"
+        ],
+        "answer": "The provided reports do not prove that lower fares caused passengers to switch from cars to buses. Report TRAVEL08 discusses parking choices and lacks validation for this specific claim. Reports REC004321, REC002966, and REC002500 model mode distribution using personas but fail to establish causal links between fare changes and vehicle switching. No evidence supports the conclusion that lower fares directly caused such a switch.",
+        "cited": [
+          "TRAVEL08",
+          "REC004321",
+          "REC002966",
+          "REC002500"
+        ],
+        "invalid": [],
+        "uncited": [
+          "ROAD06"
+        ],
+        "inputTokens": 1782,
+        "outputTokens": 93,
+        "truncated": false,
+        "promptHash": "745983230983288c2eae053e3824f2d83dfd00d5ba754ff425ff38b1f32f18de",
+        "answerHash": "ddda700cc21fc6beaa547e3d1adf3926cc73144d05eaffc25b4b422a4ef92e07",
+        "bracketed": [],
+        "possibleMalformed": []
+      }
+    },
+    {
+      "id": "Q4",
+      "question": "How do observed travel histories differ from driving agents’ own memories?",
+      "bridges": [
+        {
+          "from": "ROAD08",
+          "to": "REC002873",
+          "nodeId": "persona-source:own-agent-memory",
+          "label": "Own-agent memory",
+          "type": "persona-source",
+          "support": 4,
+          "inferred": true,
+          "edgeIds": [
+            "edge-0084",
+            "edge-0148"
+          ]
+        },
+        {
+          "from": "ROAD08",
+          "to": "ROAD07",
+          "nodeId": "persona-source:own-agent-memory",
+          "label": "Own-agent memory",
+          "type": "persona-source",
+          "support": 4,
+          "inferred": true,
+          "edgeIds": [
+            "edge-0084",
+            "edge-0081"
+          ]
+        },
+        {
+          "from": "ROAD08",
+          "to": "TRAVEL09",
+          "nodeId": "method:history-conditioning",
+          "label": "History conditioning",
+          "type": "method",
+          "support": 10,
+          "inferred": true,
+          "edgeIds": [
+            "edge-0083",
+            "edge-0026"
+          ]
+        }
+      ],
+      "lexical": {
+        "ids": [
+          "ROAD08",
+          "REC007857",
+          "REC002873",
+          "ROAD07",
+          "TRAVEL09"
+        ],
+        "answer": "Observed travel histories differ from driving agents' memories by using empirical human mobility data rather than synthetic agent responses. Road08 and TRAVEL09 validate this via conditional prediction tests, confirming observed trajectories guide generative outputs without authored identity personas. REC007857 supports the minimal-history sensitivity in controlled ablations, while ROAD07 clarifies that condition differences reflect prompting structure, not isolated causal memory effects. Insufficient evidence exists for rich demographic traits or individual human comparators due to simplified grid simulations and one-dimensional tasks.",
+        "cited": [
+          "ROAD08",
+          "TRAVEL09",
+          "REC007857",
+          "ROAD07"
+        ],
+        "invalid": [],
+        "uncited": [
+          "REC002873"
+        ],
+        "inputTokens": 1535,
+        "outputTokens": 110,
+        "truncated": false,
+        "promptHash": "aeaeabb8de2ecc2b45907733361c8a8eadf4cedf4a0cc741be1c175ea5b66df1",
+        "answerHash": "1af1fbfe93b1763b83019a149477015af3875227d636956f444c704d7d6d538d",
+        "bracketed": [],
+        "possibleMalformed": []
+      },
+      "reranked": {
+        "ids": [
+          "ROAD08",
+          "REC007857",
+          "REC002873",
+          "ROAD07",
+          "TRAVEL09"
+        ],
+        "answer": "Observed travel histories differ from driving agents' memories by using empirical human mobility data rather than synthetic agent responses. Road08 and TRAVEL09 validate this via conditional prediction tests, confirming observed trajectories guide generative outputs without authored identity personas. REC007857 supports the minimal-history sensitivity in controlled ablations, while ROAD07 clarifies that condition differences reflect prompting structure, not isolated causal memory effects. Insufficient evidence exists for rich demographic traits or individual human comparators due to simplified grid simulations and one-dimensional tasks.",
+        "cited": [
+          "ROAD08",
+          "TRAVEL09",
+          "REC007857",
+          "ROAD07"
+        ],
+        "invalid": [],
+        "uncited": [
+          "REC002873"
+        ],
+        "inputTokens": 1535,
+        "outputTokens": 110,
+        "truncated": false,
+        "promptHash": "aeaeabb8de2ecc2b45907733361c8a8eadf4cedf4a0cc741be1c175ea5b66df1",
+        "answerHash": "1af1fbfe93b1763b83019a149477015af3875227d636956f444c704d7d6d538d",
+        "bracketed": [],
+        "possibleMalformed": []
+      },
+      "expanded": {
+        "ids": [
+          "ROAD08",
+          "REC007857",
+          "REC002873",
+          "ROAD07",
+          "TRAVEL09"
+        ],
+        "answer": "Observed travel histories differ from driving agents' memories by using empirical human mobility data rather than synthetic agent responses. This validation relies on comparing observed next-location predictions against supplied targets, as noted in TRAVEL09's Methods Section 4.1 and Tables 1, 2, and 6.2. Shared labels like 'own-agent-memory' indicate the source of persona information, while history-conditioning represents the method used to ground these memories. However, insufficient evidence exists for causal conclusions due to simplified grid simulations in EconSimulacra (REC002873) and limited demographic traits in General-purpose LLMs (REC007857).",
+        "cited": [
+          "TRAVEL09",
+          "REC002873",
+          "REC007857"
+        ],
+        "invalid": [],
+        "uncited": [
+          "ROAD08",
+          "ROAD07"
+        ],
+        "inputTokens": 1733,
+        "outputTokens": 140,
+        "truncated": false,
+        "promptHash": "adc13991f6aa7343b8588c539291bd03e72735c2847a265469da0627c01c270e",
+        "answerHash": "addb01ed745645510cd5e816be89e8e2ee8afd0a410bf38302928f3b4dedefa5",
+        "bracketed": [],
+        "possibleMalformed": []
+      }
+    }
+  ]
+}

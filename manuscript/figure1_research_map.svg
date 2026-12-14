@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" role="img" aria-labelledby="title description">
+<title id="title">Personas in transportation</title><desc id="description">Six branches connect model design and transportation decisions. Persona sources. Whose behavior is represented? Observed profiles and trips. Inferred preferences or groups. Authored roles and traits. Conditioning methods. How does the model use a persona? Prompts, histories and retrieval. Learned representations or tuning. Interacting agents and hybrid models. Study design. What changes the predictions? Compare with context alone. Vary one component at a time. Reserve unseen outcomes for testing. Travel and activity. Which trips does a person make? Mode, route and destination. Daily schedules and household needs. Responses to fares or service changes. Road users. How do people interact on the road? Crossing and yielding decisions. Driving style and trajectories. Responses to other road users. Validation. What does the evidence support? Individual choices and group shares. Timing and physical feasibility. Transfer to new people or places.</desc>
+<path d="M690 396 C628.0 396 628.0 167 566 167" fill="none" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="12" y="42" width="554" height="261" rx="15" fill="#FFFFFF" stroke="#252827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="566" cy="167" r="8" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="15" width="425" height="57" rx="0" fill="#F9E2B8" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="70" cy="43" r="26" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="49" y="28" width="42" height="30" rx="5" fill="#FFFFFF" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="61" cy="38" r="5" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54 52 C54 42 68 42 68 52" fill="none" stroke="#252827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M74 37 L85 37" fill="none" stroke="#252827" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M74 44 L85 44" fill="none" stroke="#252827" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M74 51 L85 51" fill="none" stroke="#252827" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="115" y="55" font-family="Times New Roman, Times, serif" font-size="34" font-weight="700" text-anchor="start" fill="#252827">Persona sources</text>
+<text x="36" y="117" font-family="Times New Roman, Times, serif" font-size="31" font-weight="700" text-anchor="start" fill="#252827">Whose behavior is represented?</text>
+<path d="M43 154 L43 256" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M43 154 L64 154" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="154" r="5.5" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="164" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" text-anchor="start" fill="#252827">Observed profiles and trips</text>
+<path d="M43 205 L64 205" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="205" r="5.5" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="215" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" text-anchor="start" fill="#252827">Inferred preferences or groups</text>
+<path d="M43 256 L64 256" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="256" r="5.5" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="266" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" text-anchor="start" fill="#252827">Authored roles and traits</text>
+<path d="M690 446 C628.0 446 628.0 492 566 492" fill="none" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="12" y="367" width="554" height="261" rx="15" fill="#FFFFFF" stroke="#252827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="566" cy="492" r="8" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="340" width="425" height="57" rx="0" fill="#D6EBF0" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="70" cy="368" r="26" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M53 354 L87 354" fill="none" stroke="#252827" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="76" cy="354" r="4.6" fill="#FFFFFF" stroke="#252827" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M53 368 L87 368" fill="none" stroke="#252827" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="63" cy="368" r="4.6" fill="#FFFFFF" stroke="#252827" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M53 382 L87 382" fill="none" stroke="#252827" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="79" cy="382" r="4.6" fill="#FFFFFF" stroke="#252827" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="115" y="380" font-family="Times New Roman, Times, serif" font-size="34" font-weight="700" text-anchor="start" fill="#252827">Conditioning methods</text>
+<text x="36" y="442" font-family="Times New Roman, Times, serif" font-size="31" font-weight="700" text-anchor="start" fill="#252827">How does the model use a persona?</text>
+<path d="M43 479 L43 581" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M43 479 L64 479" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="479" r="5.5" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="489" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" text-anchor="start" fill="#252827">Prompts, histories and retrieval</text>
+<path d="M43 530 L64 530" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="530" r="5.5" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="540" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" text-anchor="start" fill="#252827">Learned representations or tuning</text>
+<path d="M43 581 L64 581" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="581" r="5.5" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="591" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" text-anchor="start" fill="#252827">Interacting agents and hybrid models</text>
+<path d="M690 496 C628.0 496 628.0 817 566 817" fill="none" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="12" y="692" width="554" height="261" rx="15" fill="#FFFFFF" stroke="#252827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="566" cy="817" r="8" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="34" y="665" width="425" height="57" rx="0" fill="#E7E8DE" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="70" cy="693" r="26" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="55" y="675" width="30" height="38" rx="4" fill="#FFFFFF" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="63" y="671" width="14" height="8" rx="3" fill="#FFFFFF" stroke="#252827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60 689 L63 692 L67 686" fill="none" stroke="#252827" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72 689 L79 689" fill="none" stroke="#252827" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M60 701 L63 704 L67 698" fill="none" stroke="#252827" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72 701 L79 701" fill="none" stroke="#252827" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="115" y="705" font-family="Times New Roman, Times, serif" font-size="34" font-weight="700" text-anchor="start" fill="#252827">Study design</text>
+<text x="36" y="767" font-family="Times New Roman, Times, serif" font-size="31" font-weight="700" text-anchor="start" fill="#252827">What changes the predictions?</text>
+<path d="M43 804 L43 906" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M43 804 L64 804" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="804" r="5.5" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="814" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" text-anchor="start" fill="#252827">Compare with context alone</text>
+<path d="M43 855 L64 855" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="855" r="5.5" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="865" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" text-anchor="start" fill="#252827">Vary one component at a time</text>
+<path d="M43 906 L64 906" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="43" cy="906" r="5.5" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="916" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" text-anchor="start" fill="#252827">Reserve unseen outcomes for testing</text>
+<path d="M910 396 C972.0 396 972.0 167 1034 167" fill="none" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1034" y="42" width="554" height="261" rx="15" fill="#FFFFFF" stroke="#252827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1034" cy="167" r="8" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1056" y="15" width="425" height="57" rx="0" fill="#F9E2B8" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1092" cy="43" r="26" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1077.79" cy="52.8" r="4.41" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1077.79" cy="52.8" r="1.8619999999999999" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1106.21" cy="52.8" r="4.41" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1106.21" cy="52.8" r="1.8619999999999999" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1069.95" y="30.75" width="44.1" height="21.56" rx="3.92" fill="#252827" stroke="#252827" stroke-width="1.47" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1073.87" y="34.18" width="7.35" height="8.82" rx="1.47" fill="#EDFAFF" stroke="#252827" stroke-width="0.882" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1083.18" y="34.18" width="7.35" height="8.82" rx="1.47" fill="#EDFAFF" stroke="#252827" stroke-width="0.882" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1092.49" y="34.18" width="7.35" height="8.82" rx="1.47" fill="#EDFAFF" stroke="#252827" stroke-width="0.882" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1101.8" y="34.18" width="7.35" height="8.82" rx="1.47" fill="#EDFAFF" stroke="#252827" stroke-width="0.882" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1073.38 46.92 L1109.15 46.92" fill="none" stroke="#FCDA77" stroke-width="1.96" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1112.09" cy="47.9" r="1.323" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1137" y="55" font-family="Times New Roman, Times, serif" font-size="34" font-weight="700" text-anchor="start" fill="#252827">Travel and activity</text>
+<text x="1058" y="117" font-family="Times New Roman, Times, serif" font-size="31" font-weight="700" text-anchor="start" fill="#252827">Which trips does a person make?</text>
+<path d="M1065 154 L1065 256" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1065 154 L1086 154" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1065" cy="154" r="5.5" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1096" y="164" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" text-anchor="start" fill="#252827">Mode, route and destination</text>
+<path d="M1065 205 L1086 205" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1065" cy="205" r="5.5" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1096" y="215" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" text-anchor="start" fill="#252827">Daily schedules and household needs</text>
+<path d="M1065 256 L1086 256" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1065" cy="256" r="5.5" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1096" y="266" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" text-anchor="start" fill="#252827">Responses to fares or service changes</text>
+<path d="M910 446 C972.0 446 972.0 492 1034 492" fill="none" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1034" y="367" width="554" height="261" rx="15" fill="#FFFFFF" stroke="#252827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1034" cy="492" r="8" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1056" y="340" width="425" height="57" rx="0" fill="#D6EBF0" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1092" cy="368" r="26" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1091.85" cy="348.83" r="4.62" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1090.31 357.3 L1086.46 369.62 L1076.45 382.71" fill="none" stroke="#252827" stroke-width="3.85" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1086.46 369.62 L1094.93 374.24 L1098.01 382.71" fill="none" stroke="#252827" stroke-width="3.85" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1076.45 365.77 L1081.07 358.84 L1090.31 357.3 L1094.93 363.46 L1101.09 365.77" fill="none" stroke="#252827" stroke-width="3.85" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1076 388 L1079 384" fill="none" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1086 388 L1089 384" fill="none" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1096 388 L1099 384" fill="none" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1106 388 L1109 384" fill="none" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1103" y="350" width="9" height="18" rx="3" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1107.5" cy="355" r="2.4" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1107.5" cy="363" r="2.4" fill="#73E0BE" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1107.5 368 L1107.5 378" fill="none" stroke="#252827" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1137" y="380" font-family="Times New Roman, Times, serif" font-size="34" font-weight="700" text-anchor="start" fill="#252827">Road users</text>
+<text x="1058" y="442" font-family="Times New Roman, Times, serif" font-size="31" font-weight="700" text-anchor="start" fill="#252827">How do people interact on the road?</text>
+<path d="M1065 479 L1065 581" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1065 479 L1086 479" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1065" cy="479" r="5.5" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1096" y="489" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" text-anchor="start" fill="#252827">Crossing and yielding decisions</text>
+<path d="M1065 530 L1086 530" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1065" cy="530" r="5.5" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1096" y="540" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" text-anchor="start" fill="#252827">Driving style and trajectories</text>
+<path d="M1065 581 L1086 581" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1065" cy="581" r="5.5" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1096" y="591" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" text-anchor="start" fill="#252827">Responses to other road users</text>
+<path d="M910 496 C972.0 496 972.0 817 1034 817" fill="none" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1034" y="692" width="554" height="261" rx="15" fill="#FFFFFF" stroke="#252827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1034" cy="817" r="8" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1056" y="665" width="425" height="57" rx="0" fill="#E7E8DE" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1092" cy="693" r="26" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1089" cy="690" r="16" fill="#FFFFFF" stroke="#252827" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1081 690 L1087 696 L1097 684" fill="none" stroke="#252827" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1101 702 L1111 712" fill="none" stroke="#252827" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1137" y="705" font-family="Times New Roman, Times, serif" font-size="34" font-weight="700" text-anchor="start" fill="#252827">Validation</text>
+<text x="1058" y="767" font-family="Times New Roman, Times, serif" font-size="31" font-weight="700" text-anchor="start" fill="#252827">What does the evidence support?</text>
+<path d="M1065 804 L1065 906" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1065 804 L1086 804" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1065" cy="804" r="5.5" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1096" y="814" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" text-anchor="start" fill="#252827">Individual choices and group shares</text>
+<path d="M1065 855 L1086 855" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1065" cy="855" r="5.5" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1096" y="865" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" text-anchor="start" fill="#252827">Timing and physical feasibility</text>
+<path d="M1065 906 L1086 906" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1065" cy="906" r="5.5" fill="#F3B44E" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1096" y="916" font-family="Times New Roman, Times, serif" font-size="31" font-weight="400" text-anchor="start" fill="#252827">Transfer to new people or places</text>
+<rect x="713" y="56" width="174" height="134" rx="10" fill="#F9E2B8" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="777" cy="123" r="49" fill="#F9E2B8" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="744" y="87" width="66" height="62" rx="24" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M742 159 C743 128 811 128 812 159 C797 175 757 175 742 159 Z" fill="#F3B44E" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="777" cy="116" r="25" fill="#F6C39C" stroke="#252827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M751 118 C748 81 800 77 804 117 C795 115 791 108 784 101 C776 111 762 116 751 118" fill="#252827" stroke="#252827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="766" cy="118" r="2.8" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="788" cy="118" r="2.8" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M770 128 C772 135 782 135 784 128" fill="none" stroke="#252827" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M839 96 L874 96" fill="none" stroke="#445455" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M839 117 L862 117" fill="none" stroke="#445455" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M839 138 L871 138" fill="none" stroke="#445455" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M839 159 L855 159" fill="none" stroke="#445455" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="800" y="242" font-family="Times New Roman, Times, serif" font-size="33" font-weight="400" text-anchor="middle" fill="#252827">Person information</text>
+<rect x="654" y="327" width="292" height="271" rx="48" fill="#FFFFFF" stroke="#252827" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M800 380.8 L800 358.75" fill="none" stroke="#252827" stroke-width="5.25" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="800" cy="354.55" r="9.450000000000001" fill="#F3B44E" stroke="#252827" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="723.3499999999999" y="411.25" width="18.900000000000002" height="33.6" rx="7.3500000000000005" fill="#9FBCC6" stroke="#252827" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="857.75" y="411.25" width="18.900000000000002" height="33.6" rx="7.3500000000000005" fill="#9FBCC6" stroke="#252827" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="737.0" y="382.9" width="126.0" height="92.4" rx="24.150000000000002" fill="#FFFFFF" stroke="#252827" stroke-width="5.25" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="775.85" cy="419.65" r="8.4" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="777.95" cy="416.5" r="2.3100000000000005" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="758.0" cy="438.55" r="5.25" fill="#E8B4A3" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="824.15" cy="419.65" r="8.4" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="826.25" cy="416.5" r="2.3100000000000005" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="842.0" cy="438.55" r="5.25" fill="#E8B4A3" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M779.0 437.5 C785.3 459.55 814.7 459.55 821.0 437.5" fill="none" stroke="#252827" stroke-width="5.985" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="800" y="529" font-family="Times New Roman, Times, serif" font-size="37" font-weight="700" text-anchor="middle" fill="#252827">LLM personas</text>
+<text x="800" y="571" font-family="Times New Roman, Times, serif" font-size="33" font-weight="400" text-anchor="middle" fill="#252827">in transportation</text>
+<path d="M681 825 L924 825" fill="none" stroke="#252827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M783 843 L793 830" fill="none" stroke="#9FBCC6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M807 843 L817 830" fill="none" stroke="#9FBCC6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M831 843 L841 830" fill="none" stroke="#9FBCC6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M855 843 L865 830" fill="none" stroke="#9FBCC6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M879 843 L889 830" fill="none" stroke="#9FBCC6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="843.5" cy="740.3" r="10.2" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M840.1 759.0 L831.6 786.2 L809.5 815.1" fill="none" stroke="#252827" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M831.6 786.2 L850.3 796.4 L857.1 815.1" fill="none" stroke="#252827" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M809.5 777.7 L819.7 762.4 L840.1 759.0 L850.3 772.6 L863.9 777.7" fill="none" stroke="#252827" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="891" y="727" width="30" height="57" rx="4" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M906 784 L906 825" fill="none" stroke="#252827" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="906" cy="741" r="8" fill="#EA8C68" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="906" cy="769" r="8" fill="#A4CE99" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="702.62" cy="811.4" r="10.98" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="702.62" cy="811.4" r="4.636" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="773.38" cy="811.4" r="10.98" fill="#252827" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="773.38" cy="811.4" r="4.636" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="683.1" y="756.5" width="109.8" height="53.68" rx="9.76" fill="#F3B44E" stroke="#252827" stroke-width="3.66" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="692.86" y="765.04" width="18.3" height="21.96" rx="3.66" fill="#EDFAFF" stroke="#252827" stroke-width="2.196" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="716.04" y="765.04" width="18.3" height="21.96" rx="3.66" fill="#EDFAFF" stroke="#252827" stroke-width="2.196" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="739.22" y="765.04" width="18.3" height="21.96" rx="3.66" fill="#EDFAFF" stroke="#252827" stroke-width="2.196" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="762.4" y="765.04" width="18.3" height="21.96" rx="3.66" fill="#EDFAFF" stroke="#252827" stroke-width="2.196" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M691.64 796.76 L780.7 796.76" fill="none" stroke="#FCDA77" stroke-width="4.88" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="788.02" cy="799.2" r="3.294" fill="#FFFFFF" stroke="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="800" y="905" font-family="Times New Roman, Times, serif" font-size="33" font-weight="400" text-anchor="middle" fill="#252827">Transport decisions</text>
+</svg>

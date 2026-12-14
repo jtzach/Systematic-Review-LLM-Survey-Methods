@@ -1,0 +1,18 @@
+% Draft-only overrides; the official ieeeaccess.cls remains unmodified.
+% Suppress unassigned publication metadata and misleading publisher footer.
+\makeatletter
+% Keep the template's decorative abstract/index bullet inside its title box.
+\newlength{\reviewabstractwidth}
+\setlength{\reviewabstractwidth}{\dimexpr\titlewidth-12pt\relax}
+\let\abstractwidth\reviewabstractwidth
+\patchcmd{\@maketitle}{Digital Object Identifier\space\@doi}{Target journal: IEEE Access; article type: Survey}{}{\PackageError{review-draft}{Could not replace the publication DOI line}{Check the official template version.}}
+\def\ps@reviewdraft{%
+  \def\@oddhead{\parbox{\textwidth}{\small\sffamily Tzachristas and Antoniou\hfill Author-review draft\par\hrule}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\small\sffamily Not submitted\hfill\thepage}%
+  \let\@evenfoot\@oddfoot
+}
+\let\ps@titlepage\ps@reviewdraft
+\let\ps@headings\ps@reviewdraft
+\pagestyle{reviewdraft}
+\makeatother
